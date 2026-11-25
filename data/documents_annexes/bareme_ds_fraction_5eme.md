@@ -1,10 +1,29 @@
 # DS Fractions 5eme
+## Structure des erreurs
+1. Erreurs de calcul sur les quatre opérations
+2. Erreur dans les transformations de fractions
+3. Confusions des méthodes opératoires
+  - confusion entre le produit d'un entier et d'une fraction et la transformation d'une fraction
+3. Méconnaissance du vocabulaire
+  - l'élève confond ordre croissant et décroissant
+4. Méconnaissance des méthodes opératoires
+  - l'élève ne sait pas comment ajouter deux fractions de même dénominateur
+  - l'élève ne sait pas comment ajouter deux fractions de dénominateurs multiples
+  - l'élève ne cherche poas à transformer ses fractions avant de calculer
+## Liste des erreurs globales
+- l'élève fait des erreurs de calculs
+- l'élève se trompe en transformant ses fractions:
+  - il se trompe d'opérations mais effectue l'opération sur le numérateur et le dénominateur
+  - il ne transforme que le dénominateur/numérateur
+- l'élève confond ordre croissant et décroissant
+- l'élève n'essaye pas de mettre au même dénominateur avant de comparer
+- 
 ## Amélioration
-- Combiner exercices 1 et 2, l'exercice doivt permettre de vérifier si l'élève est capable de produire des fractions égales. Penser à inverser l'ordre des questions.
+- Combiner exercices 1 et 2, l'exercice doit permettre de vérifier si l'élève est capable de produire des fractions égales. Penser à inverser l'ordre des questions.
 - Avant de demander aux élève d'effectuer des calculs "à la chaîne", on peut proposer des questions préliminaires permettant à l'élève de tester ces connaissances.
 ## 
 - produire des fractions égales
-  - d'abord avec la libreté du choix du dénominateur
+  - d'abord avec la liberté du choix du dénominateur
   - puis dénominateur forcé ou numérateur forcé
 - simplifier au maximum des fractions
 - comparer des fractions

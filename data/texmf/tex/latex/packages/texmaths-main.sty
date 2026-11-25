@@ -18,6 +18,7 @@
     }
 \setlist[enumerate,1]{font=\bfseries, label=\arabic*)}
 \setlist[enumerate,2]{font=\bfseries, label=\alph*)}
+
 % -----------------------------------------------------------------------------
 % PACKAGES PERSONNELS
 % -----------------------------------------------------------------------------
@@ -40,6 +41,8 @@
 \RequirePackage{texmaths-metadata}
 \RequirePackage{texmaths-calc}
 \RequirePackage{texmaths-variables}
+% défini le style des itmes de la macros \simpleCalcListInline
+\setlist[texmathsCalcInline]{label=\arabic*), font=\bfseries}
 \RequirePackage{texmaths-pytools}
 % ===========================
 \def\toComplete@version{1}
