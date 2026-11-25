@@ -87,5 +87,20 @@
 		"prefix":"DW",
 		"body":"\\defined{${TM_SELECTED_TEXT:${1}}}$0",
 		"description":"defined word"
+	},
+	"Simple calcul list inline":{
+		"prefix":"CLIL",
+		"body":"\\simpleCalcListInline$0",
+		"description":"simple calcul list inline"
+	},
+	"Simple calcul list two columns":{
+		"prefix":"CL2C",
+		"body":"\\simpleCalcListTwoColumns$0",
+		"description":"simple calcul list two columns"
+	},
+	"Simple calcul list":{
+		"prefix":"CL",
+		"body":"\\simpleCalcList$0",
+		"description":"simple calcul list vertical"
 	}
 }

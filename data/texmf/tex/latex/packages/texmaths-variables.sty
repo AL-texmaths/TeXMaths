@@ -110,9 +110,11 @@
 \newcommand{\simpleCalcListItemSep}{2em}
 \def\simpleCalcListInline{%
     \exercices@enumerate@item=1%
-    \begin{texmathsCalcInline}[mode=unboxed, itemjoin=\hspace{\simpleCalcListItemSep}]%
-        \item \<expr1;\exercices@torepeat
-    \end{texmathsCalcInline}%
+    \begin{center}%
+        \begin{texmathsCalcInline}[mode=unboxed, itemjoin=\hspace{\simpleCalcListItemSep}]%
+            \item \<expr1;\exercices@torepeat
+        \end{texmathsCalcInline}%
+    \end{center}%
     \exercices@enumerate@item=1%
 }
 \def\startexpr{\begingroup\let\+\define@expr}
