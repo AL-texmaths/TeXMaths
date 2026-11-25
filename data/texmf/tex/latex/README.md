@@ -20,3 +20,13 @@ Les mêmes quatre options sont disponibles pour le package. Sans option de polic
 `themain` conserve son comportement par défaut. `Verdana` et `ComicSansMS`
 nécessitent LuaLaTeX ou XeLaTeX ainsi que les polices correspondantes installées.
 Le glossaire utilise LuaLaTeX pour sa génération.
+
+## Options d'évaluation
+
+L'option `bareme=false` masque les points des exercices dans une évaluation,
+y compris les deux versions générées par `\evaluationAB`. Par défaut, le barème
+reste affiché :
+
+```latex
+\evaluationAB{bareme=false, duree=50 min}{0647/2,0779/4}
+```

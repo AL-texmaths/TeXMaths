@@ -160,8 +160,8 @@
         "gui": {
             "main_window": {
                 "title": "Assistant de progression",
-                "width": 1920,
-                "height": 1027
+                "width": 1916,
+                "height": 1016
             },
             "unused_items_dialog": {
                 "title": "Éléments inutilisés",
@@ -170,9 +170,9 @@
             },
             "splitter": {
                 "size": [
-                    676,
-                    553,
-                    657
+                    675,
+                    551,
+                    656
                 ]
             },
             "progression_tree": {
@@ -189,8 +189,8 @@
                 }
             },
             "documents_tab": {
-                "vertical_splitter": 0,
-                "horizontal_splitter": 1640,
+                "vertical_splitter": 381,
+                "horizontal_splitter": 1620,
                 "pdf_filters": {
                     "types": {
                         "all_selected": false,
