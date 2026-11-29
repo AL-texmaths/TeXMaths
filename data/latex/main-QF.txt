@@ -1,5 +1,6 @@
-6e-5-Symetrie_axiale-QF1/multiplier_par_05_et_025-1
-6e-5-Symetrie_axiale-QF2/multiplier_par_05_et_025-2
-6e-5-Symetrie_axiale-QF3/symetrique_oeil_nu-1
-6e-5-Symetrie_axiale-QF4/elever_au_carre-1
-6e-5-Symetrie_axiale-QF5/calculs_priorites-1
+6e-4-Fractions-QF1/multiplications_astucieuses_entiers-1
+6e-4-Fractions-QF2/multiplications_astucieuses_entiers-2
+6e-4-Fractions-QF3/multiplications_astucieuses_entiers-3
+6e-4-Fractions-QF4/comparaison_fractions-1
+6e-4-Fractions-QF5/nature_des_angles-1
+6e-4-Fractions-QF6/vocabulaire_operations-2

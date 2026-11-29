@@ -190,12 +190,12 @@
             },
             "documents_tab": {
                 "vertical_splitter": 199,
-                "horizontal_splitter": 660,
+                "horizontal_splitter": 1268,
                 "pdf_filters": {
                     "types": {
                         "all_selected": false,
                         "selected": [
-                            "flash"
+                            "exercice"
                         ]
                     },
                     "fields": {

@@ -1,4 +1,1 @@
-5e-Ch4-cours;1x
-5e-Ch4-A3;10x
-5e-Ch4-E2;10x
-5e-Ch4-E3;10x
+6e-Ch5-cours_exemple_1;16x
