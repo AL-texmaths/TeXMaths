@@ -4,6 +4,8 @@
 % PACKAGES
 % ========
 \RequirePackage{texmaths-tools}
+\RequirePackage{multicol}
+\RequirePackage{enumitem}
 % ===========================================================
 % Inclusion des énoncés d'exercices dans les autres documents
 % ===========================================================
@@ -95,6 +97,24 @@
 \def\simpleCalcList{%
     \exercices@enumerate@item=1%
     \begin{enumerate}\item \<expr1;\exercices@torepeat\end{enumerate}%
+    \exercices@enumerate@item=1%
+}
+% Les colonnes sont remplies de haut en bas.
+\def\simpleCalcListTwoColumns{%
+    \begin{multicols}{2}%
+        \simpleCalcList
+    \end{multicols}%
+}
+\newlist{texmathsCalcInline}{enumerate*}{1}
+\setlist[texmathsCalcInline]{label=\arabic*.}
+\newcommand{\simpleCalcListItemSep}{2em}
+\def\simpleCalcListInline{%
+    \exercices@enumerate@item=1%
+    \begin{center}%
+        \begin{texmathsCalcInline}[mode=unboxed, itemjoin=\hspace{\simpleCalcListItemSep}]%
+            \item \<expr1;\exercices@torepeat
+        \end{texmathsCalcInline}%
+    \end{center}%
     \exercices@enumerate@item=1%
 }
 \def\startexpr{\begingroup\let\+\define@expr}

@@ -64,7 +64,7 @@
     tex.sprint("\\gdef\\texmaths@python@exe{}")
     tex.sprint("\\gdef\\projects@path@root{}")
     tex.sprint("\\gdef\\texmaths@path@root{}")
-    tex.sprint("Chemin */Projects/ introuvable")
+    tex.sprint("\\PackageWarning{texmaths-path}{Chemin */Projects/ introuvable}")
   end
 }
 
@@ -76,7 +76,11 @@
 
 \def\videoManim#1#2#3{%
   \begingroup
-  \edef\temppath{run:\projects@path@root{}Manim/media/videos/#1/1080p60/#2.mp4}%
+  \edef\temppath{run:\projects@path@root Manim/media/videos/#1/1080p60/#2.mp4}%
+  % Check the filesystem path without the `run:` URI prefix used by \href.
+  \IfFileExists{\projects@path@root Manim/media/videos/#1/1080p60/#2.mp4}{}{%
+    \PackageWarning{texmaths-path}{Manim video file not found: Manim/media/videos/#1/1080p60/#2.mp4}%
+  }%
   \href{\temppath}{#3}%
   \endgroup
 }

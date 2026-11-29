@@ -287,7 +287,7 @@
     \exercicevboxtrue
     \exercicemdframedtrue
 }
-\def\endevaluationstyle{\main@eval@endfont\enddoc\newpage\baremefalse\exercicevboxfalse\exercicemdframedfalse}
+\def\endevaluationstyle{\main@eval@endfont\enddoc\newpage\baremefalse\main@eval@baremehiddenfalse\exercicevboxfalse\exercicemdframedfalse}
 
 \newif\ifmulticols
 \ExplSyntaxOn
@@ -322,6 +322,7 @@
 \seq_new:N \l__main_eval_split_seq
 \prop_new:N \l__main_eval_answer_spaces_prop
 \bool_new:N \l__main_eval_grouped_bool
+\bool_new:N \l__main_eval_bareme_bool
 \int_new:N \l__main_eval_group_index_int
 \seq_new:N \l__main_chapter_cmp_seq
 \seq_new:N \l__main_table_competences_seq
@@ -419,6 +420,7 @@
         endspace .tl_set:N = \l__main_eval_endspace_tl,
         baselineskip .tl_set:N = \l__main_eval_baselineskip_tl,
         fontsize .tl_set:N = \l__main_eval_fontsize_tl,
+        bareme .bool_set:N = \l__main_eval_bareme_bool,
         presentation .tl_set:N = \l__main_eval_presentation_tl,
         multicols .tl_set:N = \l__main_eval_multicols_tl,
         first~group .tl_set:N = \l__main_eval_first_group_tl,
@@ -449,6 +451,7 @@
         \tl_set:Nn \l__main_eval_endspace_tl { 0pt }
         \tl_set:Nn \l__main_eval_baselineskip_tl { none }
         \tl_set:Nn \l__main_eval_fontsize_tl { \normalsize }
+        \bool_set_true:N \l__main_eval_bareme_bool
         \tl_set:Nn \l__main_eval_presentation_tl { 0 }
         \tl_set:Nn \l__main_eval_multicols_tl { \multicolsfalse }
         \tl_set:Nn \l__main_eval_first_group_tl { \relax }
@@ -661,6 +664,7 @@
 
 \cs_new_protected:Npn \main@eval@prepare@items #1#2
     {
+        \bool_set_true:N \l__main_eval_bareme_bool
         \main@eval@set@keys {#1}
         \main@eval@use@settings@expl
         \main@eval@set@format@name@expl
@@ -674,6 +678,13 @@
                 \bool_set_false:N \l__main_eval_grouped_bool
                 \isgroupfalse
             }
+    }
+
+\cs_new_protected:Npn \main@eval@apply@bareme
+    {
+        \bool_if:NTF \l__main_eval_bareme_bool
+            { \main@eval@baremehiddenfalse }
+            { \main@eval@baremehiddentrue }
     }
 
 \cs_new_protected:Npn \main@eval@set@sujet@title #1
@@ -886,12 +897,12 @@
     \break@column
     \skip@page
 }
-
 \def\SetEval#1#2{%
     \main@eval@set@sujet@title{#1}%
     \main@toc@addsubsubsection{\main@eval@sujet@title}%
     \sequence@exercice@count0\relax%
     \beginevaluationstyle
+    \main@eval@apply@bareme
     \main@note{\main@eval@note@label@expl{#1}}%
     \main@eval@run@lists{#2}%
     \endevaluationstyle
@@ -974,6 +985,7 @@
     \main@note{E\tmp}%
     }
 \newif\ifbareme
+\newif\ifmain@eval@baremehidden
 \newif\ifexercicevbox
 \newif\ifexercicemdframed
 \long\def\exercice@vbox@identity#1{#1}
@@ -989,7 +1001,9 @@
             backgroundcolor=\maintblrbgcolor
         ]\fi\noindent
         {\bfseries Exercice \the\sequence@exercice@count\ :%
-            \ifbareme\hfill/#2\else\ \autoevaluation\hfill\fi}%
+            \ifbareme
+                \ifmain@eval@baremehidden\hfill\else\hfill/#2\fi
+            \else\ \autoevaluation\hfill\fi}%
         \ifexercicemdframed
             \end{mdframed}\vspace{-5pt}%
         \else

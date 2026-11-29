@@ -1,6 +1,0 @@
-6e-4-Fractions-QF1/multiplications_astucieuses_entiers-1
-6e-4-Fractions-QF2/multiplications_astucieuses_entiers-2
-6e-4-Fractions-QF3/multiplications_astucieuses_entiers-3
-6e-4-Fractions-QF4/comparaison_fractions-1
-6e-4-Fractions-QF5/nature_des_angles-1
-6e-4-Fractions-QF6/vocabulaire_operations-2

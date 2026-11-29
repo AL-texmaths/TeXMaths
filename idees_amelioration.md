@@ -109,6 +109,11 @@ automatique d'un devoir surveillé.
 
 - pictogrammes : expliquer bulle avec petites lignes
 - ordonner: carrés classé par ordre croissant
+- traduire: bulle --> symboles mathématiques
+
+Idée pour faciliter la correction. PDF interactif avec cases a cocher qui ressemble a un tableau de compétences. Il y a un tableau par élève (avec système hide and show). En corrigeant,
+le professeur coche les différentes compétences. Au préalable il faut attribuer un certain poids a chaque compétence. Une fois que toutes les compétences sont cochées pour chaque élève, les notes totales se calcule pour chaque grand thème de compétence et la note totale se calcul automatiquement.
+Prévoir un script python permettant d'exporter ces données dans un fichier csv/ods.
 - traduire: bulle --> symboles mathémtaiques
 
 # BUG
