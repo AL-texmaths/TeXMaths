@@ -102,5 +102,14 @@
 		"prefix":"CL",
 		"body":"\\simpleCalcList$0",
 		"description":"simple calcul list vertical"
+	},
+	"Activité vidéo": {
+		"prefix": "video",
+		"body": [
+			"\\videoManim{${1:video_rep}}{${2:video_title}}{%",
+			"    \\raisebox{-1em}{\\svg[height=3em]{movie}}%",
+			"    \\textbf{Activité vidéo}%",
+			"}$0"
+		]
 	}
 }
