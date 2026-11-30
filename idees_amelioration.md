@@ -109,4 +109,9 @@ automatique d'un devoir surveillé.
 
 - pictogrammes : expliquer bulle avec petites lignes
 - ordonner: carrés classé par ordre croissant
-- traduire: bulle --> symboles mathémtaiques
+- traduire: bulle --> symboles mathématiques
+
+- programme scratch pour consolider les expressions littérales :
+
+| langage naturel | programme scratch | expression littérale |
+| --- | --- | --- |
