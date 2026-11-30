@@ -1,15 +1,44 @@
 \documentclass[Comic Sans MS]{themain}
 \begin{document}
+% =================================
 % Ordre des compétences sur Pronote
-% Transversale
-% Chercher
-% Modeliser
-% Représenter
-% Raisonner
-% Calculer
-% Communiquer
+% Tr Ch Mo Re Ra Ca Co
+% =================================
+% region Sixième
 \level{6e}
+\sequence{Entiers\ naturels}\hiddentrue
+% region
+\addEvalCmp{Je sais poser et effectuer ces trois opérations&calculer}
+	\addEvalCmp{Je conclue à l'aide d'une phrase réponse&communiquer}
+	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
+\cours
+\activites{
+    ecriture_nombres_entiers-1%
+    }
+\begin{exercices}
+    \doublesheet{0151-c}{0153-c,0154-c}
+    \doublesheet{0403-c,0404-c}{0405-c,0406-c}
+\end{exercices}
+\evaluationAB{%
+    duree=50 min,
+    consignes={Pour chaque problème, répondre par au moins un
+    calcul et une phrase réponse.},
+    calculatrice=interdite,
+    skip page id=0156%
+    }{0587/4,0147/2,0148/2,0149/2,0151/4,0156/3,0403/3,0152/ 1 Point bonus}
+\evaluation{%
+format=DS,
+sujet=C,
+duree=50 min,
+font=sf,
+consignes={Pour chaque problème, répondre par au moins un
+calcul et une phrase réponse.},
+calculatrice=autorisée%
+}{0587-a/3,0147-a/4,0148-a/4,0149-a/4,0403-a/2,0151-a/3}
+\endsequence
+% endregion
 \sequence{Aborder\ la\ g\'eometrie}\hiddentrue
+% region
     \addEvalCmp{Je connais les objets géométriques usuels.&représenter}
     \addEvalCmp{Je comprends les notations géométriques.&communiquer}
     \addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible.&transversale}
@@ -54,36 +83,9 @@
     skip page id=0135-b%
 }{0140-b/6,0135-b/5,0141-b/6,0143-b/3}
 \endsequence
-\sequence{Entiers\ naturels}\hiddentrue
-	\addEvalCmp{Je sais poser et effectuer ces trois opérations&calculer}
-	\addEvalCmp{Je conclue à l'aide d'une phrase réponse&communiquer}
-	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
-\cours
-\activites{
-    ecriture_nombres_entiers-1%
-}
-\begin{exercices}
-    \doublesheet{0151-c}{0153-c,0154-c}
-    \doublesheet{0403-c,0404-c}{0405-c,0406-c}
-\end{exercices}
-\evaluationAB{%
-    duree=50 min,
-    consignes={Pour chaque problème, répondre par au moins un
-    calcul et une phrase réponse.},
-    calculatrice=interdite,
-    skip page id=0156%
-}{0587/4,0147/2,0148/2,0149/2,0151/4,0156/3,0403/3,0152/ 1 Point bonus}
-\evaluation{%
-    format=DS,
-    sujet=C,
-    duree=50 min,
-    font=sf,
-    consignes={Pour chaque problème, répondre par au moins un
-    calcul et une phrase réponse.},
-    calculatrice=autorisée%
-}{0587-a/3,0147-a/4,0148-a/4,0149-a/4,0403-a/2,0151-a/3}
-\endsequence
+% endregion
 \sequence{Angles}\hiddentrue
+% region
     \addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible.&transversale}
     \addEvalCmp{Je connais le vocabulaire associé aux angles.&transversale}
     \addEvalCmp{Je sais mesurer un angle.&représenter}
@@ -131,19 +133,18 @@
         skip page id=0173-a%
     }{0167-a/6,0173-a/6,0190-a/5,0428-a/3}
     \endsequence
-\sequence{Fractions}\hiddentrue
-\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
-\addEvalCmp{Je reconnais les différentes représentations d'un même nombre&représenter}
-\addEvalCmp{Je suis capable d'appliquer un programme de tracé&représenter}
-\cours
-\activites{
-    fractions_et_partages-1,
-    fractions_et_partages-2,
-    fractions_droite_graduee-1,
-    fractions_decimales-1,
-    ecriture_decimale-1,
-    zeros_inutiles-1%
-    }
+\sequence{Fractions}\hiddenfalse
+    \addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
+    \addEvalCmp{Je reconnais les différentes représentations d'un même nombre&représenter}
+    \cours
+    \activites{
+        fractions_et_partages-1,
+        fractions_et_partages-2,
+        fractions_droite_graduee-1,
+        fractions_decimales-1,
+        ecriture_decimale-1,
+        zeros_inutiles-1%
+        }
     \begin{exercices}
         \doublesheet{0197-c,0198-c}{0199-c}
         \doublesheet{0193-c}{0193-d}
@@ -160,6 +161,25 @@
         nature_des_angles-1,
         vocabulaire_operations-2%
         }
+<<<<<<< HEAD
+    \evaluationAB{
+        duree=50 min,
+        consignes={\noindent Exercices 3, 4 et 7 directement sur le sujet.},
+        calculatrice=interdite,
+        first group=\multicolstrue
+        }{{0198/2,0222/3,0194/6,0485/1,0200/3,0979/1},{0980/5}}
+    \evaluation{
+        sujet=C,
+        duree=50 min,
+        consignes={\noindent Répondre sur votre feuille pour les
+        exercices 1 et 2. Pour l'exercice 3, vous pouvez vous aider d'un
+        tableau que vous tracerez sur le sujet.},
+        calculatrice=autorisée,
+        font=sf%
+        }{0198-a/2,0222-a/3,0194-a/6,0485-a/1,0486-a/1,0487-a/2,0488-a/5}
+\endsequence
+\sequence{Sym\'etrie\ axiale}\hiddentrue
+=======
         \evaluationAB{
             duree=50 min,
             consignes={\noindent Répondre sur votre feuille pour les
@@ -178,7 +198,10 @@
                 font=sf%
                 }{0198-a/2,0222-a/3,0194-a/6,0485-a/1,0486-a/1,0487-a/2,0488-a/5}
         \endsequence
-\sequence{Sym\'etrie\ axiale}\hiddentrue
+% endregion
+\sequence{Sym\'etrie\ axiale}\hiddentrue% (INSERER ALGEBRE + PRIORITES AU DESSOUS)
+% region
+>>>>>>> f2a853a7449207dbcf79102a5e8b1fcd657a0596
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je sais tracer l'image d'un polygone par une symétrie axiale&représenter}
 \cours
@@ -215,7 +238,9 @@
     skip page id=0028-c%
 }{0041-c/2,0028-c/3,0265-c/3,0612-c/3,0613-c/3,0614-c/3,0266-c/3}
 \endsequence
-\sequence{Op\'erations\ sur\ les\ nombres\ d\'ecimaux}\hiddentrue
+% endregion
+\sequence{Op\'erations\ sur\ les\ nombres\ d\'ecimaux}\hiddenfalse% (REMPLACER PAR SOMMES DECIMAUX)
+% region
 \cours
 \activites{
     multiplication_decimaux-1,
@@ -256,7 +281,9 @@
     calculatrice = interdite%
 }{0525-a/4,0526-a/4,0008-a/6,0253-a/6}
 \endsequence
-\sequence{Division\ euclidienne}\hiddentrue
+% endregion
+\sequence{Division\ euclidienne}\hiddentrue% (INSERER DANS CHAP 1)
+% region
 \activites{
     division_euclidienne-1%
 }
@@ -264,7 +291,9 @@
     \doublesheet{0155-c,0156-c}{0157-c,0158-c}
 \end{exercices}
 \endsequence
-\sequence{Polygones}\hiddentrue
+% endregion
+\sequence{Polygones}\hiddentrue% (REMPLACER PAR GEOMETRIE DANS LE TRIANGLE)
+% region
 	\addEvalCmp{Je connais le vocabulaire associé aux quadrilatère&communiquer}
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je connais ma leçon&transversale}
@@ -293,7 +322,9 @@
     skip page id=0499-a%
 }{0498-a/6,0216-a/6,0499-a/6,0194-a/2}
 \endsequence
-\sequence{Priorit\'es\ de\ calculs}\hiddentrue
+% endregion
+\sequence{Priorit\'es\ de\ calculs}\hiddentrue% ( A INSERER DANS CHAP 7 ALGEBRE)
+% region
 	\addEvalCmp{Je connais les priorités opératoires&calculer}
 	\addEvalCmp{Je suis capable d'utiliser des astuces de calculs&calculer}
 	\addEvalCmp{Je suis capable de traduire une série de calcul par une expression numérique&représenter}
@@ -329,7 +360,34 @@
     consignes={Répondre sur votre feuille.}%
 }{0334-a/12,0335-a/4,0341-a/4}
 \endsequence               
+% endregion
+\sequence{Multiplications\ et\ divisions\ de\ nombres\ d\'ecimaux}\hiddentrue% (A INSERER DANS CHAP 7 ALGEBRE)
+% region
+\endsequence
+% endregion
+\sequence{Organisation\ et\ gestion\ de\ donn\'ees}\hiddentrue
+% region
+\cours
+\evaluationAB{
+    duree=50 min,
+    consignes={Répondre directement sur le sujet.},
+    multicols=\multicolstrue
+}{0352-c/4,0353/4,0357/4,0354/4,0355/4,0356/4}
+\evaluation{
+    duree=50 min,
+    format=DS,
+    sujet=C,
+    consignes={Répondre directement sur le sujet.},
+    skip page id=0354-c%
+}{0352-c/4,0353-c/4,0357-c/4,0354-c/4,0356-c/4}
+\endsequence
+% endregion
+\sequence{Op\'erations\ sur\ les\ fractions}\hiddentrue% (A CREER)
+% region
+\endsequence
+% endregion
 \sequence{Proportionnalit\'e}\hiddentrue
+% region
 \cours
 \activites{
     decouverte_proportionnalite-1,
@@ -364,7 +422,9 @@
     skip page id=0407-a%
 }{0155-a/4,0156-a/3,0399-a/4,0407-a/3,0456-a/3,0463-a/2}
 \endsequence
+% endregion
 \sequence{P\'erim\`etres}\hiddentrue
+% region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je connais ma leçon&transversale}
 	\addEvalCmp{Je suis capable de calculer le périmètre d'une figure plane&calculer}
@@ -409,7 +469,13 @@
     calculatrice=autorisee%
 }{0549-a/4,0548-a/6,0318-a/3,0320-a/3,0100-a/2,0537-a/2,0114-a/2 bonus}
 \endsequence    
+% endregion
+\sequence{Pourcentages}\hiddentrue
+% region
+\endsequence
+% endregion
 \sequence{M\'ediatrice\ d'un\ segment}\hiddentrue
+% region
 \cours
 \activites{
     mediatrice_equidistance-1,
@@ -448,7 +514,9 @@
     skip page id=0102-a%
 }{0067-a/5,0069-a/5,0102-a/5,0348-a/5}
 \endsequence
-\sequence{Ordre\ et\ comparaison}\hiddentrue
+% endregion
+\sequence{Ordre\ et\ comparaison}\hiddentrue% (SUPPRIMER)
+% region
 \evaluation{
         format=DM,
         duree=À rendre le 03/01/2023,
@@ -471,7 +539,9 @@
     skip page id=0223-c%
 }{0222-a/6,0224-a/6,0247-a/4,0248-a/4,0250-a/2 (BONUS)}
 \endsequence
+% endregion
 \sequence{Aires}\hiddentrue
+% region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je connais ma leçon&transversale}
 	\addEvalCmp{Je suis capable de calculer l'aire d'une figure plane&calculer}
@@ -512,7 +582,9 @@
     skip page id=0325%
 }{0323-a/4,0545-a/4,0556-a/4,0325-a/4,0330-d/4}
 \endsequence
-\sequence{Division}\hiddentrue
+% endregion
+\sequence{Division}\hiddentrue% (A INSERER DANS CHAP 1)
+% region
 \cours
 \activites{%
     a_est_un_diviseur_de_b-1,
@@ -536,39 +608,22 @@
     consignes={Tous les exercices doivent être traités sur la feuille.}
 }{0270-c/3,0271-c/3,0272-c/3,0273-c/3,0306-a/4,0296-a/4}
 \endsequence             
-\sequence{Prori\'et\'es\ des\ droites\ parall\`eles\ et\ }\hiddentrue
-\evaluationAB{
-    duree=50 min,
-    consignes={Ne pas répondre sur le sujet. Les exercices peuvent-être
-    traités dans l'ordre souhaité.},
-    skip page id=0117%
-}{0115/4,0116/4,0117/4,0118/4,0358/3,0359/3}
-\evaluation{
-    duree=50 min,
-    format=DS,
-    sujet=C,
-    consignes={Répondre directement sur le sujet.}%
-}{0116-a/5,0117-a/5,0115-a/5,0358-a/5}
+% endregion
+\sequence{Statistiques\ et\ probabilit\'es}\hiddentrue% (A CREER)
+% region
 \endsequence
-\sequence{Organisation\ et\ gestion\ de\ donn\'ees}\hiddentrue
-\cours
-\evaluationAB{
-    duree=50 min,
-    consignes={Répondre directement sur le sujet.},
-    multicols=\multicolstrue
-}{0352-c/4,0353/4,0357/4,0354/4,0355/4,0356/4}
-\evaluation{
-    duree=50 min,
-    format=DS,
-    sujet=C,
-    consignes={Répondre directement sur le sujet.},
-    skip page id=0354-c%
-}{0352-c/4,0353-c/4,0357-c/4,0354-c/4,0356-c/4}
+% endregion
+\sequence{Vitesse\ et\ dur\'ee}\hiddentrue% (A CREER)
+% region
 \endsequence
+% endregion
 \sequence{Solides\ et\ volumes}\hiddentrue
+% region
 \cours
 \endsequence
-\sequence{Droites\ perpendiculaires\ et\ parall\`eles}\hiddentrue
+% endregion
+\sequence{Droites\ perpendiculaires\ et\ parall\`eles}\hiddentrue% (A INSERER DANS CHAP 2)
+% region
 	\addEvalCmp{Je connais les notations géométriques&communiquer}
 	\addEvalCmp{J'utilise mes outils de géométrie avec précision&représenter}
 	\addEvalCmp{Je reconnais les différentes représentations d'un même nombre&représenter}
@@ -596,8 +651,12 @@
     sujet en utilisant les outils de géométrie.}%
 }{0593-c/4,0591-c/5,0594-c/5,0194-d/6}
 \endsequence
+% endregion
+% endregion
+% region Cinquième
 \level{5e}
 \sequence{Expressions\ num\'eriques}\hiddentrue
+% region
 	\addEvalCmp{Je connais ma leçon&transversale}
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je suis capable de traduire une série de calcul par une expression numérique&représenter}
@@ -644,7 +703,9 @@
     skip page id=0384-a%
 }{0334-a/6,0383-a/4,0384-a/2,0385-a/4,0372-c/4}
 \endsequence
+% endregion
 \sequence{Triangles\ partie\ 1}\hiddentrue
+% region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
     \addEvalCmp{Je suis capable de construire un triangle en utilisant mes outils de géométrie&représenter}%
     \addEvalCmp{Mes constructions géométriques sont précises&représenter}%
@@ -687,7 +748,9 @@
     presentation=2,
 }{0727-b/3,0727-d/3,0727-f/3,0728-c/3,0729-c/3,0730-b/3}
 \endsequence
+% endregion
 \sequence{D\'ecouverte\ des\ nombres\ relatifs}\hiddentrue
+% region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je sais comparer deux nombres relatifs&raisonner}
 	\addEvalCmp{Je sais placer un point sur une droite graduée&représenter}
@@ -732,44 +795,12 @@
     skip page id=0446-a%
 }{0442-a/3,0443-a/2,0444-a/6,0446-a/4,0447-a/5}
 \endsequence
-% \sequence{Division\ euclidienne}\hiddentrue
-% 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
-% 	\addEvalCmp{Je sais résoudre un problème de division&modéliser}
-% 	\addEvalCmp{Je sais calculer des angles en utilisant les propriétés du cours&raisonner}
-% 	\addEvalCmp{Je suis capable de déterminer si un nombre est diviseurs (multiple) d'un autre nombre&calculer}
-% 	\addEvalCmp{Je sais utiliser le vocabulaire : multiples, diviseurs&communiquer}
-% \cours
-% \activites{
-%     multiples_diviseurs_schematisation-1,
-%     criteres_de_divisibilite-1%
-% }
-% \begin{exercices}
-%     \simplesheet{0538-c,0532-c}
-%     \doublesheet{0533-c,0539-c}{0540-c,0541-c,0542-c}
-% \end{exercices}
-% \questionsFlash{
-%     polygones_a_main_levee-1,
-%     flash-multiplication_division_par_dix_cent_mille-1,
-%     pourcentages-4%
-% }
-% \evaluationAB{
-%     duree=50 min,
-%     consignes={Répondre sur votre feuille, vous pouvez annoter le sujet.},
-%     calculatrice=interdite%
-% }{0550/3,0551/3,0552/2,0553/6,0554/3,0555/3}
-% \evaluation{
-%     format=DS,
-%     sujet = C,
-%     font = sf,
-%     skip page id=0553-a,
-%     consignes={Répondre sur votre feuille excepté pour l'exercice 1, vous pouvez annoter le sujet.},
-%     calculatrice=autorisée%
-% }{0550-a/3,0551-a/3,0552-a/2,0553-a/4,0530-c/4,0529-c/2,0555-a/1}
-\endsequence
-\sequence{Calcul\ fractionnaire}\hiddenfalse
-	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
-	\addEvalCmp{Je sais calculer avec les fractions&calculer}
-	\addEvalCmp{Je sais utiliser des fractions pour résoudre des problèmes&raisonner}
+% endregion
+\sequence{Calcul\ fractionnaire}\hiddentrue
+% region
+\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
+\addEvalCmp{Je sais calculer avec les fractions&calculer}
+\addEvalCmp{Je sais utiliser des fractions pour résoudre des problèmes&raisonner}
 \cours
 \activites{
     multiples_diviseurs_schematisation-1,
@@ -780,17 +811,19 @@
 \begin{exercices}
     \simplesheet{0538-c,0532-c}
     \doublesheet{0533-c,0539-c}{0540-c,0541-c,0542-c}
-    \doublesheet{0609-c}{0610-c,0611-c}
+    \doublesheet{0609-c,0610-c,0610-d}{0981-c}
     \simplesheet{0583-c,0584-c}
     \simplesheet{0644-c,0643-c}
-    \simplesheet{0645-c,0646-c}
+    \simplesheet{0645-c,0646-c,0779-c}
+    \doublesheet{0704-c,0706-c,0707-c}{0708-c}
 \end{exercices}
 \evaluationAB{%
     duree=50 min,
     consignes={Ne pas répondre sur le sujet.},
     calculatrice=interdite,
-    skip page id=0651%
-}{0647/2,0648/4,0649/3,0650/2,0651/4,0653/2,0652/3}
+    skip page id=0650,
+    bareme=false%
+}{0647/2,0779/4,0649/3,0650/2,0651/4,0653/2,0707/3}
 \evaluation{%
     format=DS,
     sujet=C,
@@ -806,7 +839,9 @@
     calculatrice=autorisée%
 }{0647-c/2,0648-c/4,0649-c/3,0650-c/2,0651-c/4}
 \endsequence
+% endregion
 \sequence{Angles\ et\ parall\'elisme}\hiddentrue
+% region
 	\addEvalCmp{Je connais le vocabulaire associé aux angles&communiquer}
 	\addEvalCmp{Je démontre des égalités d'angles ou des propriétés de parallélisme&raisonner}
 \cours
@@ -839,7 +874,13 @@
     skip page id=0522-a%
 }{0521-a/5,0522-a/3,0523-a/4,0530-c/5,0524-a/3}
 \endsequence
+% endregion
+\sequence{Puissances}\hiddentrue% (A CREER)
+% region
+\endsequence
+% endregion
 \sequence{Calcul\ litt\'eral}\hiddentrue
+% region
 	\addEvalCmp{Je produit une expression littérale pour modéliser un problème&modéliser}
 	\addEvalCmp{Je calcule avec des expressions littérales&calculer}
 	\addEvalCmp{Je présente correctement mes calculs&communiquer}
@@ -892,37 +933,13 @@
     à carreau format A4. Détailler les étapes de calcul.}%
     }{0484-c/4,0489-c/4,0490-c/2}
 \endsequence
-\sequence{Cas\ d'\'egalit\'e\ des\ triangles}\hiddentrue
-\addEvalCmp{Je connais ma leçon&transversale}
-\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
-\addEvalCmp{Je démontre des égalités d'angles ou de longueurs en utilisant les cas d'égalité des triangles.&raisonner}
-\cours
-\activites{
-    demontrer-1,
-    demontrer-3,
-    cas_d_egalite_CAC-1,
-    cas_d_egalite_ACA-1%
-}
-\begin{exercices}
-    \doublesheet{0494-c}{0493-c}
-    \doublesheet{0673-c}{0674-c}
-    \doublesheet{0501-a}{0682-c}
-    \simplesheet{0502-a}
-\end{exercices}
-\questionsFlash{%
-    criteres_de_divisibilites-1,
-    fraction_en_pourcentages-1%
-}
-\setEvalCmp{\cmpItem0\cmpItem1\cmpItem2}
-\evaluationAB{
-    duree=50 min,
-    consignes={Ne pas répondre sur le sujet.},
-    calculatrice=autorisée,
-    font=sf,
-    skip page id=0501%
-}{0500/2,0501/6,0502/6,0503/6}
+% endregion
+\sequence{Aires et hauteurs}\hiddentrue% (A CREER)
+% region
 \endsequence
+% endregion
 \sequence{Proportionnalit\'e}\hiddentrue
+% region
 	\addEvalCmp{Je connais ma leçon&transversale}
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je sais résoudre un problème de proportionnalité en utilisant la méthode de mon choix&raisonner}
@@ -973,7 +990,9 @@
     calculatrice=autorisée
 }{0422-a/4,0421-a/5,0424-a/4,0417-a/4,0425-a/3}
 \endsequence
+% endregion
 \sequence{Triangles\ partie\ 3}\hiddentrue
+% region
     \addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
     \addEvalCmp{Je sais calculer des angles en utilisant les propriétés du cours&raisonner}
     \addEvalCmp{Je redige correctement mes calculs&communiquer}
@@ -989,7 +1008,9 @@
     angle_inconnu_triangle-1%
 }
 \endsequence
+% endregion
 \sequence{Somme\ et\ diff\'erence\ de\ nombres\ relatifs}\hiddentrue
+% region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je sais résoudre un problème de division&modéliser}
 	\addEvalCmp{Je sais appliquer les règles de calcul sur les nombres relatifs&calculer}
@@ -1028,7 +1049,9 @@
     skip page id=0576-d%
 }{0563-d/4,0573-d/3,0574-d/3,0575-d/3,0576-d/3,0577-d/3,0578-c/3}
 \endsequence
+% endregion
 \sequence{Symetrie\ centrale}\hiddentrue
+% region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je sais résoudre un problème de division&modéliser}
 	\addEvalCmp{Je sais appliquer les règles de calcul sur les nombres relatifs&calculer}
@@ -1050,8 +1073,36 @@
     skip page id=0598-c%
 }{0596-c/3,0598-c/3,0607-c/4,0603-c/4,0605-c/4,0606-c/4,0604-c/4}
 \endsequence
+% endregion
+\sequence{\'Equations}\hiddentrue% (A CREER)
+% region
+\endsequence
+% endregion
+\sequence{Repr\'esentation\ graphique\ de\ la\ proportionnalit\'e}\hiddentrue% (A CREER)
+% region
+\endsequence
+% endregion
+\sequence{Probabilit\'es\ et\ statistiques}\hiddentrue% (A CREER)
+% region
+\endsequence
+% endregion
+\sequence{Fonctions}\hiddentrue% (A CREER)
+% region
+\endsequence
+% endregion
+\sequence{Parall\'elogrammes}\hiddentrue% (A CREER)
+% region
+\endsequence
+% endregion
+\sequence{Solides\ et\ volumes}\hiddentrue% (A CREER)
+% region
+\endsequence
+% endregion
+% endregion
+% region Troisième
 \level{3e}
 \sequence{Arithm\'etique}\hiddentrue
+% region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Résoudre un problème d'arithmétiques&modéliser}
 	\addEvalCmp{Je redige correctement mes calculs&communiquer}
@@ -1090,7 +1141,9 @@
     presentation=2%
 }{0162-b/6,0621-c/6,0161-c/6}
 \endsequence
+% endregion
 \sequence{Triangles\ semblables}\hiddentrue
+% region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Résoudre un problème de géométrie&raisonner}
     \addEvalCmp{Je rédige correctement mes démonstrations&communiquer}
@@ -1116,7 +1169,9 @@
     presentation=2%
 }{0636-c/4,0182-c/6,0635-c/8}
 \endsequence
+% endregion
 \sequence{Calcul\ litt\'eral}\hiddentrue
+% region
 	\addEvalCmp{Je sais calculer des expressions littérales&calculer}
 \cours
 \questionsFlash{%
@@ -1149,7 +1204,9 @@
     presentation=2%
 }{0191-a/8,0183-a/6,0201-a/4}
 \endsequence
+% endregion
 \sequence{Statistiques}\hiddentrue
+% region
 \cours
 \begin{exercices}
     \afoursheet{0212-c}
@@ -1158,7 +1215,9 @@
     \afoursheet{0215-c}
 \end{exercices}
 \endsequence
+% endregion
 \sequence{Equations}\hiddentrue
+% region
 \cours
 \diaporamas{%
     introduction_aux_equations%
@@ -1190,7 +1249,9 @@
     presentation=2%
 }{0662-c/5,0659-c/5,0660-c/5,0654-c/3}
 \endsequence
+% endregion
 \sequence{Fonctions}\hiddentrue
+% region
 \addEvalCmp{Je connais les différents modes de représentation d'une fonction&représenter}
 \cours
 \activites{
@@ -1238,7 +1299,9 @@
     consignes={}
 }{0282-c/10,0283-c/10}
 \endsequence
+% endregion
 \sequence{Trigonom\'etrie}\hiddentrue
+% region
 \addEvalCmp{Je connais mes formules trigonométriques.&transversale}
 \addEvalCmp{Je calcule des mesures d'angles en utilisant les fonctions trigonométriques&calculer}
 \addEvalCmp{Je rédige correctement mes démonstrations géométriques.&communiquer}
@@ -1274,7 +1337,9 @@
     answerspaces={{id=0300,type=rectangle}}%
 }{0300/3,0299/3,0304/3,0305/3,0302/6}
 \endsequence
+% endregion
 \sequence{R\'eciproque\ du\ th\'eor\`eme\ de\ Thal\`es}\hiddentrue
+% region
     \addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
     \addEvalCmp{Je sais résoudre un problème de géométrie&raisonner}
     \addEvalCmp{Je rédige correctement mes démonstrations&communiquer}
@@ -1301,13 +1366,17 @@
         skip page id=0336-c%
     }{0336-c/5,0337-c/5}
 \endsequence
+% endregion
 \sequence{Transformations}\hiddentrue
+% region
     \cours
     \activites{
         decouverte_homothetie-1%
     }
     \endsequence
+% endregion
 \sequence{Fonctions\ lin\'eaires\ et\ affines}\hiddentrue
+% region
 \cours
 \activites{
     fonctions_lineaires-1,
@@ -1331,4 +1400,6 @@
     comptera pour 2 points dans la note finale.}%
 }{0339-d/4,0345-d/4,0346-a/4,0347-a/6}
 \endsequence
+% endregion
+% endregion
 \end{document}
