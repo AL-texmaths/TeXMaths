@@ -122,3 +122,5 @@ Prévoir un script python permettant d'exporter ces données dans un fichier csv
 
 # BUG
 - le log impress n'affiche pas la première ligne
+
+pdf général avec des liens internets pour entaînement eval
