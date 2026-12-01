@@ -354,6 +354,7 @@ def update_last_run_date(script_path):
     log_filename = script_path.with_suffix('.log').name
     current_run_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     log_file_path = DATA_DIR / "logs" / log_filename
+    log_file_path.parent.mkdir(parents=True, exist_ok=True)
     with open(log_file_path, "w", encoding="utf-8") as log_file:
         print("Updating last run date | {} | {}".format(script_path.name, current_run_date))
         log_file.write(current_run_date)

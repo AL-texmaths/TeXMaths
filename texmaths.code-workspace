@@ -11,6 +11,34 @@
         },
         "github.copilot.chat.localIndex.enabled": true,
         "chat.sessionSync.enabled": true,
+        "terminal.integrated.profiles.windows": {
+            "Git Bash (Project)": {
+                "source": "Git Bash",
+                "args": [
+                    "--rcfile",
+                    "${workspaceFolder}/.bashrc",
+                    "-i"
+                ],
+                "env": {
+                    "PROJECT_ROOT": "${workspaceFolder}"
+                }
+            }
+        },
+    "terminal.integrated.defaultProfile.windows": "Git Bash (Project)",
+    "terminal.integrated.profiles.linux": {
+        "Bash (Project)": {
+            "path": "/bin/bash",
+            "args": [
+                "--rcfile",
+                "${workspaceFolder}/.bashrc",
+                "-i"
+            ],
+            "env": {
+                "PROJECT_ROOT": "${workspaceFolder}"
+            }
+        }
+    },
+    "terminal.integrated.defaultProfile.linux": "Bash (Project)",
         "markdown.preview.fontFamily": "Segoe UI, Segoe UI Variable, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif",
         "markdown.preview.fontSize": 24,
         "markdown.preview.lineHeight": 1.6,
@@ -22,8 +50,8 @@
         "markdown-pdf.displayHeaderFooter": true,
         "markdown-pdf.headerTemplate": "<div style='width:100%; margin:0 18mm; color:#AFCBE8; font-family:Segoe UI,Arial,sans-serif; font-size:10pt; font-weight:600; text-align:left;'><span class='title'></span></div>",
         "markdown-pdf.footerTemplate": "<div style='width:100%; margin:0 18mm; color:#AFCBE8; font-family:Segoe UI,Arial,sans-serif; font-size:10pt; text-align:center;'><span class='pageNumber'></span> / <span class='totalPages'></span></div>",
-        "terminal.integrated.env.windows": {
-            "TEXMFHOME": "${workspaceFolder}\\data\\texmf"
-        }
+        // "terminal.integrated.env.windows": {
+        //     "TEXMFHOME": "${workspaceFolder}\\data\\texmf"
+        // }
     }
 }

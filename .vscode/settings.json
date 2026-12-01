@@ -5,6 +5,7 @@
         "output/2023-2024": true,
         "output/2024-2025": true,
         "output/2025-2026/**/*.!(pdf)": true,
+        "data/latex/.latexmkrc": true,
         "data/latex/**/*.pdf":true,
         "data/latex/**/*.log":true,
         "data/latex/**/*.aux":true,
@@ -23,106 +24,35 @@
         "*.toml": true,
         "*.txt": false,
     },
-    // "terminal.integrated.cwd": "${workspaceFolder}",
-    "python.analysis.extraPaths": ["./src", "./src_ap"],
     "latex-workshop.latex.tools": [
-      {
-        "name": "latexmk-pc",
-        "command": "latexmk",
-        "args": [
-          "-lualatex",
-          "-synctex=1",
-          "-interaction=nonstopmode",
-          "-file-line-error",
-          "-shell-escape",
-          "-recorder",
-          "%DOCFILE%"
-        ],
-        "env": {
-            "TEXMFHOME": "%DIR%/../../data/texmf"
+          {
+            "name": "latexmkrc",
+            "command": "latexmk",
+            "args": [
+                "-r",
+                "%WORKSPACE_FOLDER%/data/latex/.latexmkrc",
+                "-lualatex",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-shell-escape",
+                "-recorder",
+                "%DOC%"
+            ],
+            "env":{
+                "PROJECT_ROOT": "%WORKSPACE_FOLDER%"
+            }
         }
-      },
-      {
-        "name": "latexmk-portable",
-        "command": "\\Root\\Programmes\\MiKTeX\\texmfs\\install\\miktex\\bin\\x64\\latexmk.exe",
-        "args": [
-          "-lualatex",
-          "-synctex=1",
-          "-interaction=nonstopmode",
-          "-file-line-error",
-          "-shell-escape",
-          "-recorder",
-          "%DOCFILE%"
-        ],
-        "env": {
-            "TEXMFHOME": "%DIR%/../../data/texmf"
-        }
-      },
-      {
-      "name": "lualatex-pc",
-      "command": "lualatex",
-      "args": [
-        "-synctex=1",
-        "-interaction=nonstopmode",
-        "-file-line-error",
-        "-shell-escape",
-        "%DOCFILE%"
-      ]
-    },
-    {
-      "name": "lualatex-portable",
-      "command": "\\Root\\Programmes\\MiKTeX\\texmfs\\install\\miktex\\bin\\x64\\lualatex.exe",
-      "args": [
-        "-synctex=1",
-        "-interaction=nonstopmode",
-        "-file-line-error",
-        "-shell-escape",
-        "%DOCFILE%"
-      ]
-    },
-    {
-        "name": "latexmk",
-        "command": "latexmk",
-        "args": [
-            "-synctex=1",
-            "-interaction=nonstopmode",
-            "-file-line-error",
-            "-pdf",
-            "%DOC%"
-        ],
-        "env": {
-            "TEXMFHOME": "%DIR%/../../data/texmf"
-        }
-    }
   ],
   "latex-workshop.latex.recipes": [
     {
-      "name": "latexmk (PC)",
-      "tools": [
-        "latexmk-pc"
-      ]
-    },
-    {
-      "name": "latexmk (portable)",
-      "tools": [
-        "latexmk-portable"
-      ]
-    },
-    {
-      "name": "LuaLaTeX (PC)",
-      "tools": [
-        "lualatex-shell"
-      ]
-    },
-    {
-      "name": "LuaLaTeX (portable)",
-      "tools": [
-        "lualatex-portable"
-      ]
+      "name": "latexmkrc",
+      "tools": ["latexmkrc"]
     }
   ],
   "latex-workshop.latex.recipe.default": "lastUsed",
   "latex-workshop.latex.autoBuild.run": "never",
+  "python.analysis.extraPaths": ["./src", "./src_ap"],
   "python-envs.pythonProjects": [
     {
       "path": ".",
