@@ -242,34 +242,19 @@ def extract_big(pdf_path):
         print("Success")
         return output_path
 
-def read_impress_datas():
-    try:
-        with open(log_file_path, 'r') as impress_log_file:
-            impress_datas = impress_log_file.read()
-
-    except(FileNotFoundError):
-        print("File not found : ", log_file_path)
-        with open(log_file_path, 'w') as impress_log_file:
-            impress_datas = 'IMPRESS LOG FILE\n'
-            impress_log_file.write(impress_datas)
-    return impress_datas
-
 def write_impress_datas(printer, file_name, print_settings):
-    current_impress_datas = read_impress_datas()
-    current_impress_datas = current_impress_datas + '||'.join([
-            time.strftime('%Y-%m-%d-%H:%M:%S'),
-            printer, file_name, print_settings
-            ])
-
-    with open(log_file_path, 'w') as impress_log_file:
-        impress_log_file.write(current_impress_datas+ '\n')
+    log_file_path.parent.mkdir(parents=True, exist_ok=True)
+    entry = '||'.join([
+        time.strftime('%Y-%m-%d-%H:%M:%S'),
+        printer, file_name, print_settings
+    ])
+    with open(log_file_path, 'a') as impress_log_file:
+        header = 'IMPRESS LOG FILE\n' if impress_log_file.tell() == 0 else ''
+        impress_log_file.write(header + entry + '\n')
 
 if __name__ == '__main__':
 
     tmp_files_path = []
-    result = None
-    fileName = None
-    printsettings = None
     for fileName, printsettings in map(lambda string: string.split(';'), sys.argv[1:]):
         if fileName.split('-')[-1] == 'big':
             fileName = fileName[:-4]
@@ -287,10 +272,8 @@ if __name__ == '__main__':
         print('\n' + message + '\n')
         print("="*n)
         result = print_pdf(pdf_path, PRINTER, printsettings)
+        if result == 0:
+            write_impress_datas(PRINTER, fileName, printsettings)
 
     for tmp_file_path in tmp_files_path:
         tmp_file_path.unlink()
-    
-    if fileName is not None and printsettings is not None and result == 0:
-        write_impress_datas(PRINTER, fileName, printsettings)
-        

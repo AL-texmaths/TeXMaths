@@ -106,4 +106,4 @@ if __name__ == "__main__":
         result = 0
         result = print_pdf(get_cours_file_path(file_name), printer, print_settings)
         if result == 0:
-            write_impress_datas(file_name, printer, print_settings)
+            write_impress_datas(printer, file_name, print_settings)
