@@ -1,5 +1,4 @@
+6e-Ch4-DSA;12x,duplexlong
+6e-Ch4-DSB;12x,duplexlong
 6e-Ch5-A2;12x
-6e-Ch5-E2;12x
-6e-Ch5-E3;12x
 6e-Ch5-A3;12x
-6e-Ch5-E4;12x
