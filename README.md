@@ -71,6 +71,14 @@ Les exécutables suivants doivent être installés et accessibles via le `PATH` 
 | ImageMagick (`magick`) | Conversion d'images et de GIF |
 | FFmpeg (`ffmpeg`) | Encodage et traitement des vidéos |
 
+## Journal d'impression
+
+Chaque commande d'impression réussie lancée par `src.impress` ou `src.printer`
+ajoute une ligne à `data/logs/impress.log` : date, imprimante, document et
+paramètres, séparés par `||`. Le succès correspond au code de retour de
+SumatraPDF, et ne garantit pas la sortie physique du document. Pour l'option
+`-big`, le journal indique le nom du document d'origine.
+
 ## Diagnostics et mises à jour
 
 Dans le menu « Mise à jour », les actions d'indexation des codes et des données
