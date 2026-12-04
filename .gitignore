@@ -26,6 +26,7 @@ data/latex/sequencages/sequencage-*-structure.tex
 data/graphics/pdf
 data/tmp
 data/logs
+data/brevet
 
 output
 dist
