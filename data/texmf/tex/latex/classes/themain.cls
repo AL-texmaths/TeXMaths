@@ -933,8 +933,12 @@
             &{\baselineskip15pt Date~:\kern82pt\\\hskip10pt\main@eval@maybe@newline@expl{\bfseries \main@eval@calculator@label@expl}}%
         \end{tblr}%
     \end{mdframed}\par\noindent
-    \ifx\chapter@cmp@expand\undefined\main@chapter@cmp@show@default@expl\else\chapter@cmp@tblr\fi
-    \par\vskip10pt\noindent
+    \ifx\chapter@cmp@expand\undefined
+        % \main@chapter@cmp@show@default@expl
+        \else
+            % \chapter@cmp@tblr
+        \fi
+    % \par\vskip10pt\noindent
     {\itshape\main@eval@consignes@value@expl}\par
     \ifnum\main@eval@presentation@value@expl>0\relax
         \main@eval@presentation@message\main@eval@presentation@value@expl
