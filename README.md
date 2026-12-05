@@ -49,6 +49,17 @@ src/
 │
 └── main.py
 
+## Demi-droite graduée
+
+Avec `texmaths-tikz`, la commande
+`\demidroitegraduee[max=2, subdivisions=1, echelle=1]` trace une demi-droite
+étiquetée de 0 à `max`, prolongée d'une unité jusqu'à la flèche. Les options
+indiquées sont les valeurs par défaut ; `subdivisions` est le nombre de parts
+par unité : `1` ne trace aucune graduation intermédiaire. `max` doit être un
+entier positif ou nul et `subdivisions` un entier strictement positif.
+L'ancienne syntaxe `\demidroitegraduee{max}{subdivisions}{echelle}` reste
+utilisable.
+
 ## Filtres de recherche des documents PDF
 
 Dans l'onglet « Documents », le bouton « Filtres » ouvre les sélections de

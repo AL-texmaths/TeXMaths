@@ -302,26 +302,57 @@
     \draw (0,0)circle(.75);
 \end{tikzpicture}}
 
-\def\demidroitegraduee#1#2#3{
-    \edef\testa{#1}
-    \edef\testb{#2}
-    \edef\testd{#3}
-    \edef\testc{\number\numexpr\testb-1\relax}
-    \begin{tikzpicture}[xscale=\testd,line width=0.8pt]
-        \foreach\numa in{0,...,\testa}{
-            \coordinate[label={[label distance=10pt]-90:\numa}](X)at(\numa,0);
-            \path(X)--+(0,0.2)coordinate(X1);
-            \path(X)--+(0,-0.2)coordinate(X2);
-            \draw[line width=1.5pt](X1)--(X2);
-            \foreach\numb in{1,...,\testc}{
-                \path(X)--+(\numb/\testb,0)coordinate(Y);
-                \path(Y)--+(0,0.1)coordinate(Y1);
-                \path(Y)--+(0,-0.1)coordinate(Y2);
-                \draw(Y1)--(Y2);
-            }
-            \draw[-latex](0,0)--(\testa+1,0);
-        }
-    \end{tikzpicture}
+% \demidroitegraduee[max=2, subdivisions=1, echelle=1]
+% max est le dernier entier étiqueté ; subdivisions est le nombre de parts par unité.
+% L'ancienne syntaxe \demidroitegraduee{max}{subdivisions}{echelle} reste valable.
+\pgfkeys{
+    /TeXMaths/DemiDroite/.cd,
+    max/.store in=\txmt@demidroite@max,
+    subdivisions/.store in=\txmt@demidroite@subdivisions,
+    echelle/.store in=\txmt@demidroite@echelle
+}
+\newcommand{\demidroitegraduee}{%
+    \@ifnextchar[{\txmt@demidroite@options}{%
+        \@ifnextchar\bgroup{\txmt@demidroite@ancienne}{\txmt@demidroite@options[]}%
+    }%
+}
+\newcommand{\txmt@demidroite@ancienne}[3]{%
+    \txmt@demidroite@options[max={#1}, subdivisions={#2}, echelle={#3}]%
+}
+\newcommand{\txmt@demidroite@options}[1][]{%
+    \begingroup
+    \pgfkeys{/TeXMaths/DemiDroite/.cd, max=2, subdivisions=1, echelle=1, #1}%
+    \edef\txmt@demidroite@max{\txmt@demidroite@max}%
+    \edef\txmt@demidroite@subdivisions{\txmt@demidroite@subdivisions}%
+    \edef\txmt@demidroite@echelle{\txmt@demidroite@echelle}%
+    \ifnum\txmt@demidroite@max<0
+        \PackageError{texmaths-tikz}{Le maximum doit etre un entier positif ou nul}{}%
+    \else
+        \ifnum\txmt@demidroite@subdivisions<1
+            \PackageError{texmaths-tikz}{Le nombre de subdivisions doit etre au moins 1}{}%
+        \else
+            \edef\txmt@demidroite@dernieresubdivision{%
+                \number\numexpr\txmt@demidroite@subdivisions-1\relax}%
+            \begin{tikzpicture}[xscale=\txmt@demidroite@echelle,line width=0.8pt]
+                \foreach\numa in{0,...,\txmt@demidroite@max}{
+                    \coordinate[label={[label distance=10pt]-90:\numa}](X)at(\numa,0);
+                    \path(X)--+(0,0.2)coordinate(X1);
+                    \path(X)--+(0,-0.2)coordinate(X2);
+                    \draw[line width=1.5pt](X1)--(X2);
+                    \ifnum\txmt@demidroite@subdivisions>1
+                        \foreach\numb in{1,...,\txmt@demidroite@dernieresubdivision}{
+                            \path(X)--+(\numb/\txmt@demidroite@subdivisions,0)coordinate(Y);
+                            \path(Y)--+(0,0.1)coordinate(Y1);
+                            \path(Y)--+(0,-0.1)coordinate(Y2);
+                            \draw(Y1)--(Y2);
+                        }
+                    \fi
+                }
+                \draw[-latex](0,0)--(\txmt@demidroite@max+1,0);
+            \end{tikzpicture}%
+        \fi
+    \fi
+    \endgroup
 }
 \newcommand{\hexagone}[2][1]{%
   \begin{scope}[shift={(#2)}]
