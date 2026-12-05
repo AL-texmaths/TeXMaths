@@ -473,3 +473,11 @@ mots:
     definition_orale: ""
     definition_rigoureuse: ""
     pictogramme: "$?<\\,....\\,<?$"
+  
+  - nom: 'Graduer (une demi-droite)'
+    niveau: 6e
+    definition_ecrite: |
+      Noter sur la demi-droite des graduations à intervalles réguliers.
+    definition_orale: ""
+    definition_rigoureuse: ""
+    pictogramme: ""

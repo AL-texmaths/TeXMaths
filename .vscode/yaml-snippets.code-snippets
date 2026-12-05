@@ -1,0 +1,15 @@
+{
+    "verbe-glossaire": {
+        "prefix": "verbe-glossaire",
+        "description": "Verbe du glossaire",
+        "body": [
+            "- nom: '${1:nom du verbe}'",
+            "  niveau: ${2:niveau}",
+            "  definition_ecrite: |",
+            "    ${3:definition écrite}",
+            "  definition_orale: \"\"",
+            "  definition_rigoureuse: \"\"",
+            "  pictogramme: \"\""
+        ]
+    }
+}
