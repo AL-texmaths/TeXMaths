@@ -1,0 +1,37 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\startdatakeys
+    \source{originale}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{RE}
+    \objectifsApprentissage{C3A1be,C3A1bf}
+    \motsCles{fractions, demi-droite graduée, abscisse}
+\enddatakeys
+\begin{document}%
+    Répondre aux questions ci-dessous.
+    \begin{center}
+        \begin{tikzpicture}[x=0.65cm]
+            \draw[->] (-0.4,0) -- (9.5,0);
+            \foreach \x in {1,2,4,5,7,8}
+                \draw (\x,0.12) -- (\x,-0.12);
+            \foreach \x in {0,3,6,9}
+                \draw[line width=0.8pt] (\x,0.16) -- (\x,-0.16);
+            \node[below=3pt] at (0,0) {$0$};
+            \node[below=3pt] at (3,0) {$1$};
+            \node[below=3pt] at (6,0) {$2$};
+            \node[below=3pt] at (9,0) {$3$};
+        \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}
+        \item Surligner au crayon à papier une unité sur la demi-droite graduée.
+        \item Combien d'unités voit-on sur cette demi-droite~?
+        \answerspace{1em}
+        \item En combien de parts égales les unités sont-elles partagées~?
+        \answerspace{1em}
+        \item Quel est le numérateur de la fraction $\dfrac{7}{3}$~?
+        \answerspace{1em}
+        \item En comptant les parts de gauche à droite, placer le point d'abscisse
+        $\dfrac{7}{3}$ sur la demi-droite.
+    \end{enumerate}
+\end{document}

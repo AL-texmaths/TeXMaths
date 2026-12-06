@@ -82,6 +82,50 @@ Les exécutables suivants doivent être installés et accessibles via le `PATH` 
 | ImageMagick (`magick`) | Conversion d'images et de GIF |
 | FFmpeg (`ffmpeg`) | Encodage et traitement des vidéos |
 
+## Fiches de remédiation
+
+Depuis la racine du projet :
+
+```bash
+python -m src.remediation_sheet --exercices competences/6e/remediation_placer_fraction.json --results ../TableauDC/devoirs_surveilles/output/6EME_G2_DS4_anonyme.ods --output data/latex/remediation/fiches.tex --compile
+```
+
+Le classeur ODS doit avoir une feuille `CORRECTION` dont les cinq premières
+colonnes sont `ID`, `Nom`, `Thème`, `Compétence`, `Niveau`. Enregistrer le
+classeur après recalcul des formules : le script lit leurs valeurs enregistrées.
+Les libellés de compétences doivent correspondre exactement aux clés du JSON.
+Dans l'exemple fourni, corriger `gaduée` en `graduée` dans le JSON et adapter
+ou retirer la compétence sur l'encadrement d'un nombre décimal, absente de ce
+classeur, avant de lancer la commande.
+Les niveaux `Non acquis` et `Fragile` utilisent la liste `NA/F` ; `Satisfaisant`
+utilise `S`, et `Très satisfaisant` utilise `TS`. Chaque liste contient des
+identifiants tels que `0985-c`, dans l'ordre souhaité.
+
+Toute compétence ou tout niveau manquant, ainsi qu'un résultat en double, est
+signalé avant l'écriture du fichier. La commande génère une fiche par élève,
+avec un tableau de compétences à compléter et tous les exercices correspondant
+à ses résultats. La numérotation des pages repart à 1 pour chaque élève.
+Les exercices sont séparés et restent sur une seule page
+lorsque leur hauteur le permet. Un exercice plus haut qu'une page peut être
+coupé : un avertissement est alors affiché lors de la compilation.
+Sans `--compile`, seul le fichier `.tex` est créé ; avec cette
+option, la recette `latexmk` de VS Code est appliquée et `latexmk` et LuaLaTeX
+doivent être accessibles dans le `PATH`.
+
+## Génération du glossaire
+
+Depuis la racine du projet, `python -m src.generate_glossary --compile` génère
+`glossaire-generated.tex`, puis compile `glossaire.tex` dans le même dossier avec
+la recette `latexmk` de VS Code. La sortie de compilation reste visible dans la
+console ; `latexmk` et LuaLaTeX doivent être accessibles dans le `PATH`.
+Après génération, la définition `\def\maxlevel{...}` dans `glossaire.tex` est
+mise à jour avec `--niveau-maximal` ; sans cette option, elle est vidée. Le fichier
+doit contenir exactement une telle définition, même sans `--compile`. S'il est
+absent, il est créé à partir de `templates/template-glossaire.tex` dans le même
+dossier.
+Le document LaTeX inclut `glossaire-generated.tex` : si une destination
+personnalisée est indiquée, elle doit porter ce nom pour être incluse.
+
 ## Journal d'impression
 
 Chaque commande d'impression réussie lancée par `src.impress` ou `src.printer`

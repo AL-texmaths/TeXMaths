@@ -13,5 +13,10 @@
     "prefix": "vertical",
     "body": ["│   "],
     "description": "Continuité verticale"
+  },
+  "Langage": {
+    "prefix": "langage",
+    "body": ["```$1", "$2", "```"],
+    "description": "Bloc de code avec langage"
   }
 }

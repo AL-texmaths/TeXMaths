@@ -41,7 +41,8 @@ mots:
     niveau: "6e"
     definition_ecrite: |
       Indiquer les grandeurs connues sur la figure, marquer par un codage
-      les grandeurs égales (longueurs, angles).
+      les grandeurs égales (longueurs, angles).\par\noindent
+
     definition_orale: ""
     definition_rigoureuse: ""
     pictogramme: "\\svg[scale=0.1]{glossaire-pictogramme-coder}"
@@ -274,7 +275,7 @@ mots:
   - nom: 'Ordonner'
     niveau: "6e"
     definition_ecrite: |
-      Mettre les nombres dans l'ordre croissant
+      Ranger les nombres dans l'ordre croissant
       (du plus petit au plus grand) ou décroissant
       (du plus grand au plus petit).
     definition_orale: ""
@@ -293,7 +294,7 @@ mots:
       Placer un nombre entre deux autres nombres.
     definition_orale: ""
     definition_rigoureuse: ""
-    pictogramme: "$...\\,<?<\\,...$"
+    pictogramme: "$...\\,<\\,?<\\,...$"
 
   - nom: 'Montrer'
     niveau: "4e"
@@ -328,7 +329,7 @@ mots:
   - nom: 'Indiquer'
     niveau: "6e"
     definition_ecrite: |
-      Voir \textbf{Donner}.
+      Ecrire une information sur une figure ou sur l'énoncé.
     definition_orale: ""
     definition_rigoureuse: ""
 
@@ -472,12 +473,30 @@ mots:
       arrondi au dixième, etc.).
     definition_orale: ""
     definition_rigoureuse: ""
-    pictogramme: "$?<\\,....\\,<?$"
+    pictogramme: " $?<\\,....\\,<\\;?$"
   
   - nom: 'Graduer (une demi-droite)'
     niveau: 6e
     definition_ecrite: |
       Noter sur la demi-droite des graduations à intervalles réguliers.
+    definition_orale: ""
+    definition_rigoureuse: ""
+    pictogramme: ""
+
+  - nom: 'Partager (une unité)'
+    niveau: 6e
+    definition_ecrite: |
+      Si l'unité est un segment, tracer des graduations pour faire
+      apparaître un certains nombre de parts.\par\noindent\warning
+      Les parts doivent être égales !
+    definition_orale: ""
+    definition_rigoureuse: ""
+    pictogramme: ""
+  
+  - nom: 'Retrancher'
+    niveau: 6e
+    definition_ecrite: |
+      Voir \texbf{Soustraire}.
     definition_orale: ""
     definition_rigoureuse: ""
     pictogramme: ""

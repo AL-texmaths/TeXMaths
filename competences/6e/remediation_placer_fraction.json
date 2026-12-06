@@ -1,0 +1,18 @@
+{
+  "J'ai compris comment placer une fraction sur une demi-droite graduée": {
+    "niveau": "6EME",
+    "id": {
+      "NA/F": ["0985-c", "0986-c", "0989-c", "0991-c", "0993-c"],
+      "S": ["0987-c", "0990-c", "0992-c", "0993-d"],
+      "TS": ["0994-c", "0995-c"]
+    }
+  },
+  "Je sais encadrer une fraction entre deux nombres entiers": {
+    "niveau": "6EME",
+    "id": {
+        "NA/F": ["0983-c"],
+      "S": ["0988-c"],
+      "TS": ["0984-c"]
+    }
+  }
+}

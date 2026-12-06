@@ -1,5 +1,11 @@
 \documentclass{article}
-\usepackage{texmaths-tikz}%
+\usepackage{tkz-base}
+
 \begin{document}
-\demidroitegraduee
+
+\begin{tikzpicture}
+\tkzInit[xmax=1,xstep=0.1, xmin=-0.5]
+\tkzDrawX[label=$t$,text=blue,color=red]
+\tkzLabelX[text=blue,below = 3pt]
+\end{tikzpicture}
 \end{document}

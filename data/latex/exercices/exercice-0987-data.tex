@@ -1,0 +1,33 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\startdatakeys
+    \source{originale}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{RE}
+    \objectifsApprentissage{C3A1be,C3A1bf}
+    \motsCles{fractions, demi-droite graduée, abscisse}
+\enddatakeys
+\begin{document}%
+    Répondre aux questions ci-dessous.
+    \begin{center}
+        \begin{tikzpicture}[x=2cm]
+            \draw[->] (-0.2,0) -- (3.3,0);
+            \foreach \x in {0,...,3}
+                \draw[line width=0.8pt] (\x,0.16) -- (\x,-0.16);
+            \foreach \x in {0,...,3}
+                \node[below=3pt] at (\x,0) {$\x$};
+        \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}
+        \item Surligner au crayon à papier une unité sur la demi-droite graduée
+        ci-dessus.
+        \item Combien d'unités voit-on sur cette demi-droite~?
+        \answerspace{1em}
+        \item En combien de parts égales faut-il partager chaque unité pour placer
+        la fraction $\dfrac{5}{4}$~?
+        \answerspace{1em}
+        \item Partager chaque unité de la demi-droite.
+        \item Sur la demi-droite, placer le point d'abscisse $\dfrac{5}{4}$.
+    \end{enumerate}
+\end{document}

@@ -1,0 +1,461 @@
+\documentclass{article}
+\usepackage[hmargin=30pt,vmargin=50pt]{geometry}
+\usepackage{tabularray}
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+\usepackage{texmaths-main}
+\usepackage[Comic Sans MS]{texmaths-fonts}
+\makeatletter
+\def\path@to@exercices{\detokenize{D:/Projects/TeXMaths/data/latex/exercices/}}
+\let\enonce\read@enonce
+\let\remediationreadexercice\read@exercice
+\makeatother
+\newbox\remediationbox
+\def\newexercice#1{\def\remediationnumber{#1}}
+\def\readexercice#1{%
+  \par\bigskip
+  \setbox\remediationbox=\vbox{%
+    \hsize=\linewidth
+    \noindent{\Large\textbf{Exercice \remediationnumber:}}\par\vskip10pt
+    \remediationreadexercice{#1}\par
+  }%
+  \ifdim\dimexpr\ht\remediationbox+\dp\remediationbox\relax>\textheight
+    \PackageWarning{remediation}{Exercice #1 plus haut qu'une page : coupure possible}%
+    \unvbox\remediationbox
+  \else
+    \box\remediationbox
+  \fi
+}
+\begin{document}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : AHAMED AHMED Abdul}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : AIT-ZIANE Semih}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : BAYRAM DIRIL Roméo-Cruz}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : BUTT MAHMOOD Annabia}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : CAMARA Coumba}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0987-c}
+\newexercice{2}
+\readexercice{0990-c}
+\newexercice{3}
+\readexercice{0992-c}
+\newexercice{4}
+\readexercice{0993-d}
+\newexercice{5}
+\readexercice{0984-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : CHANTALOU Tyliah}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0987-c}
+\newexercice{2}
+\readexercice{0990-c}
+\newexercice{3}
+\readexercice{0992-c}
+\newexercice{4}
+\readexercice{0993-d}
+\newexercice{5}
+\readexercice{0984-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : GHULAM Alyan Ali}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : JACQUES Alyssa}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : JOHN David}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : KARATAY Yohan}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : MADINDA BUKASA Rachel}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0984-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : MARKUZ Alicia}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : MUHAMMAD Abedullah}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : NGOMA MABETA Fatima}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : NICOLAS TOBAL-GONZOLAN Melvin}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : OUBAHA Lamiya}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : PETITJEAN Maëline}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : RODRIGUES FURTADO Kaylan}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : SARRE Jean-Baptiste}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0985-c}
+\newexercice{2}
+\readexercice{0986-c}
+\newexercice{3}
+\readexercice{0989-c}
+\newexercice{4}
+\readexercice{0991-c}
+\newexercice{5}
+\readexercice{0993-c}
+\newexercice{6}
+\readexercice{0983-c}
+\clearpage
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : TOUMI Sohëyl}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Représenter&J'ai compris comment placer une fraction sur une demi-droite graduée&&&&\\
+Représenter&Je sais encadrer une fraction entre deux nombres entiers&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0987-c}
+\newexercice{2}
+\readexercice{0990-c}
+\newexercice{3}
+\readexercice{0992-c}
+\newexercice{4}
+\readexercice{0993-d}
+\newexercice{5}
+\readexercice{0984-c}
+\end{document}
