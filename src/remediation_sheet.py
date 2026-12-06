@@ -143,21 +143,38 @@ def render_latex(exercises: dict[str, dict[str, list[str]]], students: dict[str,
     exercise_path = (ROOT / "data" / "latex" / "exercices").as_posix() + "/"
     lines = [
         r"\documentclass{article}",
-        r"\usepackage[hmargin=30pt,vmargin=30pt]{geometry}",
+        r"\usepackage[hmargin=30pt,vmargin=50pt]{geometry}",
         r"\usepackage{tabularray}",
+        r"\PassOptionsToPackage{hypertexnames=false}{hyperref}",
         r"\usepackage{texmaths-main}",
         r"\usepackage[Comic Sans MS]{texmaths-fonts}",
         r"\makeatletter",
         r"\def\path@to@exercices{\detokenize{" + exercise_path + "}}",
         r"\let\enonce\read@enonce",
-        r"\let\readexercice\read@exercice",
+        r"\let\remediationreadexercice\read@exercice",
         r"\makeatother",
-        r"\def\newexercice#1{\vskip20pt\par\noindent{\Large\textbf{Exercice #1: }}\vskip10pt\par\noindent}",
+        r"\newbox\remediationbox",
+        r"\def\newexercice#1{\def\remediationnumber{#1}}",
+        r"\def\readexercice#1{%",
+        r"  \par\bigskip",
+        r"  \setbox\remediationbox=\vbox{%",
+        r"    \hsize=\linewidth",
+        r"    \noindent{\Large\textbf{Exercice \remediationnumber:}}\par\vskip10pt",
+        r"    \remediationreadexercice{#1}\par",
+        r"  }%",
+        r"  \ifdim\dimexpr\ht\remediationbox+\dp\remediationbox\relax>\textheight",
+        r"    \PackageWarning{remediation}{Exercice #1 plus haut qu'une page : coupure possible}%",
+        r"    \unvbox\remediationbox",
+        r"  \else",
+        r"    \box\remediationbox",
+        r"  \fi",
+        r"}",
         r"\begin{document}",
     ]
     for index, student in enumerate(students.values()):
         if index:
             lines.append(r"\clearpage")
+            lines.append(r"\setcounter{page}{1}")
         lines.extend([
             r"{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt",
             r"\noindent\textbf{Élève : " + escape_latex(student.name) + r"}\par\vskip10pt",

@@ -104,7 +104,11 @@ identifiants tels que `0985-c`, dans l'ordre souhaité.
 Toute compétence ou tout niveau manquant, ainsi qu'un résultat en double, est
 signalé avant l'écriture du fichier. La commande génère une fiche par élève,
 avec un tableau de compétences à compléter et tous les exercices correspondant
-à ses résultats. Sans `--compile`, seul le fichier `.tex` est créé ; avec cette
+à ses résultats. La numérotation des pages repart à 1 pour chaque élève.
+Les exercices sont séparés et restent sur une seule page
+lorsque leur hauteur le permet. Un exercice plus haut qu'une page peut être
+coupé : un avertissement est alors affiché lors de la compilation.
+Sans `--compile`, seul le fichier `.tex` est créé ; avec cette
 option, la recette `latexmk` de VS Code est appliquée et `latexmk` et LuaLaTeX
 doivent être accessibles dans le `PATH`.
 

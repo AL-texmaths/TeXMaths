@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,6 +65,9 @@ class RemediationSheetTests(unittest.TestCase):
         students = load_results(self.ods, list(exercises))
         latex = render_latex(exercises, students)
         first, second = latex.split(r"\clearpage")
+        self.assertIn(r"\PassOptionsToPackage{hypertexnames=false}{hyperref}", first)
+        self.assertNotIn(r"\setcounter{page}{1}", first)
+        self.assertTrue(second.lstrip().startswith(r"\setcounter{page}{1}"))
         self.assertIn(r"Anne \& Zoé", first)
         self.assertIn(r"\readexercice{0985-c}", first)
         self.assertIn(r"\readexercice{0986-c}", first)
@@ -73,6 +77,49 @@ class RemediationSheetTests(unittest.TestCase):
         self.assertIn(r"\readexercice{0984-c}", second)
         self.assertIn(r"\newexercice{1}", second)
         self.assertNotIn(r"\readexercice{0988-c}", second)
+
+    @unittest.skipUnless(shutil.which("lualatex") and shutil.which("pdftotext"), "LuaLaTeX et pdftotext requis")
+    def test_exercises_stay_together_when_they_fit_and_long_ones_remain_visible(self):
+        rendered = render_latex(load_exercises(self.source), load_results(self.ods, list(self.data)))
+        macros = r"\newbox\remediationbox" + rendered.split(r"\newbox\remediationbox", 1)[1].split(
+            r"\begin{document}", 1
+        )[0]
+        long_content = "\n".join(rf"LONG{i:02d}\par\bigskip" for i in range(30))
+        document = (
+            r"\documentclass{article}" "\n"
+            r"\setlength{\textheight}{200pt}" "\n"
+            r"\def\remediationreadexercice#1{\csname contenu#1\endcsname}" "\n"
+            + macros
+            + r"\expandafter\def\csname contenu0001-a\endcsname{COURTDEBUT\par\vspace{45pt}COURTFIN}"
+            + "\n"
+            + r"\expandafter\def\csname contenu0002-a\endcsname{" + long_content + "}\n"
+            + r"\begin{document}" "\n"
+            + r"\vspace*{125pt}AVANT\par" "\n"
+            + r"\newexercice{1}\readexercice{0001-a}" "\n"
+            + r"\newexercice{2}\readexercice{0002-a}" "\n"
+            + r"\end{document}" "\n"
+        )
+        tex = self.directory / "pagination.tex"
+        tex.write_text(document, encoding="utf-8")
+        result = subprocess.run(
+            ["lualatex", "-interaction=nonstopmode", "-halt-on-error", tex.name],
+            cwd=self.directory, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Package remediation Warning: Exercice 0002-a", result.stdout)
+        pdf = subprocess.check_output(
+            ["pdftotext", "-layout", str(tex.with_suffix(".pdf")), "-"]
+        ).decode("utf-8")
+        pages = pdf.split("\f")
+        short_page = next(page for page in pages if "COURTDEBUT" in page)
+        self.assertNotIn("AVANT", short_page)
+        self.assertIn("Exercice 1:", short_page)
+        self.assertIn("COURTFIN", short_page)
+        self.assertTrue(all(f"LONG{i:02d}" in pdf for i in range(30)))
+        self.assertNotEqual(
+            next(i for i, page in enumerate(pages) if "LONG00" in page),
+            next(i for i, page in enumerate(pages) if "LONG29" in page),
+        )
 
     def test_missing_competence_and_student_result_are_errors(self):
         with self.assertRaisesRegex(ValueError, "absentes de CORRECTION"):
