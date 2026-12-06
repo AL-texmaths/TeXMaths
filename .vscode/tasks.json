@@ -21,7 +21,8 @@
                 "-m",
                 "src.generate_glossary",
                 "--niveau-maximal",
-                "${input:glossaireNiveauMaximal}"
+                "${input:glossaireNiveauMaximal}",
+                "--compile",
             ],
             "windows": {
                 "command": "${workspaceFolder}\\scripts\\run_python.bat"

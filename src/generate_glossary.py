@@ -3,7 +3,9 @@
 
 from pathlib import Path
 import argparse
+import os
 import re
+import subprocess
 import unicodedata
 
 import yaml
@@ -74,7 +76,20 @@ def generer_latex(
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text("".join(ligne + "\n" for ligne in lignes), encoding="utf-8")
-    print(f"{len(selection)} mots exportés dans : {destination}")
+    print(f"{len(selection)} mots exportés dans : {destination}", flush=True)
+
+
+def mettre_a_jour_niveau(fichier: Path, niveau_maximal: str | None) -> None:
+    contenu = fichier.read_bytes().decode("utf-8")
+    motif = r"(?m)(^[ \t]*\\def[ \t]*\\maxlevel[ \t]*\{)[^{}\r\n]*(\})"
+    contenu_modifie, nombre = re.subn(
+        motif, lambda match: match.group(1) + (niveau_maximal or "") + match.group(2),
+        contenu,
+    )
+    if nombre != 1:
+        raise ValueError(f"{fichier} doit contenir exactement une définition de \\maxlevel.")
+    if contenu_modifie != contenu:
+        fichier.write_bytes(contenu_modifie.encode("utf-8"))
 
 
 def main():
@@ -93,9 +108,29 @@ def main():
         "--niveau-maximal", choices=NIVEAUX,
         help="Ne garder que ce niveau et les niveaux précédents (ex. 5e : 6e, 5e).",
     )
+    parser.add_argument(
+        "--compile", action="store_true",
+        help="Compiler glossaire.tex dans le dossier du fichier généré avec latexmk.",
+    )
     args = parser.parse_args()
     destination = args.destination or args.source.parent / "glossaire-generated.tex"
+    glossaire = destination.parent / "glossaire.tex"
+    if destination.resolve() == glossaire.resolve():
+        parser.error("La destination ne peut pas être glossaire.tex.")
     generer_latex(args.source, destination, args.niveau_maximal)
+    mettre_a_jour_niveau(glossaire, args.niveau_maximal)
+    if args.compile:
+        project_root = Path(__file__).resolve().parents[1]
+        subprocess.run(
+            [
+                "latexmk", "-r", str(project_root / "data" / "latex" / ".latexmkrc"),
+                "-lualatex", "-synctex=1", "-interaction=nonstopmode",
+                "-file-line-error", "-shell-escape", "-recorder", "glossaire.tex",
+            ],
+            cwd=destination.parent.resolve(),
+            env={**os.environ, "PROJECT_ROOT": str(project_root)},
+            check=True,
+        )
 
 
 if __name__ == "__main__":
