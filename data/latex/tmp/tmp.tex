@@ -1,0 +1,37 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\startdatakeys
+    \source{PNM6E2025}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{RA}
+    \objectifsApprentissage{C3A3bi}
+\enddatakeys
+\begin{document}%
+Dans un cocktail, il y a $\dfrac15$ de jus de fraise,
+$\dfrac3{10}$ de jus d'ananas et $\dfrac1{10}$ de jus de litchi.
+\medskip\par\noindent
+Sur le diagramme circulaire ci-dessous, associe chaque couleur au
+bon jus de fruit.
+\begin{center}
+    \begin{tikzpicture}
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (90:1);
+        \coordinate (B) at (162:1);
+        \coordinate (C) at (198:1);
+        \coordinate (D) at (-18:1);
+        \draw[fill=\currentcolor](O)--(A)arc(90:162:1)--cycle;
+        \nextcolor
+        \draw[fill=\currentcolor](O)--(B)arc(162:198:1)--cycle;
+        \nextcolor
+        \draw[fill=\currentcolor](O)--(C)arc(198:342:1)--cycle;
+        \nextcolor
+        \draw[fill=\currentcolor](O)--(D)arc(-18:90:1)--cycle;
+        \draw(O)--(A);
+        \draw(O)--(B);
+        \draw(O)--(C);
+        \draw(O)--(D);
+        \draw(O)circle(1);
+    \end{tikzpicture}
+\end{center}
+\end{document}
