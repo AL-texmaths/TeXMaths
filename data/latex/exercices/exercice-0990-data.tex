@@ -1,0 +1,52 @@
+\documentclass[exercice]{thedocument}%
+\startdatakeys
+    \source{PNM6E2025}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{RE}
+    \objectifsApprentissage{C3A3bd}
+\enddatakeys
+\begin{document}%
+    \begin{enumerate}
+        \item Sur l'axe gradué ci-dessous, indiquer l'abscisse des points
+        \mathspoint{A}, \mathspoint{B}, \mathspoint{C} et \mathspoint{D}.%
+        \par\noindent
+        \begin{tikzpicture}[x=0.3cm]
+            \draw[->] (0,0) -- (21,0);
+            \foreach \x in {0,...,20}
+                \draw[line width=0.5pt](\x,0.1) --(\x,-0.1);
+            \foreach \x in {0,...,6}
+                \draw[line width=0.8pt] ({3*\x},0.16) -- ({3*\x},-0.16);
+            \node[below=3pt] at (0,0) {$0$};
+            \node[below=3pt] at (3,0) {$1$};
+            \node[above=7pt] at (1,0) {\mathspoint{A}};
+            \draw[->](1,0.3)--(1,0.15);
+            \node[above=7pt] at (8,0) {\mathspoint{B}};
+            \draw[->](8,0.3)--(8,0.15);
+            \node[above=7pt] at (12,0) {\mathspoint{C}};
+            \draw[->](12,0.3)--(12,0.2);
+            \node[above=7pt] at (19,0) {\mathspoint{D}};
+            \draw[->](19,0.3)--(19,0.15);
+        \end{tikzpicture}
+        \item Sur l'axe gradué ci-dessous, indiquer l'abscisse des points
+        \mathspoint{E}, \mathspoint{F}, \mathspoint{G} et \mathspoint{H}.%
+        \par\noindent
+        \begin{tikzpicture}[x=0.25cm]
+            \draw[->] (0,0) -- (30,0);
+            \foreach \x in {0,...,29}
+                \draw[line width=0.5pt](\x,0.1) --(\x,-0.1);
+            \foreach \x in {0,...,4}
+                \draw[line width=0.8pt] ({6*\x},0.16) -- ({6*\x},-0.16);
+            \node[below=7pt] at (0,0) {$0$};
+            \node[below=7pt] at (6,0) {$1$};
+            \node[above=7pt] at (1,0) {\mathspoint{E}};
+            \draw[->](1,0.3)--(1,0.15);
+            \node[above=7pt] at (3,0) {\mathspoint{F}};
+            \draw[->](3,0.3)--(3,0.15);
+            \node[above=7pt] at (12,0) {\mathspoint{G}};
+            \draw[->](12,0.3)--(12,0.2);
+            \node[above=7pt] at (29,0) {\mathspoint{H}};
+            \draw[->](29,0.3)--(29,0.15);
+        \end{tikzpicture}
+    \end{enumerate}
+\end{document}

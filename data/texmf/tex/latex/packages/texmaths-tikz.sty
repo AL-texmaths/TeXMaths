@@ -433,6 +433,35 @@
 \definecolor{gridcol}{RGB}{176,196,222}
 \definecolor{ptcol}{RGB}{90,90,200}
 
+\pgfkeys{
+    /TeXMaths/fractionSegmentSurligne/.is family,
+    /TeXMaths/fractionSegmentSurligne/numerateur/.store in=\fractionSegmentSurligne@numerateur,
+    /TeXMaths/fractionSegmentSurligne/denominateur/.store in=\fractionSegmentSurligne@denominateur,
+}
+\NewDocumentCommand{\fractionSegmentSurligne}{m m O{}}{%
+    \begingroup
+    \let\fractionSegmentSurligne@numerateur\relax
+    \let\fractionSegmentSurligne@denominateur\relax
+    \pgfkeys{
+        /TeXMaths/fractionSegmentSurligne/.cd,
+        #1,
+        #2,
+    }%
+    \ifx\fractionSegmentSurligne@numerateur\relax
+        \PackageError{texmaths-tikz}{Missing `numerateur' key}{Provide `numerateur=<value>' as the first argument.}%
+    \fi
+    \ifx\fractionSegmentSurligne@denominateur\relax
+        \PackageError{texmaths-tikz}{Missing `denominateur' key}{Provide `denominateur=<value>' as the second argument.}%
+    \fi
+    \begin{tikzpicture}[x=1cm,#3]
+        \fill[\currentcolor!50] (0,-0.08) rectangle (\fractionSegmentSurligne@numerateur,0.08);
+        \draw (0,0) -- (\fractionSegmentSurligne@denominateur,0);
+        \foreach \x in {0,...,\fractionSegmentSurligne@denominateur}
+            \draw[line width=0.8pt] (\x,0.16) -- (\x,-0.16);
+    \end{tikzpicture}%
+    \endgroup
+}
+
 % Macro : trace une croix × au point (#1, #2) dans le repère TikZ courant
 \def\ptmarksize{0.1}
 \newcommand{\ptmark}[2]{%
