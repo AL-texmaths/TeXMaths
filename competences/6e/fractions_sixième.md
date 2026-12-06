@@ -54,13 +54,15 @@ Encadrer les fractions suivantes par deux nombres entiers consécutifs~:
 3. 1065/25
 ## Placer un point dont l'abscisse est une fraction simple
 ### Panoramaths
-|9 p. 34|Rajouter le 0 et le 1 et une seule écriture|Fragile| ID-0989
-|10 p. 34||Satisfaisant| ID-0990
-|12 p. 34||Fragile|
-|13 p. 34||Satisfaisant|
-|20 p. 34||Fragile|
-|16 et 17 p. 35||Très satisfaisant|
-|21 p. 35||Satisfaisant|
+
+|9 p. 34|Rajouter le 0 et le 1 et une seule écriture|Fragile| ID-0989|
+|-|-|-|-|
+|10 p. 34||Satisfaisant| ID-0990|
+|12 p. 34||Fragile| ID-0991|
+|13 p. 34||Satisfaisant| ID-0992|
+|20 p. 34||Fragile| ID-0993-c|
+|16 et 17 p. 35||Très satisfaisant| ID-0994 et ID-0995|
+|21 p. 35||Satisfaisant|ID-0993-d|
 ### Connaissance
 1. Vocabulaire
   - fraction
