@@ -117,6 +117,33 @@ class GenerateGlossaryTests(unittest.TestCase):
             main()
         self.assertEqual(self.glossaire.read_bytes(), b"avant\r\n\\def\\maxlevel{}\r\napres\n")
 
+    def test_missing_glossary_is_created_from_local_template_before_compilation(self):
+        self.write_words([{"nom": "A", "niveau": "5e", "definition_ecrite": "A"}])
+        self.glossaire.unlink()
+        template = self.glossaire.parent / "templates" / "template-glossaire.tex"
+        template.parent.mkdir()
+        template_content = b"modele\r\n\\def\\maxlevel{}\r\nfin\n"
+        template.write_bytes(template_content)
+
+        def verify_compilation(command, **kwargs):
+            self.assertEqual(self.glossaire.read_bytes(), b"modele\r\n\\def\\maxlevel{5e}\r\nfin\n")
+
+        with patch.object(sys, "argv", ["generate_glossary", "--compile", "--niveau-maximal", "5e", str(self.source)]), \
+             patch("src.generate_glossary.subprocess.run", side_effect=verify_compilation) as compile_latex:
+            main()
+        compile_latex.assert_called_once()
+        self.assertEqual(template.read_bytes(), template_content)
+
+    def test_missing_template_is_reported_without_creating_glossary(self):
+        self.write_words([])
+        self.glossaire.unlink()
+        with patch.object(sys, "argv", ["generate_glossary", "--compile", str(self.source)]), \
+             patch("src.generate_glossary.subprocess.run") as compile_latex:
+            with self.assertRaises(FileNotFoundError):
+                main()
+        self.assertFalse(self.glossaire.exists())
+        compile_latex.assert_not_called()
+
     def test_missing_or_duplicate_macro_fails_without_compiling(self):
         self.write_words([])
         for content in (b"no macro", b"\\def\\maxlevel{}\n\\def\\maxlevel{5e}\n"):

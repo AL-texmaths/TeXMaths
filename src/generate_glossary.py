@@ -118,6 +118,11 @@ def main():
     if destination.resolve() == glossaire.resolve():
         parser.error("La destination ne peut pas être glossaire.tex.")
     generer_latex(args.source, destination, args.niveau_maximal)
+    if not glossaire.exists():
+        modele = glossaire.parent / "templates" / "template-glossaire.tex"
+        contenu_modele = modele.read_bytes()
+        with glossaire.open("xb") as fichier:
+            fichier.write(contenu_modele)
     mettre_a_jour_niveau(glossaire, args.niveau_maximal)
     if args.compile:
         project_root = Path(__file__).resolve().parents[1]

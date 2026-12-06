@@ -90,7 +90,9 @@ la recette `latexmk` de VS Code. La sortie de compilation reste visible dans la
 console ; `latexmk` et LuaLaTeX doivent être accessibles dans le `PATH`.
 Après génération, la définition `\def\maxlevel{...}` dans `glossaire.tex` est
 mise à jour avec `--niveau-maximal` ; sans cette option, elle est vidée. Le fichier
-doit exister et contenir exactement une telle définition, même sans `--compile`.
+doit contenir exactement une telle définition, même sans `--compile`. S'il est
+absent, il est créé à partir de `templates/template-glossaire.tex` dans le même
+dossier.
 Le document LaTeX inclut `glossaire-generated.tex` : si une destination
 personnalisée est indiquée, elle doit porter ce nom pour être incluse.
 
