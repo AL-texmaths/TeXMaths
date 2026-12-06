@@ -1,0 +1,7 @@
+if [[ -e "$PROJECT_ROOT/.bashrc" ]]; then
+    source "$PROJECT_ROOT/.bashrc"
+elif [[ "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]]; then
+    exec "$BASH" --login -i
+else
+    exec "$BASH" -i
+fi
