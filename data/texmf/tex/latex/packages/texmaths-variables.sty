@@ -117,6 +117,14 @@
     \end{center}%
     \exercices@enumerate@item=1%
 }
+\def\simpleCalcListThreeColumns{%
+    \begin{multicols}{3}%
+        \simpleCalcList
+    \end{multicols}%
+}
+\newcommand{\simpleCalcListInlineSansNumeros}{%
+  {\setlist[texmathsCalcInline]{label={}}\simpleCalcListInline}%
+}
 \def\startexpr{\begingroup\let\+\define@expr}
 \def\endexpr{\endgroup}
 \makeatother

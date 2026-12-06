@@ -1,0 +1,14 @@
+\documentclass[exercice]{thedocument}%
+\nodata
+\begin{document}%
+\>rectangle={%
+    \begin{tikzpicture}[scale=0.5]
+        \draw(0,0)rectangle(8,1);
+        \foreach \x in {1,2,...,7}
+            \draw(\x,0)--(\x,1);
+    \end{tikzpicture}};
+\>expr1=$\dfrac28$ de l'unité en vert.;%
+\>expr2=$\dfrac{1}{2}$ de l'unité en bleu.;%
+\>expr3=$\dfrac{1}{4}$ de l'unité en rouge.;%
+\enonce{1000}%
+\end{document}

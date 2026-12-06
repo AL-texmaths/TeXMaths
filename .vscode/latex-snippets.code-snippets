@@ -103,6 +103,11 @@
 		"body":"\\simpleCalcList$0",
 		"description":"simple calcul list vertical"
 	},
+	"Simple calcul list three columns":{
+		"prefix": "CL3C",
+		"body": "\\simpleCalcListThreeColumns$0",
+		"description":"simple calcul list three columns"
+	},
 	"Activité vidéo": {
 		"prefix": "video",
 		"body": [
