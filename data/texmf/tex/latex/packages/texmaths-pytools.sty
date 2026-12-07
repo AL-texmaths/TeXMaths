@@ -9,7 +9,7 @@
         local python = "\luaescapestring{\texmaths@python@exe}"
         local project_root = "\luaescapestring{\texmaths@path@root}"
         if python == "" or project_root == "" then
-            tex.error("texmaths-pytools: Python executable or project root not found")
+            tex.sprint("\\PackageWarning{texmaths-pytools}{Python executable or project root not found}")
         else
             local quote = string.char(34)
             local cd = "cd "
@@ -27,8 +27,15 @@
             print("Executing: " .. cmd)
             local ok, reason, code = os.execute(cmd)
             if ok ~= true and ok ~= 0 then
-                tex.error("texmaths-pytools: Python command failed",
-                          {tostring(reason) .. " " .. tostring(code)})
+                local details = ""
+                if reason ~= nil then
+                    details = ": " .. tostring(reason)
+                    if code ~= nil then
+                        details = details .. " " .. tostring(code)
+                    end
+                end
+                tex.sprint("\\PackageWarning{texmaths-pytools}{Python command failed" ..
+                           details .. "}")
             end
             print("=== End Python ===")
         end
