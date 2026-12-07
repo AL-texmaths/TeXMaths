@@ -1,0 +1,52 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{tkz-euclide}
+\startdatakeys
+    \source{PNM6E2026}
+    \BO{2026}
+    \cycle{3}
+    \automatismes{C3C2au}
+\enddatakeys
+\begin{document}%
+    \def\scale{0.6}%
+    Dans chaque cas, construire une droite \mathspoint{(d)}
+    pour qu'elle soit un axe de symétrie de la figure.
+    \begin{enumerate}
+        \item \begin{tikzpicture}[baseline=(current bounding box.north),scale=\scale]
+            \coordinate(O)at(3,3);
+            \coordinate(O')at(4,4);
+            \coordinate(A0)at(3,4);
+            \path(A0)--+(0,2)coordinate(A1);
+            \path(A1)--+(-2,0)coordinate(A2);
+            \path(A2)--+(0,-2)coordinate(A3);
+            \tkzDefPointsBy[reflection=over O--O'](A0,A1,A2,A3){B0,B1,B2,B3}
+            \fill[\currentcolor](A0)\foreach\num in{1,2,3}%
+            {--(A\num)}--cycle;
+            \filldraw[fill=\currentcolor](B0)\foreach\num in{1,2,3}%
+            {--(B\num)}--cycle;
+            \draw[gray](0,0)grid(8,7);
+            \draw[\currentcolor!75!black, thick](A0)\foreach\num in{1,2,3}%
+                {--(A\num)}--cycle;
+            \draw[\currentcolor!75!black, thick](B0)\foreach\num in{1,2,3}%
+                {--(B\num)}--cycle;
+        \end{tikzpicture}
+        \item \begin{tikzpicture}[baseline=(current bounding box.north),scale=\scale]
+            \coordinate(O)at(3,0);
+            \coordinate(O')at(3,1);
+            \coordinate(A0)at(4,2);
+            \path(A0)--+(-2,2)coordinate(A1);
+            \path(A1)--+(-1,-1)coordinate(A2);
+            \path(A2)--+(2,-2)coordinate(A3);
+            \tkzDefPointsBy[reflection=over O--O'](A0,A1,A2,A3){B0,B1,B2,B3}
+            \fill[\currentcolor](A0)\foreach\num in{1,2,3}%
+            {--(A\num)}--cycle;
+            \filldraw[fill=\currentcolor](B0)\foreach\num in{1,2,3}%
+            {--(B\num)}--cycle;
+            \filldraw[fill=\currentcolor!85!black](A0)--(3,3)--(2,2)--(3,1)--cycle;
+            \draw[gray](0,0)grid(6,5);
+            \draw[\currentcolor!75!black, thick](A0)\foreach\num in{1,2,3}%
+                {--(A\num)}--cycle;
+            \draw[\currentcolor!75!black, thick](B0)\foreach\num in{1,2,3}%
+                {--(B\num)}--cycle;
+        \end{tikzpicture}
+    \end{enumerate}
+\end{document}
