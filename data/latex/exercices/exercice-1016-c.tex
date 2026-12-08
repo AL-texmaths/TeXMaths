@@ -1,0 +1,24 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\nodata
+\begin{document}%
+\>fig={%
+    \begin{tikzpicture}
+        \coordinate (A1) at (0,0);
+        \coordinate (A2) at (3,2);
+        \coordinate (A3) at (4,2);
+        \coordinate (A4) at (2.7,3.7);
+        \coordinate (A5) at (0.5,4.2);
+        \coordinate (A6) at (-1,2.4);
+        \coordinate (D1) at (1.1,-1);
+        \coordinate (D2) at (-1,5);
+        \foreach \i in {1,...,6}{
+            \tkzDefPointBy[reflection=over D1--D2](A\i)\tkzGetPoint{S\i}
+        }
+        \tkzDrawPoints[color=white](S1,S2,S3,S4,S5,S6)
+        \draw (D1)--(D2) node[above right] {$(d)$};
+        \draw[thick] (A1)--(A2)--(A3)--(A4)--(A5)--(A6)--cycle;
+    \end{tikzpicture}
+};
+\enonce{1016}%
+\end{document}
