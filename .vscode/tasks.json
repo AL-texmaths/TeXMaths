@@ -1,6 +1,22 @@
 {
     "tasks": [
         {
+            "label": "Open focused PDF with PDF-XChange",
+            "type": "process",
+            "command": "\\Root\\Programmes\\PDF-XChange\\PDFXEdit.exe",
+            "args": [
+                "${fileDirname}\\${fileBasenameNoExtension}.pdf"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+            },
+        {
             "label": "Compiler les PDF manquants",
             "type": "shell",
             "command": "find ${input:findArgs} | while read -r tex; do pdf=\"${tex%.tex}.pdf\"; [ -e \"$pdf\" ] || latexmk -pdf \"$tex\"; done",
