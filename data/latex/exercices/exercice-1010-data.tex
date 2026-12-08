@@ -1,0 +1,26 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\startdatakeys
+    \source{PNM6E2025}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{RE}
+    \objectifsApprentissage{C3C2au}
+\enddatakeys
+\begin{document}%
+    Construire le symétrique du segment \mathspoint{[CD]}
+    par rapport à \mathspoint{(d)}.
+    \begin{center}
+        \begin{tikzpicture}[x=1cm]
+            \coordinate(C)at(0,0);
+            \node[above=6pt]at(C){\mathspoint{C}};
+            \draw(0,0.1)--(0,-0.1);
+            \coordinate(D)at(5,0);
+            \node[above=6pt]at(D){\mathspoint{D}};
+            \draw(5,0.1)--(5,-0.1);
+            \draw[\markscolor](-1,-2)--(6,-0.5);
+            \node at(6,-1){\textcolor{\markscolor}{\mathspoint{(d)}}};
+            \draw(C)--(D);
+        \end{tikzpicture}
+    \end{center}
+\end{document}

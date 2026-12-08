@@ -90,10 +90,10 @@ $f(x) = (x-1)(x+3)$ \quad et \quad $g(x) = 2x+1$.
 %]
 %% C1 = courbe parabolique f(x)=(x-1)(x+3)
 %\addplot[thick, domain=-4.2:3.2, samples=80] {(x-1)*(x+3)};
-%\node[above left, font=\small] at (axis cs:-3.8,4.5) {$\mathcal{C}_1$};
+%\node[above left, font=\small] at (axis cs:-3.8,4.5) {$\mathscircle{C}_1$};
 %% C2 = droite g(x)=2x+1
 %\addplot[thick, domain=-4.2:3.2, samples=2] {2*x+1};
-%\node[below right, font=\small] at (axis cs:2,4) {$\mathcal{C}_2$};
+%\node[below right, font=\small] at (axis cs:2,4) {$\mathscircle{C}_2$};
 %\end{axis}
 %\end{tikzpicture}
 %Fin Tikz
@@ -102,8 +102,8 @@ $f(x) = (x-1)(x+3)$ \quad et \quad $g(x) = 2x+1$.
 \begin{pspicture*}(-4.5,-5.5)(3.5,5.5)
 \psaxes[linewidth=1.25pt,labelFontSize=\scriptstyle]{->}(0,0)(-4.5,-5.5)(3.5,5.5)
 \psplot[plotpoints=2000,linewidth=1.25pt,linecolor=red]{-4}{2.5}{x 1 sub x 3 add mul}
-\uput[r](-3.5,3.5){\red $\mathcal{C}_1$}
-\psplot[plotpoints=200,linewidth=1.25pt]{-4}{2.5}{x 2 mul 1 add}\uput[r](-2.7,-4.5){ $\mathcal{C}_2$}
+\uput[r](-3.5,3.5){\red $\mathscircle{C}_1$}
+\psplot[plotpoints=200,linewidth=1.25pt]{-4}{2.5}{x 2 mul 1 add}\uput[r](-2.7,-4.5){ $\mathscircle{C}_2$}
 \end{pspicture*}
 %fin PSTricks
 \end{center}
