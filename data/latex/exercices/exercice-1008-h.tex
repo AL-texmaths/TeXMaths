@@ -1,0 +1,23 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\nodata
+\begin{document}%
+\>fig={%
+    \begin{tikzpicture}[scale=0.4]
+        \coordinate(A0)at(3,2);
+        \coordinate(A1)at(5,1);
+        \coordinate(A2)at(11,1);
+        \coordinate(A3)at(5,4);
+        \coordinate(A4)at(3,7);
+        \draw[step=1cm,gray,very thin](0,0)grid(18,12);
+        \filldraw[
+            draw=black,
+            fill=\currentcolor,
+            fill opacity=0.5
+            ](A0)--(A1)--(A2)--(A3)--(A4)--cycle;
+        \draw[\markscolor](2,12)--(14,0);
+        \node[below left]at(2,12){\textcolor{\markscolor}{\mathspoint{(d)}}};
+    \end{tikzpicture}
+};
+\enonce{1008}%
+\end{document}

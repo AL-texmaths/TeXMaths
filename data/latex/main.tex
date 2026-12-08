@@ -1,4 +1,4 @@
-\documentclass[Comic Sans MS]{themain}
+\documentclass[Comic Sans MS, Rainbow1]{themain}
 \begin{document}
 % =================================
 % Ordre des compétences sur Pronote
@@ -180,7 +180,7 @@ calculatrice=autorisée%
         }{0198-a/2,0222-a/3,0194-a/6,0485-a/1,0486-a/1,0487-a/2,0488-a/5}
 \endsequence
 % endregion
-\sequence{Sym\'etrie\ axiale}\hiddentrue% (INSERER ALGEBRE + PRIORITES AU DESSOUS)
+\sequence{Sym\'etrie\ axiale}\hiddenfalse% (INSERER ALGEBRE + PRIORITES AU DESSOUS)
 % region
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 	\addEvalCmp{Je sais tracer l'image d'un polygone par une symétrie axiale&représenter}
@@ -190,7 +190,6 @@ calculatrice=autorisée%
     symetrique_point_par_rapport_droite-1,
     construction_symetrique-1,
     construction_symetrique_figure_complexe-1,
-    construction_symetrique_compas-1,
     propriete_de_conservation_symetrie_axiale-2%
 }
 \begin{exercices}
@@ -198,8 +197,7 @@ calculatrice=autorisée%
     \simplesheet{0028-c}
     \doublesheet{0029-c}{0030-c}
     \doublesheet{0031-c}{0032-c}
-    \simplesheet{0265-c}
-    \simplesheet{0266-c}
+    \doublesheet{0266-c}{1017-c}
     \doublesheet{0036-c}{0035-c,0037-c}
 \end{exercices}
 \questionsFlash
@@ -214,9 +212,11 @@ calculatrice=autorisée%
     format=DS,
     sujet=A,
     duree=50 min,
-    consignes={},
-    skip page id=0028-c%
-}{0041-c/2,0028-c/3,0265-c/3,0612-c/3,0613-c/3,0614-c/3,0266-c/3}
+    consignes={Sur votre feuille à carreaux: exercice 1 et questions 2) et 3) de l'exercice 5.},
+    bareme=false,
+    calculatrice=interdite,
+    first group=\multicolstrue
+}{{0041-c/0,1008-h/0},{0028-c/0,1008-i/0,1017-c/0,0991-c/0}}
 \endsequence
 % endregion
 \sequence{Op\'erations\ sur\ les\ nombres\ d\'ecimaux}\hiddentrue% (REMPLACER PAR SOMMES DECIMAUX)
@@ -776,7 +776,7 @@ calculatrice=autorisée%
 }{0442-a/3,0443-a/2,0444-a/6,0446-a/4,0447-a/5}
 \endsequence
 % endregion
-\sequence{Calcul\ fractionnaire}\hiddenfalse
+\sequence{Calcul\ fractionnaire}\hiddentrue
 % region
 \cours
 \activites{

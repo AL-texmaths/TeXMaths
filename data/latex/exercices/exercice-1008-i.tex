@@ -1,0 +1,22 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\nodata
+\begin{document}%
+\>fig={%
+    \begin{tikzpicture}[scale=0.8]
+        \coordinate(d0)at(0,5);
+        \coordinate(d1)at(8,0);
+        \coordinate[label=below left:\mathspoint{A}](A)at(0.1,2);
+        \coordinate[label=below right:\mathspoint{B}](B)at(3,0.5);
+        \coordinate[label=above right:\mathspoint{C}](C)at(7.5,4.5);
+        \filldraw[
+            draw=black,
+            fill=\currentcolor,
+            fill opacity=0.1
+            ](A)--(B)--(C)--cycle;
+        \draw[\markscolor](d0)--(d1);
+        \node[above left]at(d0){\textcolor{\markscolor}{\mathspoint{(d)}}};
+    \end{tikzpicture}
+};
+\enonce{1008}%
+\end{document}

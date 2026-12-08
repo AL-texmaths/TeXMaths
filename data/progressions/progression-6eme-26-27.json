@@ -828,7 +828,7 @@
         "data": null,
         "entry_text": null,
         "tooltip": "",
-        "expanded": false,
+        "expanded": true,
         "children": [
           {
             "text": "Automatismes",
@@ -900,10 +900,10 @@
             "data": null,
             "entry_text": null,
             "tooltip": "",
-            "expanded": false,
+            "expanded": true,
             "children": [
               {
-                "text": "Définition symétrique par rapport à une droite",
+                "text": "Reconnaître des figures symétriques par rapport à une droite.",
                 "data": "seance",
                 "entry_text": null,
                 "tooltip": "",
@@ -911,7 +911,7 @@
                 "children": []
               },
               {
-                "text": "Construction sans quadrillage",
+                "text": "Tracer une figure par symétrique axiale à l'aide d'un quadrillage.",
                 "data": "seance",
                 "entry_text": null,
                 "tooltip": "",
@@ -919,7 +919,7 @@
                 "children": []
               },
               {
-                "text": "Construction figure complexes",
+                "text": "Construction du symétrique d'un point par rapport à une droite à l'équerre.",
                 "data": "seance",
                 "entry_text": null,
                 "tooltip": "",
@@ -927,7 +927,7 @@
                 "children": []
               },
               {
-                "text": "Définition médiatrice d'un segment",
+                "text": "Construction du symétrique d'une figure complexe par rapport à une droite à l'équerre.",
                 "data": "seance",
                 "entry_text": null,
                 "tooltip": "",
@@ -935,15 +935,7 @@
                 "children": []
               },
               {
-                "text": "Construction au compas",
-                "data": "seance",
-                "entry_text": null,
-                "tooltip": "",
-                "expanded": false,
-                "children": []
-              },
-              {
-                "text": "Résolution de problèmes",
+                "text": "Propriétés de conservation de la symétrie axiale.",
                 "data": "seance",
                 "entry_text": null,
                 "tooltip": "",

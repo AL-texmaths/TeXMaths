@@ -1,0 +1,8 @@
+\documentclass [varwidth]{standalone}
+%scale[1]
+%lmargin[30]
+%vmargins[30]
+\usepackage {texmaths-main}
+\begin {document}
+\setCompleteVersion {0}\noindent \begin {tikzpicture}[rotate=30] \coordinate (O)at(0,0); \coordinate [label=below left:A](A)at(-2,0); \coordinate [label=right:B](B)at(2,0); \coordinate [label=below left:\color {red}(d)](C)at(0,3); \coordinate (D)at(0,-2); \tkzMarkRightAngle (B,O,C) \path (A)--(O)node[pos=0.5]{||}; \path (O)--(B)node[pos=0.5]{||}; \draw (A)--(B); \draw [red](C)--(D); \node at(0,3.5){}; \end {tikzpicture}\par 
+\end {document}
