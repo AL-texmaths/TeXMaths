@@ -15,6 +15,8 @@
 - Se renseigner sur une manière professionnelle de créer des liens de dépendance verticales entre les items, ainsi qu'une manière de les visualiser.
 - Déléguer les responsabilités du script assistant de progression.
 - Trouver un moyen de savoir si un exercice a été traité en classe cette année-là.
+- Afficher également les exercices exercice-xxxx-a.tex, exercice-xxxx-b.tex, etc. Par exemple, imaginer une arborescence de toutes
+les versions de l'exercice disponibles depuis le fichier exercice-xxxx-data.tex.
 
 ## Java / HTML
 

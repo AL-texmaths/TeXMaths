@@ -7,3 +7,5 @@
   --> 1x en recto verso
   - [ficiher4](data/latex/remediation/remediation-6G4_DS4.pdf)
   --> 1x en recto verso
+  - [fichier](data/latex/doc_annexes/programmes_de_construction_6e.pdf)
+  --> pages 1 et 2 x28
