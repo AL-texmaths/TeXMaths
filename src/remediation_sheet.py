@@ -173,7 +173,6 @@ def render_latex(exercises: dict[str, dict[str, list[str]]], students: dict[str,
     ]
     for index, student in enumerate(students.values()):
         if index:
-            lines.append(r"\clearpage")
             lines.append(r"\setcounter{page}{1}")
         lines.extend([
             r"{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt",
@@ -191,6 +190,12 @@ def render_latex(exercises: dict[str, dict[str, list[str]]], students: dict[str,
             for exercise_id in levels[LEVELS[level]]:
                 number += 1
                 lines.extend([rf"\newexercice{{{number}}}", rf"\readexercice{{{exercise_id}}}"])
+        lines.extend([
+            r"\clearpage",
+            r"\ifodd\value{page}\else",
+            r"  \null\thispagestyle{empty}\newpage",
+            r"\fi",
+        ])
     lines.append(r"\end{document}")
     return "\n".join(lines) + "\n"
 
