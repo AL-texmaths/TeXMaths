@@ -97,11 +97,14 @@ Les libellés de compétences doivent correspondre exactement aux clés du JSON.
 Dans l'exemple fourni, corriger `gaduée` en `graduée` dans le JSON et adapter
 ou retirer la compétence sur l'encadrement d'un nombre décimal, absente de ce
 classeur, avant de lancer la commande.
-Les niveaux `Non acquis` et `Fragile` utilisent la liste `NA/F` ; `Satisfaisant`
-utilise `S`, et `Très satisfaisant` utilise `TS`. Chaque liste contient des
-identifiants tels que `0985-c`, dans l'ordre souhaité.
+Les niveaux `Non acquis` et `Fragile` utilisent respectivement les listes `NA`
+et `F`, ou la liste commune `NA/F` si leur liste spécifique est absente.
+`Satisfaisant` utilise `S`, et `Très satisfaisant` utilise `TS`. Une liste
+absente ou vide signifie que la compétence est ignorée pour ce niveau.
+Chaque liste contient des identifiants tels que `0985-c`, dans l'ordre souhaité.
+Un exercice présent dans plusieurs listes n'apparaît qu'une fois par élève.
 
-Toute compétence ou tout niveau manquant, ainsi qu'un résultat en double, est
+Toute compétence ou tout niveau manquant dans le classeur, ainsi qu'un résultat en double, est
 signalé avant l'écriture du fichier. La commande génère une fiche par élève,
 avec un tableau de compétences à compléter et tous les exercices correspondant
 à ses résultats. La numérotation des pages repart à 1 pour chaque élève.

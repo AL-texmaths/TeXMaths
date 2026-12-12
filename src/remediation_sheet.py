@@ -19,8 +19,8 @@ TABLE = "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}"
 TEXT = "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}"
 OFFICE = "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}"
 LEVELS = {
-    "Non acquis": "NA/F",
-    "Fragile": "NA/F",
+    "Non acquis": "NA",
+    "Fragile": "F",
     "Satisfaisant": "S",
     "Très satisfaisant": "TS",
 }
@@ -44,8 +44,9 @@ def load_exercises(path: Path) -> dict[str, dict[str, list[str]]]:
         levels = entry.get("id")
         if not isinstance(levels, dict):
             raise ValueError(f"La compétence {skill!r} doit contenir un objet 'id'.")
-        for level in set(LEVELS.values()):
-            ids = levels.get(level)
+        for level, ids in levels.items():
+            if level not in {*LEVELS.values(), "NA/F"}:
+                raise ValueError(f"Niveau d'exercices inconnu pour {skill!r} : {level!r}.")
             if not isinstance(ids, list) or not all(
                 isinstance(item, str) and re.fullmatch(r"\d{4}-[a-z]", item)
                 for item in ids
@@ -53,6 +54,15 @@ def load_exercises(path: Path) -> dict[str, dict[str, list[str]]]:
                 raise ValueError(f"Liste d'identifiants invalide pour {skill!r}, niveau {level}.")
         exercises[skill] = levels
     return exercises
+
+
+def exercises_for_level(levels: dict[str, list[str]], level: str) -> list[str]:
+    key = LEVELS[level]
+    if key in levels:
+        return levels[key]
+    if key in ("NA", "F"):
+        return levels.get("NA/F", [])
+    return []
 
 
 def cell_text(cell: ET.Element) -> str:
@@ -174,20 +184,29 @@ def render_latex(exercises: dict[str, dict[str, list[str]]], students: dict[str,
     for index, student in enumerate(students.values()):
         if index:
             lines.append(r"\setcounter{page}{1}")
+        selected = {
+            skill: exercises_for_level(levels, student.results[skill][1])
+            for skill, levels in exercises.items()
+        }
         lines.extend([
             r"{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt",
             r"\noindent\textbf{Élève : " + escape_latex(student.name) + r"}\par\vskip10pt",
             r"\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}",
             r"Thème&Compétences&A&B&C&D\\",
         ])
-        for skill in exercises:
+        for skill, ids in selected.items():
+            if not ids:
+                continue
             theme, _ = student.results[skill]
             lines.append(escape_latex(theme) + "&" + escape_latex(skill) + r"&&&&\\")
         lines.extend([r"\end{tblr}", r"\par\large"])
         number = 0
-        for skill, levels in exercises.items():
-            _, level = student.results[skill]
-            for exercise_id in levels[LEVELS[level]]:
+        seen: set[str] = set()
+        for ids in selected.values():
+            for exercise_id in ids:
+                if exercise_id in seen:
+                    continue
+                seen.add(exercise_id)
                 number += 1
                 lines.extend([rf"\newexercice{{{number}}}", rf"\readexercice{{{exercise_id}}}"])
         lines.extend([

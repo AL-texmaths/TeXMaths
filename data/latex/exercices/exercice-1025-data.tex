@@ -1,0 +1,32 @@
+\documentclass[exercice]{thedocument}%
+\startdatakeys
+    \source{M&T2024}
+    \BO{2026}
+    \cycle{4}
+    \competencesDuSocle{CA}
+    \objectifsApprentissage{CA,RA}
+\enddatakeys
+\begin{document}%
+    Léa a planté ses fléchettes deux fois dans la zone
+    bleue et une fois dans la zone rouge.\par\noindent
+    Ethan atteint deux fois la zone violette et une fois
+    la zone bleue. Le nombre de points marqués correspond
+    à la fraction indiqué dans la zone.\par\medskip\noindent
+    Qui a gagné~?
+    \begin{center}
+        \begin{tikzpicture}[scale=1.5]
+            \coordinate (O) at (0,0);
+            \fill[Rainbow1-orange] (O) circle(5em);
+            \fill[Rainbow1-vert] (O) circle(4em);
+            \fill[Rainbow1-bleu] (O) circle(3em);
+            \fill[Rainbow1-violet] (O) circle(2em);
+            \fill[Tangerine-1] (O) circle(1em);
+            \node at(O){$\dfrac{1}{2}$};
+            \node at(1.5em,0){$\dfrac{1}{4}$};
+            \node at(2.5em,0){$\dfrac{1}{8}$};
+            \node at(3.5em,0){$\dfrac{1}{16}$};
+            \node at(4.5em,0){$\dfrac{1}{32}$};
+        \end{tikzpicture}
+    \end{center}
+    \answerspace{5em}
+\end{document}
