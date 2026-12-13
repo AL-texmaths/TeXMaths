@@ -948,6 +948,21 @@
 % --------------
 % Exercice input
 % --------------
+\newif\ifmain@sheet@custom@layout
+\newdimen\main@sheet@saved@headheight
+\newdimen\main@sheet@saved@textheight
+\newbox\main@sheet@title@box
+\def\main@sheet@restore@layout{%
+    \ifmain@sheet@custom@layout
+        \headheight=\main@sheet@saved@headheight
+        \textheight=\main@sheet@saved@textheight
+        \@colht=\textheight
+        \@colroom=\textheight
+        \vsize=\textheight
+        \pagestyle{exercice}%
+        \main@sheet@custom@layoutfalse
+    \fi
+}
 \def\main@set@exercice@layout@default{%
     \page@horizontal@margin=25pt%
     \page@vtop@sep=6pt%
@@ -963,6 +978,10 @@
     \page@top@margin=10pt%
     \page@bmargin=51pt%
     \main@set@page@format=a4-portrait;%
+    \ifmain@sheet@custom@layout
+        \pagestyle{exercice}%
+        \main@sheet@custom@layoutfalse
+    \fi
 }
 \def\main@sheet@map@if@notblank#1{%
     \if\relax\detokenize{#1}\relax
@@ -983,6 +1002,7 @@
 \def\noversion#1-#2{#1}
 \def\rating#1=#2{}
 \def\newexercicesheet{\newpage
+    \main@sheet@restore@layout
     \edef\tmp{\main@doc@page}%
     \main@toc@addsubsubsection{Feuille d'exercice \tmp}%
     \main@note{E\tmp}%
@@ -1015,13 +1035,57 @@
         \noindent\readexercice{#1}\medskip\par
         }%
     }
-\def\simplesheet#1{%
-    \newexercicesheet
-    \main@sheet@map@if@notblank{#1}%
+\def\main@sheet@set@title#1{%
+    \setbox\main@sheet@title@box=\hbox{%
+        \fcolorbox{black}{\maintblrbgcolor}{%
+            \parbox{\dimexpr\headwidth-2\fboxsep-2\fboxrule\relax}{%
+                \centering\normalfont\small\bfseries\strut#1\strut
+            }%
+        }%
+    }%
+    \main@sheet@saved@headheight=\headheight
+    \main@sheet@saved@textheight=\textheight
+    \main@sheet@custom@layouttrue
+    \dimen@=\dimexpr\ht\main@sheet@title@box+\dp\main@sheet@title@box\relax
+    \ifdim\dimen@>\headheight
+        \advance\textheight by \dimexpr\headheight-\dimen@\relax
+        \headheight=\dimen@
+        \@colht=\textheight
+        \@colroom=\textheight
+        \vsize=\textheight
+    \fi
+    \pagestyle{exercicetitle}%
+}
+\ExplSyntaxOn
+\tl_new:N \l__main_sheet_title_tl
+\bool_new:N \l__main_sheet_has_title_bool
+\keys_define:nn { themain / sheet }
+    {
+        title .code:n =
+            {
+                \tl_set:Nn \l__main_sheet_title_tl {#1}
+                \bool_set_true:N \l__main_sheet_has_title_bool
+            }
     }
-\def\doublesheet#1#2{%
+\cs_new_protected:Npn \main@sheet@options@expl #1
+    {
+        \bool_set_false:N \l__main_sheet_has_title_bool
+        \keys_set:nn { themain / sheet } {#1}
+        \bool_if:NT \l__main_sheet_has_title_bool
+            { \exp_args:NV \main@sheet@set@title \l__main_sheet_title_tl }
+    }
+\ExplSyntaxOff
+% Optional title: \simplesheet[title={Mon titre}]{...};
+% \doublesheet accepts the same option before its two exercise lists.
+\NewDocumentCommand{\simplesheet}{O{} m}{%
     \newexercicesheet
-    \main@doubleexercicesheet{#1}{#2}}
+    \main@sheet@options@expl{#1}%
+    \main@sheet@map@if@notblank{#2}%
+    }
+\NewDocumentCommand{\doublesheet}{O{} m m}{%
+    \newexercicesheet
+    \main@sheet@options@expl{#1}%
+    \main@doubleexercicesheet{#2}{#3}}
 
 \def\afoursheet#1{%
     \main@set@exercice@layout@fullpage
@@ -1055,6 +1119,14 @@
     \renewcommand{\headrulewidth}{0pt}%
     \renewcommand{\footrulewidth}{0pt}
     }
+\fancypagestyle{exercicetitle}{%
+    \fancyhf{}%
+    \fancyhead[C]{\copy\main@sheet@title@box}%
+    \fancyfoot[L]{\font@exercice Séquence \the\main@sequence@count\kern5pt--\kern5pt\main@sequence@name}%
+    \fancyfoot[R]{\font@exercice\main@teacher}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    }
 \def\beginexercicestyle{%
     \def\main@doc@type{Feuille d'exercice}%
     \docevenfalse
@@ -1066,7 +1138,7 @@
     \xdef\main@page@style{exercice}%
     \global\leftskip0pt%
 }
-\def\endexercicestyle{\enddoc\newpage}
+\def\endexercicestyle{\enddoc\newpage\main@sheet@restore@layout}
 % ----------------
 % Questions flashs
 % ----------------

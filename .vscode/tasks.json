@@ -326,7 +326,7 @@
             "args": {
                 "key": "remediationResultats",
                 "transform": {
-                    "text": "${workspaceFolder}${pathSeparator}data${pathSeparator}latex${pathSeparator}remediation${pathSeparator}${fileBasenameNoExtension}_remediation.tex"
+                    "text": "${workspaceFolder}${pathSeparator}data${pathSeparator}latex${pathSeparator}remediation${pathSeparator}remediation-${fileBasenameNoExtension}.tex"
                 }
             }
         },

@@ -500,3 +500,12 @@ mots:
     definition_orale: ""
     definition_rigoureuse: ""
     pictogramme: ""
+  
+  - nom: "Modéliser (à l'aide d'un schéma en barres)"
+    niveau: 6e
+    definition_ecrite: |
+      Schématiser la situation à l'aide de barres. Chaque barre représente
+      une grandeur du problème.
+    definition_orale: ""
+    definition_rigoureuse: ""
+    pictogramme: ""
