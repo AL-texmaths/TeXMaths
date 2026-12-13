@@ -26,6 +26,15 @@
         \global\colorindex=0
     \fi
 }
+\newcount\bgcolorindex
+\newcount\bgcolortotal
+\bgcolortotal=1
+\def\nextbgcolor{%
+    \global\advance\bgcolorindex by 1
+    \ifnum\bgcolorindex=\bgcolortotal
+        \global\bgcolorindex=0
+    \fi
+}
 \def\initcolor{\colorindex=0\relax}
 % DEFAULT MAIN COLORS
 \def\currentcolor{gray}
@@ -33,6 +42,7 @@
 \def\mainthmbgcolor{black!10!white}%
 \def\maintblrbgcolor{black!10!white}%
 \def\maincodagecolor{black}
+\let\currentbgcolor\maintblrbgcolor
 % ========
 % PALETTES
 % ========

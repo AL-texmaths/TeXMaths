@@ -11,8 +11,18 @@
         \def\maintblrbgcolor{Rainbow1-vert!30!white}%
         \def\maincodagecolor{red!80!black}
         \colortotal=5
+        \bgcolortotal=5
         \def\currentcolor{%
             \ifcase\colorindex
+                Rainbow1-violet\or
+                Rainbow1-bleu\or
+                Rainbow1-vert\or
+                Rainbow1-orange\or
+                Rainbow1-rouge%
+            \fi
+        }
+        \def\currentbgcolor{%
+            \ifcase\bgcolorindex
                 Rainbow1-violet\or
                 Rainbow1-bleu\or
                 Rainbow1-vert\or
@@ -1036,8 +1046,9 @@
         }%
     }
 \def\main@sheet@set@title#1{%
+    \nextbgcolor
     \setbox\main@sheet@title@box=\hbox{%
-        \fcolorbox{black}{\maintblrbgcolor}{%
+        \fcolorbox{black}{\currentbgcolor}{%
             \parbox{\dimexpr\headwidth-2\fboxsep-2\fboxrule\relax}{%
                 \centering\normalfont\small\bfseries\strut#1\strut
             }%
