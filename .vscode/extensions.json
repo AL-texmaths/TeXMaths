@@ -1,0 +1,16 @@
+{
+    "recommendations": [
+        "github.github-vscode-theme",
+        "github.vscode-github-actions",
+        "james-yu.latex-workshop",
+        "mechatroner.rainbow-csv",
+        "ms-ceintl.vscode-language-pack-fr",
+        "ms-python.debugpy",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.vscode-python-envs",
+        "pomdtr.excalidraw-editor",
+        "rioj7.command-variable",
+        "yzane.markdown-pdf"
+    ]
+}

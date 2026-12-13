@@ -6,7 +6,6 @@
 \newif\ifcoloroption
 \DeclareOption{Rainbow1}{%
     \AtEndOfClass{%
-        \definecolor{beige}{HTML}{fff7e6}
         \def\mainbgcolor{Rainbow1-jaune!20!white}%
         \def\mainthmbgcolor{Rainbow1-rouge!50!white}%
         \def\maintblrbgcolor{Rainbow1-vert!30!white}%

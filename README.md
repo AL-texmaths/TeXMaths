@@ -90,6 +90,13 @@ Depuis la racine du projet :
 python -m src.remediation_sheet --exercices competences/6e/remediation_placer_fraction.json --results ../TableauDC/devoirs_surveilles/output/6EME_G2_DS4_anonyme.ods --output data/latex/remediation/fiches.tex --compile
 ```
 
+Dans VS Code, la tâche **Générer les fiches de remédiation** permet de choisir
+le JSON dans `competences/` et le classeur ODS dans
+`../TableauDC/devoirs_surveilles/output/`, depuis les listes de sélection.
+Elle compile le document et crée le fichier
+`data/latex/remediation/<nom-du-classeur>_remediation.tex`. Elle nécessite
+l'extension recommandée **Command Variable** (`rioj7.command-variable`).
+
 Le classeur ODS doit avoir une feuille `CORRECTION` dont les cinq premières
 colonnes sont `ID`, `Nom`, `Thème`, `Compétence`, `Niveau`. Enregistrer le
 classeur après recalcul des formules : le script lit leurs valeurs enregistrées.
