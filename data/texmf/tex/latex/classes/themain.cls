@@ -1048,7 +1048,7 @@
 \def\main@sheet@set@title#1{%
     \nextbgcolor
     \setbox\main@sheet@title@box=\hbox{%
-        \fcolorbox{black}{\currentbgcolor}{%
+        \fcolorbox{black}{\currentbgcolor!75!white}{%
             \parbox{\dimexpr\headwidth-2\fboxsep-2\fboxrule\relax}{%
                 \centering\normalfont\small\bfseries\strut#1\strut
             }%
