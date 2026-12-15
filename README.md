@@ -111,7 +111,9 @@ absente ou vide signifie que la compétence est ignorée pour ce niveau.
 Chaque liste contient des identifiants tels que `0985-c`, dans l'ordre souhaité.
 Un exercice présent dans plusieurs listes n'apparaît qu'une fois par élève.
 
-Toute compétence ou tout niveau manquant dans le classeur, ainsi qu'un résultat en double, est
+Un élève ayant le niveau `Absent` pour une compétence est exclu des fiches,
+même si cette compétence ne figure pas dans le JSON.
+Pour les autres élèves, toute compétence ou tout niveau manquant dans le classeur, ainsi qu'un résultat en double, est
 signalé avant l'écriture du fichier. La commande génère une fiche par élève,
 avec un tableau de compétences à compléter et tous les exercices correspondant
 à ses résultats. La numérotation des pages repart à 1 pour chaque élève.

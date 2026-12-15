@@ -29,7 +29,7 @@
     "latex-workshop.latex.tools": [
           {
             "name": "latexmkrc",
-            "command": "E:/Root/Programmes/MiKTeX/texmfs/install/miktex/bin/x64/latexmk.exe",
+            "command": "latexmk",
             "args": [
                 "-lualatex",
                 "-synctex=1",
