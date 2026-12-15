@@ -27,10 +27,8 @@
     "latex-workshop.latex.tools": [
           {
             "name": "latexmkrc",
-            "command": "latexmk",
+            "command": "E:/Root/Programmes/MiKTeX/texmfs/install/miktex/bin/x64/latexmk.exe",
             "args": [
-                "-r",
-                "%WORKSPACE_FOLDER%/data/latex/.latexmkrc",
                 "-lualatex",
                 "-synctex=1",
                 "-interaction=nonstopmode",
