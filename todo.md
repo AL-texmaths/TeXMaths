@@ -8,3 +8,7 @@
 5. IMPRIMER :
   - Attendus cinquième ds4 x15
   - Attendus sixieme ds4 x44
+
+A IMPRIMER
+[remediations_5G5](data/latex/remediation/remediation-5EME_G5_DS4.pdf)
+[notes 5G5 DS4](../TableauDC/devoirs_surveilles/output/5EME_G5_DS4.pdf)
