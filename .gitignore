@@ -30,6 +30,7 @@ data/tmp
 data/logs
 data/brevet
 
+tests
 output
 dist
 build

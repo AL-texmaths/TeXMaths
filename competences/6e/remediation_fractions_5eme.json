@@ -1,0 +1,39 @@
+{
+    "Je respecte les règles de rédaction des calculs.": {
+        "niveau": "5EME",
+        "id": {
+            "NA/F": ["1019-c", "1020-c"]
+        }
+    },
+    "Je sais simplifier une fraction.": {
+        "niveau": "5EME",
+        "id": {
+            "NA/F": ["1018-c"],
+            "S": ["0649-d"],
+            "TS": ["0649-e"]
+        }
+    },
+    "Je donne mes résultats sous forme de fraction irreductible.": {
+        "niveau": "5EME",
+        "id": {
+            "NA/F": ["1021-c"],
+            "S": ["1021-d"],
+            "TS": ["1022-c"]
+        }
+    },
+    "Je sais additionner deux fractions de même dénominateur.": {
+        "niveau": "5EME",
+        "id":{
+            "NA/F": ["1021-c"]
+        }
+    },
+    "Je sais ajouter deux fractions de dénominateurs quelconques.": {
+        "niveau": "5EME",
+        "id": {
+            "NA": ["1023-c","1025-c"],
+            "F": ["1023-d", "1026-c"],
+            "S": ["1023-e", "1026-d"],
+            "TS": ["1024-c", "1026-e"]
+        }
+    }
+}

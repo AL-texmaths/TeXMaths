@@ -90,6 +90,13 @@ Depuis la racine du projet :
 python -m src.remediation_sheet --exercices competences/6e/remediation_placer_fraction.json --results ../TableauDC/devoirs_surveilles/output/6EME_G2_DS4_anonyme.ods --output data/latex/remediation/fiches.tex --compile
 ```
 
+Dans VS Code, la tâche **Générer les fiches de remédiation** permet de choisir
+le JSON dans `competences/` et le classeur ODS dans
+`../TableauDC/devoirs_surveilles/output/`, depuis les listes de sélection.
+Elle compile le document et crée le fichier
+`data/latex/remediation/<nom-du-classeur>_remediation.tex`. Elle nécessite
+l'extension recommandée **Command Variable** (`rioj7.command-variable`).
+
 Le classeur ODS doit avoir une feuille `CORRECTION` dont les cinq premières
 colonnes sont `ID`, `Nom`, `Thème`, `Compétence`, `Niveau`. Enregistrer le
 classeur après recalcul des formules : le script lit leurs valeurs enregistrées.
@@ -97,14 +104,19 @@ Les libellés de compétences doivent correspondre exactement aux clés du JSON.
 Dans l'exemple fourni, corriger `gaduée` en `graduée` dans le JSON et adapter
 ou retirer la compétence sur l'encadrement d'un nombre décimal, absente de ce
 classeur, avant de lancer la commande.
-Les niveaux `Non acquis` et `Fragile` utilisent la liste `NA/F` ; `Satisfaisant`
-utilise `S`, et `Très satisfaisant` utilise `TS`. Chaque liste contient des
-identifiants tels que `0985-c`, dans l'ordre souhaité.
+Les niveaux `Non acquis` et `Fragile` utilisent respectivement les listes `NA`
+et `F`, ou la liste commune `NA/F` si leur liste spécifique est absente.
+`Satisfaisant` utilise `S`, et `Très satisfaisant` utilise `TS`. Une liste
+absente ou vide signifie que la compétence est ignorée pour ce niveau.
+Chaque liste contient des identifiants tels que `0985-c`, dans l'ordre souhaité.
+Un exercice présent dans plusieurs listes n'apparaît qu'une fois par élève.
 
-Toute compétence ou tout niveau manquant, ainsi qu'un résultat en double, est
+Toute compétence ou tout niveau manquant dans le classeur, ainsi qu'un résultat en double, est
 signalé avant l'écriture du fichier. La commande génère une fiche par élève,
 avec un tableau de compétences à compléter et tous les exercices correspondant
 à ses résultats. La numérotation des pages repart à 1 pour chaque élève.
+Une page blanche est ajoutée si nécessaire à la fin de chaque fiche pour
+faciliter l'impression recto-verso.
 Les exercices sont séparés et restent sur une seule page
 lorsque leur hauteur le permet. Un exercice plus haut qu'une page peut être
 coupé : un avertissement est alors affiché lors de la compilation.

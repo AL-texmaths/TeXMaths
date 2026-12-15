@@ -11,12 +11,12 @@
     suivants~:
     \simpleCalcListTwoColumns
     \begin{tikzpicture}[x=2cm]
-        \draw[->] (0,0) -- (3,0);
-        \foreach \x in {0,...,2}{%
+        \draw[->] (0,0) -- (4,0);
+        \foreach \x in {0,...,3}{%
             \draw[line width=0.8pt](\x,0.16) --(\x,-0.16);
             \node[below=5pt]at(\x,0){$\x$};
         }
-        \foreach \n in {1,...,16}
+        \foreach \n in {1,...,22}
         {
             \pgfmathsetmacro{\x}{\n/6}
             \draw[line width=0.5pt] (\x,0.1) -- (\x,-0.1);

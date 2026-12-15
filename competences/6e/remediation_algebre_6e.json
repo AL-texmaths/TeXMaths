@@ -1,0 +1,17 @@
+{
+    "Je sais résoudre des problèmes algébriques": {
+        "niveau": "6e",
+        "id": {
+            "NA": ["1036-c"],
+            "F": ["1037-c"],
+            "S": ["1038-c"],
+            "TS": ["1034-c"]
+        }
+    },
+    "Je sais modéliser un problème à l'aide d'un schéma en barre.": {
+        "niveau": "6e",
+        "id": {
+            "NA/F": []
+        }
+    }
+}

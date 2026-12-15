@@ -23,6 +23,8 @@
         "data/latex/**/*.fls":true,
         "*.toml": true,
         "*.txt": false,
+        "data/latex/glossaire.tex": true,
+        "data/latex/glossaire-generated.tex": true
     },
     "latex-workshop.latex.tools": [
           {

@@ -1,0 +1,27 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{tabularray}%
+\startdatakeys
+    \source{MYRIADE6E2025}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{RA}
+    \objectifsApprentissage{C3A3cb}
+\enddatakeys
+\begin{document}%
+    Voici une série de motifs avec des c\oe urs.
+    \begin{center}
+        \pdf[scale=1]{MYRIADE6E2025-57-90-pic}
+    \end{center}
+    \begin{enumerate}
+        \item Reproduire et compléter le tableau.\par\noindent
+        \begin{tblr}{%
+            colspec={Q[c,m]*{2}{Q[c,m]}}, hlines, vlines,
+            column{1}={font=\bfseries, bg=\maintblrbgcolor}%
+            }
+            Étape & 1 & 2 & 3\\
+            Nombre de c\oe urs &&&\\
+        \end{tblr}
+        \item Sans dessiner les prochains motifs, déterminer
+        le nombre de c\oe urs pour les étapes 4, 5 et 6.
+    \end{enumerate}
+\end{document}

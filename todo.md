@@ -1,11 +1,7 @@
-1. imprimer :
-  - [fichier1](../TableauDC/devoirs_surveilles/output/5EME_DS4.pdf)
-  --> x20
-  - [fichier2](../TableauDC/devoirs_surveilles/output/6EME_G4_DS4.pdf)
-  --> mise en page paysage et deux pages a5 sur une a4, recto
-  - [ficher3](data/latex/remediation/remediation-6G2_DS4.pdf)
-  --> 1x en recto verso
-  - [ficiher4](data/latex/remediation/remediation-6G4_DS4.pdf)
-  --> 1x en recto verso
-  - [fichier](data/latex/doc_annexes/programmes_de_construction_6e.pdf)
-  --> pages 1 et 2 x28
+1. Trouver un moyen de regrouper les liens pédagogiques :
+[Automatismes aléatoires](https://lienbordas.fr/740362_050)
+[Application reperage](https://lienbordas.fr/740362_040)
+2. Implémenter :
+  - possiblité de faire clique droit puis cliquer dans le menu contextuel pour copier le titre du document, dans l'onglet document de l'assistant.
+3. Préparer évaluation 5 DS5
+4. Préparer remediation 6EME DS6

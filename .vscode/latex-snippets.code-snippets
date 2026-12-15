@@ -116,5 +116,13 @@
 			"    \\textbf{Activité vidéo}%",
 			"}$0"
 		]
+	},
+	"Fraction":{
+		"prefix": "fraction",
+		"body": "\\dfrac{${1:numérateur}}{${2:dénominateur}}$0"
+	},
+	"Help text":{
+		"prefix": "help",
+		"body": "\\tikzhelp{${1:texte d'aide}}$0"
 	}
 }

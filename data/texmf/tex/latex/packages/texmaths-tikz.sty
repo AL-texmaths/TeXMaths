@@ -4,7 +4,7 @@
 % PACKAGES
 % ========
 \RequirePackage{tkz-euclide}
-\usetikzlibrary{calc,decorations.pathmorphing,patterns,bending,patterns.meta}
+\usetikzlibrary{calc,decorations.pathmorphing,patterns,bending,patterns.meta,decorations.pathreplacing}
 
 \RequirePackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -47,6 +47,26 @@
 \newcommand{\newdownarrow}[2][]{%
     \hskip10pt
     \tikz\draw[-{Latex[bend]}, #1] (0,0) to[bend right] (#2,0);
+}
+% =======================
+% MACROS: caractères tikz
+% =======================
+\newcommand{\tikzhelp}[2][gray]{%
+  \tikz[baseline=(help.base)]{
+    \node[
+      draw=#1,
+      fill=#1!10,
+      rounded corners=2pt,
+      inner sep=3pt,
+      text=#1
+    ] (help) {\strut #2};
+  }%
+}
+\newcommand{\encadrer}[2][red]{%
+  \tikz[baseline=(n.base)]{
+    \node[fill=#1, rounded corners=2pt,
+          inner sep=3pt] (n) {$\displaystyle #2$};
+  }%
 }
 % ===========================
 % MACROS: figures tikz

@@ -13,11 +13,13 @@
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 \cours
 \activites{
-    ecriture_nombres_entiers-1%
+    ecriture_nombres_entiers-1,
+    division_euclidienne-1%
     }
 \begin{exercices}
     \doublesheet{0151-c}{0153-c,0154-c}
     \doublesheet{0403-c,0404-c}{0405-c,0406-c}
+    \doublesheet{0155-c,0156-c}{0157-c,0158-c}
 \end{exercices}
 \evaluationAB{%
     duree=50 min,
@@ -180,10 +182,8 @@ calculatrice=autorisée%
         }{0198-a/2,0222-a/3,0194-a/6,0485-a/1,0486-a/1,0487-a/2,0488-a/5}
 \endsequence
 % endregion
-\sequence{Sym\'etrie\ axiale}\hiddenfalse% (INSERER ALGEBRE + PRIORITES AU DESSOUS)
+\sequence{Sym\'etrie\ axiale}\hiddentrue
 % region
-	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
-	\addEvalCmp{Je sais tracer l'image d'un polygone par une symétrie axiale&représenter}
 \cours
 \activites{
     symetrie_axiale-1,
@@ -219,23 +219,57 @@ calculatrice=autorisée%
 }{{0041-c/0,1008-h/0},{0028-c/0,1008-i/0,1017-c/0,0991-c/0}}
 \endsequence
 % endregion
-\sequence{Op\'erations\ sur\ les\ nombres\ d\'ecimaux}\hiddentrue% (REMPLACER PAR SOMMES DECIMAUX)
+\sequence{Alg\`ebre}\hiddenfalse
 % region
 \cours
 \activites{
-    multiplication_decimaux-1,
-    multiplication_mental_decimaux-1,
-    multiplier_par_01_001-1,
-    division_decimale-1%
+    priorites_operatoires-1,
+    priorites_operatoires_parentheses-1,
+    schema_en_barres-1,
+    initiation_algebre-1%
+}
+\begin{exercices}
+    \simplesheet[
+        title=Calculer une expression numérique.
+        ]{0334-c,0334-d,0334-e}
+    \doublesheet[
+        title=Traduire un programme de calcul par une expression numérique.
+        ]{0335-c,0335-d}{0335-e}
+    \doublesheet[
+        title=Identifier la logique d'une suite de motifs (1).
+        ]{1027-c,1029-c}{1031-c}
+    \simplesheet[
+        title=Identifier la logique d'une suite de motifs (2).
+    ]{1035-c,1043-c}
+    \simplesheet[
+        title=Résoudre un problème algébrique.
+    ]{1039-c,1028-c,1042-c}
+    \doublesheet[
+        title=Modéliser un problème à l'aide d'un schéma en barres (2).
+    ]{1044-c}{1045-c}
+    \doublesheet[
+        title=Modéliser un problème à l'aides d'un schéma en barres (2).
+    ]{1030-c,1032-c}{1040-c,1041-c}
+\end{exercices}
+\evaluation{
+    format=DS,
+    sujet=A,
+    duree=50 min,
+    consignes={Exercices 4, 5 et 6 directement sur le sujet.},
+    bareme=false,
+    calculatrice=interdite,
+}{0580-c/0,1044-c/0,1033-c/0,1029-c/0,0579-c/0,0581-c/0}
+\endsequence
+% endregion
+\sequence{Op\'erations\ sur\ les\ nombres\ d\'ecimaux}\hiddentrue
+% region
+\cours
+\activites{
+    encadrer_decimaux-1,
+    arrondir_decimaux-1%
     }
 \begin{exercices}
     \doublesheet{0242-c,0242-d,0243-c}{0244-c,0245-c}
-    \doublesheet{0007-c,0008-d,0009-a}{0010-a,0006-d}
-    \doublesheet{0253-c,0254-c,0256-c}{0255-c}
-    \doublesheet{0514-c}{0515-c,0516-c}
-    \doublesheet{0517-c}{0518-c}
-    \doublesheet{0519-c}{0520-c}
-    \doublesheet{0274-c,0275-c,0276-c}{0277-c,0278-c,0279-c}
 \end{exercices}
 \questionsFlash{%
     le_compte_est_bon_simple-2,
@@ -244,7 +278,7 @@ calculatrice=autorisée%
     comparaison_fractions-2,
     multiplier_decimaux-1,
     multiplier_par_05_et_025-5,
-    multiplication_division_par_10_100_1000,
+    multiplication_division_par_10_100_1000-1,
     multiplication_division_par_10_100_1000-2%
 }
 \evaluationAB{
@@ -260,16 +294,6 @@ calculatrice=autorisée%
     consignes={Ne pas répondre sur le sujet.},
     calculatrice = interdite%
 }{0525-a/4,0526-a/4,0008-a/6,0253-a/6}
-\endsequence
-% endregion
-\sequence{Division\ euclidienne}\hiddentrue% (INSERER DANS CHAP 1)
-% region
-\activites{
-    division_euclidienne-1%
-}
-\begin{exercices}
-    \doublesheet{0155-c,0156-c}{0157-c,0158-c}
-\end{exercices}
 \endsequence
 % endregion
 \sequence{Polygones}\hiddentrue% (REMPLACER PAR GEOMETRIE DANS LE TRIANGLE)
@@ -343,6 +367,20 @@ calculatrice=autorisée%
 % endregion
 \sequence{Multiplications\ et\ divisions\ de\ nombres\ d\'ecimaux}\hiddentrue% (A INSERER DANS CHAP 7 ALGEBRE)
 % region
+\activites{
+    multiplication_decimaux-1,
+    multiplication_mental_decimaux-1,
+    multiplier_par_01_001-1,
+    division_decimale-1%
+    }
+\begin{exercices}
+    \doublesheet{0007-c,0008-d,0009-a}{0010-a,0006-d}
+    \doublesheet{0253-c,0254-c,0256-c}{0255-c}
+    \doublesheet{0514-c}{0515-c,0516-c}
+    \doublesheet{0517-c}{0518-c}
+    \doublesheet{0519-c}{0520-c}
+    \doublesheet{0274-c,0275-c,0276-c}{0277-c,0278-c,0279-c}
+\end{exercices}
 \endsequence
 % endregion
 \sequence{Organisation\ et\ gestion\ de\ donn\'ees}\hiddentrue
@@ -776,7 +814,7 @@ calculatrice=autorisée%
 }{0442-a/3,0443-a/2,0444-a/6,0446-a/4,0447-a/5}
 \endsequence
 % endregion
-\sequence{Calcul\ fractionnaire}\hiddenfalse
+\sequence{Calcul\ fractionnaire}\hiddentrue
 % region
 \cours
 \activites{
@@ -816,7 +854,7 @@ calculatrice=autorisée%
 }{0647-c/2,0648-c/4,0649-c/3,0650-c/2,0651-c/4}
 \endsequence
 % endregion
-\sequence{Angles\ et\ parall\'elisme}\hiddenfalse
+\sequence{Angles\ et\ parall\'elisme}\hiddentrue
 % region
 	\addEvalCmp{Je connais le vocabulaire associé aux angles&communiquer}
 	\addEvalCmp{Je démontre des égalités d'angles ou des propriétés de parallélisme&raisonner}

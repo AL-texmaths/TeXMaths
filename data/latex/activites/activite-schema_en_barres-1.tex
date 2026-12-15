@@ -1,0 +1,47 @@
+\documentclass[activite]{thedocument}
+\usepackage{texmaths-tikz}%
+\startdatakeys
+    \source{lumaths}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{CA,RA,RE}
+    \objectifsApprentissage{C3A3ca}
+\enddatakeys
+\begin{document}
+    Nora et Samir ont 60 \texteuro\ à eux deux. Samir a 12
+    de plus que Nora. Le schéma ci-dessous représente la
+    situation.
+    \begin{center}
+        \begin{tikzpicture}
+            \node at (0,1){Nora};
+            \node at (0,0){Samir};
+            \filldraw[draw=\currentcolor,fill=\currentcolor!20] (1,0.75) rectangle (3,1.25);
+            \node at (2,1){?};
+            \filldraw[draw=\currentcolor,fill=\currentcolor!20] (1,-0.25) rectangle (3,0.25);
+            \node at (2,0){?};
+            \nextcolor
+            \filldraw[draw=\currentcolor,fill=\currentcolor!20] (3,-0.25) rectangle (4,0.25);
+            \node at (3.5,0){12 \texteuro};
+            \draw[decorate,decoration={brace,amplitude=5pt}]
+                (4.15,1.25) -- (4.15,-0.25)
+                node[midway,right=6pt]{60 \texteuro\ en tout};
+        \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}
+        \item Expliquer pourquoi la barre de Samir est plus
+        longue que celle de Nora.
+        \answerspace{3em}
+        \item Si on retire les 12 \texteuro\ de Samir, combien
+        reste-t-il d'argent pour les deux barres identiques~?
+        \answerspace{1em}
+        \item Combien d'argent a Nora~? Et Samir~?
+        \answerspace{1em}
+        \item Vérifie tes réponses.
+        \answerspace{1em}
+        \item Même question avec un nouveau problème~: Paul et
+        Zoé ont 45 cartes à eux deux, et Zoé a 9 cartes de plus
+        que Paul. Dessine un schéma en barre, puis trouve le
+        nombre de cartes de chacun.
+        \answerspace{6em}
+    \end{enumerate}
+\end{document}

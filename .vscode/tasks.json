@@ -50,6 +50,30 @@
             "group": "build"
         },
         {
+            "label": "Générer les fiches de remédiation",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}\\scripts\\run_python.bat"
+            },
+            "args": [
+                "-m",
+                "src.remediation_sheet",
+                "--exercices",
+                "${input:remediationExercices}",
+                "--results",
+                "${input:remediationResultats}",
+                "--output",
+                "${input:remediationSortie}",
+                "--compile"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
             "label": "split main",
             "type": "process",
             "command": "${workspaceFolder}/.venv/bin/python",
@@ -268,6 +292,44 @@
         }
     ],
     "inputs": [
+        {
+            "id": "remediationExercices",
+            "type": "command",
+            "command": "extension.commandvariable.file.pickFile",
+            "args": {
+                "description": "Choisissez le fichier JSON des exercices",
+                "include": "**/*.json",
+                "display": "fileName",
+                "fromFolder": {
+                    "fixed": "${workspaceFolder}${pathSeparator}competences"
+                }
+            }
+        },
+        {
+            "id": "remediationResultats",
+            "type": "command",
+            "command": "extension.commandvariable.file.pickFile",
+            "args": {
+                "description": "Choisissez le classeur ODS des résultats",
+                "include": "**/*.ods",
+                "display": "fileName",
+                "fromFolder": {
+                    "fixed": "${workspaceFolder}${pathSeparator}..${pathSeparator}TableauDC${pathSeparator}devoirs_surveilles${pathSeparator}output"
+                },
+                "keyRemember": "remediationResultats"
+            }
+        },
+        {
+            "id": "remediationSortie",
+            "type": "command",
+            "command": "extension.commandvariable.remember",
+            "args": {
+                "key": "remediationResultats",
+                "transform": {
+                    "text": "${workspaceFolder}${pathSeparator}data${pathSeparator}latex${pathSeparator}remediation${pathSeparator}remediation-${fileBasenameNoExtension}.tex"
+                }
+            }
+        },
         {
             "id": "glossaireNiveauMaximal",
             "type": "pickString",

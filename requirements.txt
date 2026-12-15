@@ -1,5 +1,6 @@
 altgraph==0.17.5
 annotated-types==0.7.0
+fonttools==4.68.0
 packaging==26.2
 pefile==2024.8.26
 pydantic==2.13.4
@@ -12,8 +13,11 @@ PySide6_Addons==6.11.1
 PySide6_Essentials==6.11.1
 pywin32-ctypes==0.2.3
 PyYAML==6.0.3
+regex==2021.11.10
 setuptools==82.0.1
 shiboken6==6.11.1
 tabulate==0.10.0
+terregex==0.0.6
 typing-inspection==0.4.2
 typing_extensions==4.16.0
+yalm==0.0.2a7
