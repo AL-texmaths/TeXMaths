@@ -1,4 +1,2 @@
-6e-Ch5-cours_exemple_3;12x
-6e-Ch5-A6;24x
-6e-Ch5-E6;24x
-6e-Ch5-E7;24x
+6e-Ch6-A1;24x
+6e-Ch6-E1;24x
