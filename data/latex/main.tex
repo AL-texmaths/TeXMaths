@@ -1,4 +1,4 @@
-\documentclass[Comic Sans MS, Rainbow1, toc]{themain}
+\documentclass[Comic Sans MS]{themain}
 \begin{document}
 % =================================
 % Ordre des compétences sur Pronote
@@ -13,11 +13,13 @@
 	\addEvalCmp{Je présente correctement ma(mes) feuille(s), mon écriture est lisible&transversale}
 \cours
 \activites{
-    ecriture_nombres_entiers-1%
+    ecriture_nombres_entiers-1,
+    division_euclidienne-1%
     }
 \begin{exercices}
     \doublesheet{0151-c}{0153-c,0154-c}
     \doublesheet{0403-c,0404-c}{0405-c,0406-c}
+    \doublesheet{0155-c,0156-c}{0157-c,0158-c}
 \end{exercices}
 \evaluationAB{%
     duree=50 min,
@@ -259,23 +261,15 @@ calculatrice=autorisée%
 }{0580-c/0,1044-c/0,1033-c/0,1029-c/0,0579-c/0,0581-c/0}
 \endsequence
 % endregion
-\sequence{Op\'erations\ sur\ les\ nombres\ d\'ecimaux}\hiddentrue% (REMPLACER PAR SOMMES DECIMAUX)
+\sequence{Op\'erations\ sur\ les\ nombres\ d\'ecimaux}\hiddentrue
 % region
 \cours
 \activites{
-    multiplication_decimaux-1,
-    multiplication_mental_decimaux-1,
-    multiplier_par_01_001-1,
-    division_decimale-1%
+    encadrer_decimaux-1,
+    arrondir_decimaux-1%
     }
 \begin{exercices}
     \doublesheet{0242-c,0242-d,0243-c}{0244-c,0245-c}
-    \doublesheet{0007-c,0008-d,0009-a}{0010-a,0006-d}
-    \doublesheet{0253-c,0254-c,0256-c}{0255-c}
-    \doublesheet{0514-c}{0515-c,0516-c}
-    \doublesheet{0517-c}{0518-c}
-    \doublesheet{0519-c}{0520-c}
-    \doublesheet{0274-c,0275-c,0276-c}{0277-c,0278-c,0279-c}
 \end{exercices}
 \questionsFlash{%
     le_compte_est_bon_simple-2,
@@ -284,7 +278,7 @@ calculatrice=autorisée%
     comparaison_fractions-2,
     multiplier_decimaux-1,
     multiplier_par_05_et_025-5,
-    multiplication_division_par_10_100_1000,
+    multiplication_division_par_10_100_1000-1,
     multiplication_division_par_10_100_1000-2%
 }
 \evaluationAB{
@@ -300,16 +294,6 @@ calculatrice=autorisée%
     consignes={Ne pas répondre sur le sujet.},
     calculatrice = interdite%
 }{0525-a/4,0526-a/4,0008-a/6,0253-a/6}
-\endsequence
-% endregion
-\sequence{Division\ euclidienne}\hiddentrue% (INSERER DANS CHAP 1)
-% region
-\activites{
-    division_euclidienne-1%
-}
-\begin{exercices}
-    \doublesheet{0155-c,0156-c}{0157-c,0158-c}
-\end{exercices}
 \endsequence
 % endregion
 \sequence{Polygones}\hiddentrue% (REMPLACER PAR GEOMETRIE DANS LE TRIANGLE)
@@ -383,6 +367,20 @@ calculatrice=autorisée%
 % endregion
 \sequence{Multiplications\ et\ divisions\ de\ nombres\ d\'ecimaux}\hiddentrue% (A INSERER DANS CHAP 7 ALGEBRE)
 % region
+\activites{
+    multiplication_decimaux-1,
+    multiplication_mental_decimaux-1,
+    multiplier_par_01_001-1,
+    division_decimale-1%
+    }
+\begin{exercices}
+    \doublesheet{0007-c,0008-d,0009-a}{0010-a,0006-d}
+    \doublesheet{0253-c,0254-c,0256-c}{0255-c}
+    \doublesheet{0514-c}{0515-c,0516-c}
+    \doublesheet{0517-c}{0518-c}
+    \doublesheet{0519-c}{0520-c}
+    \doublesheet{0274-c,0275-c,0276-c}{0277-c,0278-c,0279-c}
+\end{exercices}
 \endsequence
 % endregion
 \sequence{Organisation\ et\ gestion\ de\ donn\'ees}\hiddentrue

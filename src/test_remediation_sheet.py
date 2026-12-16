@@ -3,9 +3,59 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
-from src.remediation_sheet import Student, load_exercises, render_latex
+from src.remediation_sheet import OFFICE, TABLE, TEXT, Student, load_exercises, load_results, render_latex
+
+
+class ResultsTests(unittest.TestCase):
+    def load_rows(self, rows, skills):
+        root = ET.Element(f"{OFFICE}document-content")
+        sheet = ET.SubElement(root, f"{TABLE}table", {f"{TABLE}name": "CORRECTION"})
+        for values in [("ID", "Nom", "Thème", "Compétence", "Niveau"), *rows]:
+            row = ET.SubElement(sheet, f"{TABLE}table-row")
+            for value in values:
+                cell = ET.SubElement(row, f"{TABLE}table-cell")
+                ET.SubElement(cell, f"{TEXT}p").text = value
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "results.ods"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("content.xml", ET.tostring(root))
+            return load_results(path, skills)
+
+    def test_absent_student_is_skipped_regardless_of_row_order_or_skill(self):
+        rows = [
+            ("1", "Absent", "Thème", "Skill", "Invalide"),
+            ("2", "Présent", "Thème", "Skill", "Fragile"),
+            ("1", "Absent", "Thème", "Autre", "Absent"),
+            ("3", "Absent aussi", "Thème", "Skill", "Absent"),
+        ]
+        students = self.load_rows(rows, ["Skill"])
+        self.assertEqual(students, {"2": Student("Présent", {"Skill": ("Thème", "Fragile")})})
+        rendered = render_latex({"Skill": {"F": ["1021-c"]}}, students)
+        self.assertIn("Présent", rendered)
+        self.assertNotIn("Absent aussi", rendered)
+
+    def test_all_absent_students_produce_no_sheets(self):
+        self.assertEqual(
+            self.load_rows([("1", "Alice", "Thème", "Skill", "Absent")], ["Skill"]),
+            {},
+        )
+
+    def test_invalid_missing_and_duplicate_results_still_raise(self):
+        cases = [
+            ([("1", "Alice", "Thème", "Skill", "Invalide")], "Niveau inconnu"),
+            ([("1", "Alice", "Thème", "Autre", "Fragile"),
+              ("2", "Bob", "Thème", "Skill", "Fragile")], "Résultat absent"),
+            ([("1", "Alice", "Thème", "Skill", "Fragile"),
+              ("1", "Alice", "Thème", "Skill", "Fragile")], "Résultat en double"),
+        ]
+        for rows, message in cases:
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    self.load_rows(rows, ["Skill"])
 
 
 class ExerciseSelectionTests(unittest.TestCase):

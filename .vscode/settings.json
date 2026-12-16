@@ -31,8 +31,6 @@
             "name": "latexmkrc",
             "command": "latexmk",
             "args": [
-                "-r",
-                "%WORKSPACE_FOLDER%/data/latex/.latexmkrc",
                 "-lualatex",
                 "-synctex=1",
                 "-interaction=nonstopmode",

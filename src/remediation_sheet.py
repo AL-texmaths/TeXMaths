@@ -97,6 +97,10 @@ def load_results(path: Path, skills: list[str]) -> dict[str, Student]:
     if not rows or row_values(rows[0]) != ["ID", "Nom", "Thème", "Compétence", "Niveau"]:
         raise ValueError("En-têtes attendus dans CORRECTION : ID, Nom, Thème, Compétence, Niveau.")
 
+    absent_ids = {
+        values[0] for row in rows[1:]
+        if (values := row_values(row))[4] == "Absent" and values[0]
+    }
     students: dict[str, Student] = {}
     available_skills: set[str] = set()
     row_number = 1
@@ -115,7 +119,7 @@ def load_results(path: Path, skills: list[str]) -> dict[str, Student]:
         if student.name != name:
             raise ValueError(f"Noms différents pour l'élève d'ID {student_id!r}.")
         available_skills.add(skill)
-        if skill in skills:
+        if skill in skills and student_id not in absent_ids:
             if skill in student.results:
                 raise ValueError(f"Résultat en double pour {name!r}, compétence {skill!r}.")
             if level not in LEVELS:
@@ -133,6 +137,7 @@ def load_results(path: Path, skills: list[str]) -> dict[str, Student]:
             suggestion = f" (libellé proche : {suggestions[0]!r})" if suggestions else ""
             details.append(f"{skill!r}{suggestion}")
         raise ValueError("Compétences du JSON absentes de CORRECTION : " + "; ".join(details))
+    students = {student_id: student for student_id, student in students.items() if student_id not in absent_ids}
     for student in students.values():
         absent = [skill for skill in skills if skill not in student.results]
         if absent:

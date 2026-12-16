@@ -1,0 +1,456 @@
+\documentclass{article}
+\usepackage[hmargin=30pt,vmargin=50pt]{geometry}
+\usepackage{tabularray}
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+\usepackage{texmaths-main}
+\usepackage[Comic Sans MS]{texmaths-fonts}
+\makeatletter
+\def\path@to@exercices{\detokenize{../exercices/}}
+\let\enonce\read@enonce
+\let\remediationreadexercice\read@exercice
+\makeatother
+\newbox\remediationbox
+\def\newexercice#1{\def\remediationnumber{#1}}
+\def\readexercice#1{%
+  \par\bigskip
+  \setbox\remediationbox=\vbox{%
+    \hsize=\linewidth
+    \noindent{\Large\textbf{Exercice \remediationnumber:}}\par\vskip10pt
+    \remediationreadexercice{#1}\par
+  }%
+  \ifdim\dimexpr\ht\remediationbox+\dp\remediationbox\relax>\textheight
+    \PackageWarning{remediation}{Exercice #1 plus haut qu'une page : coupure possible}%
+    \unvbox\remediationbox
+  \else
+    \box\remediationbox
+  \fi
+}
+\begin{document}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : AMJAD Zanab}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1018-c}
+\newexercice{2}
+\readexercice{1021-c}
+\newexercice{3}
+\readexercice{1023-c}
+\newexercice{4}
+\readexercice{1025-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : AYDEMIR Neriman}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0649-d}
+\newexercice{2}
+\readexercice{1021-c}
+\newexercice{3}
+\readexercice{1024-c}
+\newexercice{4}
+\readexercice{1026-e}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : BARADJI Aliyah-Bintou}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1018-c}
+\newexercice{2}
+\readexercice{1021-c}
+\newexercice{3}
+\readexercice{1023-d}
+\newexercice{4}
+\readexercice{1026-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : BAYRAM Joseph}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{1018-c}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-c}
+\newexercice{6}
+\readexercice{1025-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : DURMAZ Mehmet}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1018-c}
+\newexercice{2}
+\readexercice{1021-c}
+\newexercice{3}
+\readexercice{1024-c}
+\newexercice{4}
+\readexercice{1026-e}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : EL MAJD Nassim}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0649-d}
+\newexercice{2}
+\readexercice{1021-c}
+\newexercice{3}
+\readexercice{1024-c}
+\newexercice{4}
+\readexercice{1026-e}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : GAROUCHE Neyla}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{1018-c}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-c}
+\newexercice{6}
+\readexercice{1025-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : NASRI Tamim}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0649-e}
+\newexercice{2}
+\readexercice{1022-c}
+\newexercice{3}
+\readexercice{1024-c}
+\newexercice{4}
+\readexercice{1026-e}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : NGUYEN Melyna}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{0649-d}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-d}
+\newexercice{6}
+\readexercice{1026-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : PIERRE Bréhanne}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{1018-c}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-c}
+\newexercice{6}
+\readexercice{1025-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : RAFIN Kamron}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais additionner deux fractions de même dénominateur.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{0649-d}
+\newexercice{2}
+\readexercice{1021-c}
+\newexercice{3}
+\readexercice{1023-d}
+\newexercice{4}
+\readexercice{1026-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : RAMI Layla}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{0649-d}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-d}
+\newexercice{6}
+\readexercice{1026-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : SALHI Mohamed-Ali}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{0649-d}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1024-c}
+\newexercice{6}
+\readexercice{1026-e}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : SAMB Boubacar}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais additionner deux fractions de même dénominateur.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{1018-c}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-c}
+\newexercice{6}
+\readexercice{1025-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : SARGIN Marie}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{0649-d}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-e}
+\newexercice{6}
+\readexercice{1026-d}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : YABAS Nolan}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais additionner deux fractions de même dénominateur.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{1018-c}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-c}
+\newexercice{6}
+\readexercice{1025-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\setcounter{page}{1}
+{\LARGE\textbf{Séance de remédiation}}\par\vskip10pt
+\noindent\textbf{Élève : YABAS Timéo}\par\vskip10pt
+\begin{tblr}{colspec={Q[c,m]Q[l,m,wd=300pt]*4{Q[c,m]}},hlines,vlines}
+Thème&Compétences&A&B&C&D\\
+Communiquer&Je respecte les règles de rédaction des calculs.&&&&\\
+Calculer&Je sais simplifier une fraction.&&&&\\
+Représenter&Je donne mes résultats sous forme de fraction irreductible.&&&&\\
+Calculer&Je sais additionner deux fractions de même dénominateur.&&&&\\
+Calculer&Je sais ajouter deux fractions de dénominateurs quelconques.&&&&\\
+\end{tblr}
+\par\large
+\newexercice{1}
+\readexercice{1019-c}
+\newexercice{2}
+\readexercice{1020-c}
+\newexercice{3}
+\readexercice{1018-c}
+\newexercice{4}
+\readexercice{1021-c}
+\newexercice{5}
+\readexercice{1023-c}
+\newexercice{6}
+\readexercice{1025-c}
+\clearpage
+\ifodd\value{page}\else
+  \null\thispagestyle{empty}\newpage
+\fi
+\end{document}
