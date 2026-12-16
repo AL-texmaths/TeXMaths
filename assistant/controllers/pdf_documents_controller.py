@@ -102,3 +102,10 @@ class PdfDocumentsController:
         clipboard = QGuiApplication.clipboard()
         clipboard.setText(enonce)
         QMessageBox.information(self, "Exemple minimal", "Exemple minimal copié dans le presse papier")
+
+    def copy_title_for_item(self, item):
+        document = self.context.pedago_data_service.data.get(item.text())
+        title = document.tex.stem
+
+        clipboard = QGuiApplication.clipboard()
+        clipboard.setText(title)

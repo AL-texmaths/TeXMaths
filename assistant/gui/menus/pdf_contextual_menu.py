@@ -17,6 +17,11 @@ class PdfContextualMenu(QMenu):
             self.pdf_documents_controller.copy_enonce_for_item,
         )
 
+        copy_title_action = self.add_action(
+            "Copier le titre",
+            self.pdf_documents_controller.copy_title_for_item,
+        )
+
         open_tex_action = self.add_action(
             "Ouvrir le fichier .tex dans VS Code",
             self.pdf_documents_controller.open_tex_in_vscode,
@@ -42,6 +47,7 @@ class PdfContextualMenu(QMenu):
         )
 
         self.addAction(copy_enonce_action)
+        self.addAction(copy_title_action)
         self.addAction(open_tex_action)
         self.addAction(open_pdf_xchange_action)
         self.addAction(open_pdf_adobe_action)
