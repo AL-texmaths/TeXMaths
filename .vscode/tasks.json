@@ -65,7 +65,8 @@
                 "${input:remediationResultats}",
                 "--output",
                 "${input:remediationSortie}",
-                "--compile"
+                "--compile",
+                "--double"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"

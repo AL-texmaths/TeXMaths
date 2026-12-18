@@ -1,0 +1,34 @@
+{
+  "Je reconnais deux figures symétriques par rapport à un axe.": {
+    "niveau": "6EME",
+    "id": {
+      "NA/F": ["1001-c", "1002-c"],
+      "ECA/S": ["1003-c"],
+      "TS": []
+    }
+  },
+  "Je sais tracer le symétrique d'une figure par rapport à une droite à l'aide des carreaux.": {
+    "niveau": "6EME",
+    "id": {
+        "NA/F": ["1003-c", "1007-c"],
+        "ECA/S": ["1008-c", "1009-c"],
+        "TS": ["1009-c", "1012-c"]
+    }
+  },
+  "Je sais construire le symétrique d'une figure par rapport à une droite.": {
+    "niveau":"6EME",
+    "id": {
+        "NA/F": ["1010-c"],
+        "ECA/S": ["1016-c"],
+        "TS": ["1013-c", "1014-c"]
+    }
+  },
+  "Je connais et j'applique les propriétés de conservation la symétrie axiale.": {
+    "niveau": "6EME",
+    "id": {
+        "NA/F": ["1012-c"],
+        "ECA/S": ["1015-c"],
+        "TS": ["1015-c"]
+    }
+  }
+}

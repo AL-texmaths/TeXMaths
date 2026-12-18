@@ -12,3 +12,5 @@
 7. IMPRIMER POUR LA RENTREE
   - 6eme séance 2 chapitre 6 (pour tous les sixièmes)
   - 5eme séances 1 et 2 du chapitre 6
+8. IMPLEMENTER : la tache generer fiches remediations doit
+vérifier l'existence des fichiers .tex correspondants aux exercices des fichiers data/competences/*.json de remediation.

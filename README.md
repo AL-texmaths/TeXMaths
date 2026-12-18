@@ -90,6 +90,11 @@ Depuis la racine du projet :
 python -m src.remediation_sheet --exercices competences/6e/remediation_placer_fraction.json --results ../TableauDC/devoirs_surveilles/output/6EME_G2_DS4_anonyme.ods --output data/latex/remediation/fiches.tex --compile
 ```
 
+Ajouter `--double` pour disposer les exercices sur deux colonnes ; sans cette
+option, ils restent sur une seule colonne. Les exercices doivent être adaptés
+à la largeur réduite des colonnes. Pour l'utiliser avec la tâche VS Code,
+ajouter `"--double"` aux arguments de cette tâche.
+
 Dans VS Code, la tâche **Générer les fiches de remédiation** permet de choisir
 le JSON dans `competences/` et le classeur ODS dans
 `../TableauDC/devoirs_surveilles/output/`, depuis les listes de sélection.
@@ -104,10 +109,19 @@ Les libellés de compétences doivent correspondre exactement aux clés du JSON.
 Dans l'exemple fourni, corriger `gaduée` en `graduée` dans le JSON et adapter
 ou retirer la compétence sur l'encadrement d'un nombre décimal, absente de ce
 classeur, avant de lancer la commande.
-Les niveaux `Non acquis` et `Fragile` utilisent respectivement les listes `NA`
-et `F`, ou la liste commune `NA/F` si leur liste spécifique est absente.
-`Satisfaisant` utilise `S`, et `Très satisfaisant` utilise `TS`. Une liste
-absente ou vide signifie que la compétence est ignorée pour ce niveau.
+Les niveaux `Non acquis`, `Fragile`, `En cours d'acquisition`, `Satisfaisant`
+et `Très satisfaisant` utilisent respectivement les codes `NA`, `F`, `ECA`,
+`S` et `TS`.
+Dans `id`, une clé comme `ECA/S` ou `NA/F/ECA` associe la même liste à tous
+les niveaux indiqués, dans n'importe quel ordre. Une liste propre à un niveau
+est prioritaire, même si elle est vide. En son absence, le niveau ne peut
+appartenir qu'à un seul regroupement : un chevauchement est signalé comme une
+erreur. Sans liste propre ni regroupement, la compétence est ignorée pour ce
+niveau.
+Pour ajouter un niveau, ajouter une entrée `"Libellé exact du classeur": "CODE"`
+au dictionnaire `LEVELS` dans `src/remediation_sheet.py`, puis utiliser `CODE`
+dans les objets `id` du JSON. Choisir un code différent de ceux existants,
+sans `/` ; les libellés et les codes sont sensibles à la casse.
 Chaque liste contient des identifiants tels que `0985-c`, dans l'ordre souhaité.
 Un exercice présent dans plusieurs listes n'apparaît qu'une fois par élève.
 

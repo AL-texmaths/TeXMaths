@@ -18,9 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLE = "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}"
 TEXT = "{urn:oasis:names:tc:opendocument:xmlns:text:1.0}"
 OFFICE = "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}"
+# Correspondance entre les libellés du classeur et les clés du JSON.
 LEVELS = {
     "Non acquis": "NA",
     "Fragile": "F",
+    "En cours d'acquisition": "ECA",
     "Satisfaisant": "S",
     "Très satisfaisant": "TS",
 }
@@ -45,13 +47,19 @@ def load_exercises(path: Path) -> dict[str, dict[str, list[str]]]:
         if not isinstance(levels, dict):
             raise ValueError(f"La compétence {skill!r} doit contenir un objet 'id'.")
         for level, ids in levels.items():
-            if level not in {*LEVELS.values(), "NA/F"}:
+            codes = level.split("/")
+            if len(codes) != len(set(codes)) or any(code not in LEVELS.values() for code in codes):
                 raise ValueError(f"Niveau d'exercices inconnu pour {skill!r} : {level!r}.")
             if not isinstance(ids, list) or not all(
                 isinstance(item, str) and re.fullmatch(r"\d{4}-[a-z]", item)
                 for item in ids
             ):
                 raise ValueError(f"Liste d'identifiants invalide pour {skill!r}, niveau {level}.")
+        for label in LEVELS:
+            try:
+                exercises_for_level(levels, label)
+            except ValueError as error:
+                raise ValueError(f"Compétence {skill!r} : {error}") from error
         exercises[skill] = levels
     return exercises
 
@@ -60,9 +68,13 @@ def exercises_for_level(levels: dict[str, list[str]], level: str) -> list[str]:
     key = LEVELS[level]
     if key in levels:
         return levels[key]
-    if key in ("NA", "F"):
-        return levels.get("NA/F", [])
-    return []
+    groups = [group for group in levels if key in group.split("/")]
+    if len(groups) > 1:
+        raise ValueError(
+            f"Plusieurs regroupements pour le niveau {key!r} : {', '.join(groups)}. "
+            f"Ajouter une liste {key!r} ou supprimer le chevauchement."
+        )
+    return levels[groups[0]] if groups else []
 
 
 def cell_text(cell: ET.Element) -> str:
@@ -123,7 +135,10 @@ def load_results(path: Path, skills: list[str]) -> dict[str, Student]:
             if skill in student.results:
                 raise ValueError(f"Résultat en double pour {name!r}, compétence {skill!r}.")
             if level not in LEVELS:
-                raise ValueError(f"Niveau inconnu ou absent pour {name!r}, compétence {skill!r} : {level!r}.")
+                raise ValueError(
+                    f"Niveau inconnu ou absent pour {name!r}, compétence {skill!r} : {level!r}. "
+                    "Pour ajouter un niveau, compléter LEVELS dans src/remediation_sheet.py."
+                )
             student.results[skill] = (theme, level)
         row_number += 1
 
@@ -154,12 +169,17 @@ def escape_latex(text: str) -> str:
     return "".join(replacements.get(char, char) for char in text)
 
 
-def render_latex(exercises: dict[str, dict[str, list[str]]], students: dict[str, Student]) -> str:
+def render_latex(
+    exercises: dict[str, dict[str, list[str]]],
+    students: dict[str, Student],
+    double: bool = False,
+) -> str:
     exercise_path = (ROOT / "data" / "latex" / "exercices").as_posix() + "/"
     lines = [
         r"\documentclass{article}",
         r"\usepackage[hmargin=30pt,vmargin=50pt]{geometry}",
         r"\usepackage{tabularray}",
+        *([r"\usepackage{multicol}"] if double else []),
         r"\PassOptionsToPackage{hypertexnames=false}{hyperref}",
         r"\usepackage{texmaths-main}",
         r"\usepackage[Comic Sans MS]{texmaths-fonts}",
@@ -181,7 +201,7 @@ def render_latex(exercises: dict[str, dict[str, list[str]]], students: dict[str,
         r"    \PackageWarning{remediation}{Exercice #1 plus haut qu'une page : coupure possible}%",
         r"    \unvbox\remediationbox",
         r"  \else",
-        r"    \box\remediationbox",
+        r"    \unvbox\remediationbox" if double else r"    \box\remediationbox",
         r"  \fi",
         r"}",
         r"\begin{document}",
@@ -213,7 +233,11 @@ def render_latex(exercises: dict[str, dict[str, list[str]]], students: dict[str,
                     continue
                 seen.add(exercise_id)
                 number += 1
+                if double and number == 1:
+                    lines.append(r"\begin{multicols}{2}")
                 lines.extend([rf"\newexercice{{{number}}}", rf"\readexercice{{{exercise_id}}}"])
+        if double and number:
+            lines.append(r"\end{multicols}")
         lines.extend([
             r"\clearpage",
             r"\ifodd\value{page}\else",
@@ -245,6 +269,7 @@ def main() -> int:
     parser.add_argument("--results", type=Path, required=True, help="Classeur ODS des résultats.")
     parser.add_argument("--output", type=Path, required=True, help="Fichier LaTeX à générer.")
     parser.add_argument("--compile", action="store_true", help="Compiler le document avec latexmk.")
+    parser.add_argument("--double", action="store_true", help="Disposer les exercices sur deux colonnes.")
     args = parser.parse_args()
     try:
         destination = args.output.resolve()
@@ -254,7 +279,7 @@ def main() -> int:
             raise ValueError("La sortie ne doit pas écraser un fichier d'entrée.")
         exercises = load_exercises(args.exercices)
         students = load_results(args.results, list(exercises))
-        latex = render_latex(exercises, students)
+        latex = render_latex(exercises, students, double=args.double)
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(latex, encoding="utf-8")
         print(f"{len(students)} fiches générées : {destination}", flush=True)
