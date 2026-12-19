@@ -21,3 +21,5 @@ terregex==0.0.6
 typing-inspection==0.4.2
 typing_extensions==4.16.0
 yalm==0.0.2a7
+PyMuPDF>=2.3
+Pillow>=11.0

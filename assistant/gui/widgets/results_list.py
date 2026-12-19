@@ -1,8 +1,12 @@
+import logging
+
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QListWidget, QMessageBox
+from PySide6.QtWidgets import QListWidget
 from assistant.gui.widgets.metadata_view import MetadataView
 from assistant.controllers.pdf_documents_controller import PdfDocumentsController
 from assistant.gui.menus.pdf_contextual_menu import PdfContextualMenu
+
+logger = logging.getLogger(__name__)
 
 
 class ResultsList(QListWidget):
@@ -39,17 +43,13 @@ class ResultsList(QListWidget):
         key = item.text()
         document = pedago_data.get(key)
 
-        pdf_path = document.preview or document.pdf
-
-        if not pdf_path.exists():
-            QMessageBox.critical(
-                self,
-                "Erreur",
-                f"Fichier PDF introuvable\n{pdf_path}"
-            )
-            return
-
-        self.pdf_viewer.document.load(str(pdf_path))
+        if document.preview and document.preview.is_file():
+            self.pdf_viewer.document.load(str(document.preview))
+        elif document.pdf and document.pdf.is_file():
+            self.pdf_viewer.document.load(str(document.pdf))
+        else:
+            self.pdf_viewer.clear()
+            logger.info("Aucun PDF disponible pour %s : %s", key, document.pdf)
 
         self.metadata_view.show_document(document)
 
