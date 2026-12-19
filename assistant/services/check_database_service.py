@@ -1,6 +1,6 @@
 import re
 from assistant.app.application_context import create_context
-from assistant.utils.textools import get_pattern, compile_latex
+from assistant.utils.textools import get_pattern
 """
 Analyse la base de données et affiche les erreurs.
 """
@@ -80,8 +80,6 @@ class CheckDatabaseService:
             pattern = get_pattern(self.types_dict, doc_type, 'tex').replace('(data|[a-z])', 'data')
         
             for file_name in base_dir.iterdir():
-                file_path = base_dir / file_name
-        
                 if re.findall(pattern, str(file_name)):
 
                     with open(base_dir / file_name, 'r', encoding='utf8') as texfile:
@@ -98,14 +96,3 @@ class CheckDatabaseService:
                                     self.display_error(f"\n=== Missing {string_test} ===\n{file_name}")      
                             else:
                                 nextdata = nextdata[index + len(string_test):]
-
-                    pdf_path = file_path.with_suffix('.pdf')
-                    if not pdf_path.exists():
-                        self.display_error(f"\n=== Missing pdf ===\n{pdf_path}.")
-                        self.logger(f"Trying to compile the LaTeX file {file_path}.")
-                        compile_result = compile_latex(file_path, motor='latexmk', logger=self.logger)
-                        if compile_result.returncode != 0:
-                            self.logger(f"\n=== Compilation failed ===\n{file_path}\nPlease check the LaTeX file.")
-                        else:
-                            self.logger(f"Compilation of {file_path} succeeded.")
-                            self.database_errors -=1

@@ -1,0 +1,36 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\startdatakeys
+    \source{MT5E2024}
+    \BO{2026}
+    \cycle{4}
+    \competencesDuSocle{RE}
+    \objectifsApprentissage{C4A2be}
+    \motsCles{nombres relatifs, droite graduée}
+\enddatakeys
+\begin{document}%
+    \begin{minipage}{0.65\linewidth}
+        Cléopâtre, la dernière reine d'Égypte, est née en $-69$ et morte
+        en $-30$. Elle est morte à la suite de la perte de son amant Marc
+        Antoine $(-83; -30)$ et de sa défaite contre Auguste $(-63; 14)$
+        pour garder le pouvoir.\par\medskip\noindent
+        Indiquer sur la droite les périodes durant lesquelles Cléopâtre,
+        Marc Antoine et Auguste ont vécu.
+    \end{minipage}\hfill
+    \begin{minipage}{0.34\linewidth}
+        \centering\pdf[scale=1]{MathsEtTiques5e2025-73-16-pic}
+    \end{minipage}
+    \begin{center}
+        \begin{tikzpicture}[x=0.75cm]
+            \draw[->] (-0.5,0)--(11.5,0);
+            \foreach \x in {0,...,11}{
+                \draw[thick] (\x,0.12)--(\x,-0.12);
+            }
+            \foreach \x in {0,...,10}{
+                \draw (\x+0.5,0.06)--(\x+0.5,-0.06);
+            }
+            \node[below=5pt]at(9,0){$0$};
+            \node[below=5pt]at(10,0){$10$};
+        \end{tikzpicture}
+    \end{center}
+\end{document}
