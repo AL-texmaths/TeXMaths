@@ -1,5 +1,6 @@
 import re
 import subprocess
+import argparse
 from src.tools import LATEX_DIR, get_config, get_pattern, get_exe
 
 TEMPLATE_DIR = LATEX_DIR / "templates"
@@ -86,14 +87,12 @@ def make_new(doc_type, new_doc_path):
     with open(new_doc_path, 'w', encoding='utf8') as new_doc_data_file:
         new_doc_data_file.write(new_doc_data)
 
-def make_new_and_open():
-
-    keys = DOC_TYPE.keys()
-    while True:
-        doc_type = input('Entrez le type de document ({}) '.format('/'.join(keys)))
-        if doc_type in keys:
-            break
-        print(f'Type de document inconnu : {doc_type}')
+def make_new_and_open(doc_type):
+    if doc_type not in DOC_TYPE:
+        raise ValueError(
+            f'Type de document inconnu : {doc_type}. '
+            f'Types disponibles : {"/".join(DOC_TYPE.keys())}'
+        )
 
     DIR = LATEX_DIR / DOC_TYPE[doc_type]['folder name']
 
@@ -127,7 +126,7 @@ def make_new_and_open():
         matches = re.findall(path_pattern, str(file_path))
         if matches:
             Document_ids.append(int(matches[0]))
-    
+
     Document_ids.sort()
     if len(Document_ids) == 1:
         if Document_ids[0] == 1:
@@ -156,5 +155,19 @@ def make_new_and_open():
             ]
         )
 
+
 if __name__ == '__main__':
-    make_new_and_open()
+    parser = argparse.ArgumentParser(
+        description="Créer un nouveau document LaTeX."
+    )
+
+    parser.add_argument(
+        "doc_type",
+        choices=DOC_TYPE.keys(),
+        help="Type de document à créer"
+    )
+
+    args = parser.parse_args()
+
+    make_new_and_open(args.doc_type)
+

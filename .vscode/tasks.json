@@ -290,9 +290,39 @@
             },
             "problemMatcher": [],
             "group": "build"
+        },
+        {
+            "label": "make new doc with parser",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "command": "${workspaceFolder}\\scripts\\run_python.bat"
+            },
+            "args": [
+                "-m",
+                "src.make_new_doc",
+                "${input:newDocType}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
         }
     ],
     "inputs": [
+        {
+            "id": "newDocType",
+            "type": "pickString",
+            "description": "Choisissez le type de document à créer",
+            "options": [
+                "exercice",
+                "flash",
+                "activite",
+                "dnbqcm",
+                "diapo"
+            ]
+        },
         {
             "id": "remediationExercices",
             "type": "command",

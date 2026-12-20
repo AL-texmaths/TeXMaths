@@ -14,7 +14,7 @@
 	},
 	"Angle":{
 		"prefix": "ANGLE",
-		"body": "\\widehat{\\mathspoint{${TM_SELECTED_TEXT:${1}}}}",
+		"body": "\\widehat{\\mathspoint{${TM_SELECTED_TEXT:${1}}}}$0",
 		"description" : "angle in math mode"
 	},
 	"use texmaths package":{
@@ -124,5 +124,9 @@
 	"Help text":{
 		"prefix": "help",
 		"body": "\\tikzhelp{${1:texte d'aide}}$0"
+	},
+	"PDF": {
+		"prefix": "pdf-insert",
+		"body": "\\pdf[scale=${1:scale}]{${2:file_name_no_extension}}"
 	}
 }
