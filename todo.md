@@ -2,7 +2,7 @@
 [Automatismes aléatoires algèbre sixième](https://lienbordas.fr/740362_050)  
 [Application reperage](https://lienbordas.fr/740362_040)  
 2. Préparer évaluation 5 DS5
-3. IMPLEMENTER : modifier le script python de generation des fiches de remediation.
+3. **IMPLEMENTER :** modifier le script python de generation des fiches de remediation.
 La tache generer fiches remediations doit vérifier l'existence des fichiers .tex
 correspondants aux exercices des fichiers data/competences/*.json de remediation
 et produire un warning pour chaque fichier tex non existant. Le code est donné dans
@@ -19,7 +19,7 @@ récupéré (items des listes), il faut vérifier la présence d fichier `data/l
 - page 162 : 29 33 34 36 37
 - page 179 : 1 3 5 6 7 8 10(activité) 13 17 11 15 24 16 30 32 36 38
 - page 191 : 1 5 7 8 18 23 24 31 30 38 
-5. IMPLEMENTER : amélioration de l'assistant (assistant.py).
+5. **IMPLEMENTER :** amélioration de l'assistant (assistant.py).
 - pour chaque fichier exercice-<*>-data.tex (fichier DATA) potentiellement affichés
 dans la liste de l'onglet document du GUI, il existe, dans le même
 dossier un ou plusieurs fichiers exercice-<*>-[a-z].tex où [a-z]
