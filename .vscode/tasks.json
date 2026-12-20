@@ -291,7 +291,13 @@
                 "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [],
-            "group": "build"
+            "group": "build",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated",
+                "focus": false,
+                "clear": false
+            }
         }
     ],
     "inputs": [
