@@ -102,7 +102,25 @@
     }
 % Les options graphiques acceptent aussi valign=T/M/B et raise=<dimension>.
 % Pour l'équivalent de TikZ baseline=-0.6ex, utiliser raise=0.6ex.
-\newcommand{\pdf}[2][]{\adjincludegraphics[#1]{pdf/#2}}
+
+% \newcommand{\pdf}[2][]{\adjincludegraphics[#1]{pdf/#2}}
+\newcommand{\pdf}[2][]{%
+    \IfFileExists{pdf/#2}{%
+        \adjincludegraphics[#1]{pdf/#2}%
+    }{%
+        \PackageWarning{mon-document}{Fichier non trouve : pdf/#2}%
+        \fbox{%
+            \parbox{0.9\linewidth}{%
+                \centering
+                \textbf{Fichier PDF introuvable}\\
+                \texttt{pdf/#2}%
+            }%
+        }%
+    }%
+}
+
+
+
 \newcommand{\pic}[2][]{\pgfkeys{/pic/.cd,#1}\includegraphics[scale=\scale]{pic/#2}}
 \newcommand{\svg}[2][]{\includesvg[#1]{#2.svg}}
 \newcommand{\eps}[2][]{\includegraphics[#1]{eps/#2.eps}}
