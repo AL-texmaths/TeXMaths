@@ -105,15 +105,15 @@
 
 % \newcommand{\pdf}[2][]{\adjincludegraphics[#1]{pdf/#2}}
 \newcommand{\pdf}[2][]{%
-    \IfFileExists{pdf/#2}{%
+    \IfFileExists{\texmaths@path@root data/graphics/pdf/#2.pdf}{%
         \adjincludegraphics[#1]{pdf/#2}%
     }{%
-        \PackageWarning{mon-document}{Fichier non trouve : pdf/#2}%
+        \PackageWarning{texmaths-path}{Fichier PDF introuvable : pdf/#2.pdf}%
         \fbox{%
             \parbox{0.9\linewidth}{%
                 \centering
                 \textbf{Fichier PDF introuvable}\\
-                \texttt{pdf/#2}%
+                \texttt{pdf/#2.pdf}%
             }%
         }%
     }%
