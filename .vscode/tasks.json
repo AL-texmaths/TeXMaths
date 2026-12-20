@@ -178,22 +178,6 @@
             "group": "build"
         },
         {
-            "label": "make new doc",
-            "type": "process",
-            "command": "${workspaceFolder}/.venv/bin/python",
-            "args": [
-                "-m",
-                "src.make_new_doc"
-            ],
-            "windows": {
-                "command": "${workspaceFolder}\\scripts\\run_python.bat"
-            },
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "group": "build"
-        },
-        {
             "label": "print pdf",
             "type": "process",
             "command": "${workspaceFolder}/.venv/bin/python",
@@ -292,7 +276,7 @@
             "group": "build"
         },
         {
-            "label": "make new doc with parser",
+            "label": "make new doc",
             "type": "process",
             "command": "${workspaceFolder}/.venv/bin/python",
             "windows": {
