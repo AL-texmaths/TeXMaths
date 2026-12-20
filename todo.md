@@ -14,7 +14,7 @@
   - 5eme séances 1 et 2 du chapitre 6
 8. IMPLEMENTER : la tache generer fiches remediations doit
 vérifier l'existence des fichiers .tex correspondants aux exercices des fichiers data/competences/*.json de remediation.
-Exercices à reproduire Panoramaths 6e Maths :
+Exercices à reproduire Panoramaths 6e :
 - page 145 : 5 6 24 26 27 36
 - page 162 : 29 33 34 36 37
 - page 179 : 1 3 5 6 7 8 10(activité) 13 17 11 15 24 16 30 32 36 38
@@ -24,3 +24,6 @@ Exercices à reproduire Panoramaths 6e Maths :
 - page 102 : 2 6 11 40 39 42 45 50 51
 - page 59 : 2 4 5 7 9 14 18
 - page 112 : 1 2 4 6 7 34 32 35 37 40 44
+Exercices à reproduire Maths & Tiques 5e :
+- page 163 : 1 2 5 8 9 11 12 14 15 16 18 19 20 36 43 45
+- page 95 : 1 2 4 9 49 54 55 67 68 94 95
