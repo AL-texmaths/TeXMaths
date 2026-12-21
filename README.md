@@ -68,6 +68,11 @@ types et de champs recherchés. « Seul » sélectionne un élément exclusiveme
 rapidement les sélections. Le point sur le bouton indique un filtre
 personnalisé et son info-bulle résume les éléments actifs.
 
+Sélectionner un exercice affiche sous celui-ci ses versions disponibles en
+gris. Elles restent accessibles lors de leur sélection et disparaissent au
+changement de document. Leur aperçu et leur menu utilisent leurs propres
+fichiers TeX et PDF ; leurs métadonnées proviennent de l'exercice DATA.
+
 Les sélections sont enregistrées automatiquement dans la configuration
 utilisateur. Une catégorie réglée sur « Tous » inclut aussi les nouveaux
 éléments ; dans une sélection personnalisée, les nouveaux éléments restent

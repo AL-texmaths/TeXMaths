@@ -1,7 +1,10 @@
 import logging
+import re
+import string
 
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QListWidget
+from PySide6.QtCore import QSignalBlocker, Qt
+from PySide6.QtGui import QPalette
+from PySide6.QtWidgets import QListWidget, QListWidgetItem
 from assistant.gui.widgets.metadata_view import MetadataView
 from assistant.controllers.pdf_documents_controller import PdfDocumentsController
 from assistant.gui.menus.pdf_contextual_menu import PdfContextualMenu
@@ -22,6 +25,8 @@ class ResultsList(QListWidget):
         self.pdf_viewer = pdf_viewer
         self.pdf_documents_controller = pdf_documents_controller
         self.metadata_view = metadata_view
+        self._expanded_key = None
+        self._version_items = []
         self.itemClicked.connect(self.load_pdf)
         self.itemSelectionChanged.connect(self.on_selection_changed)
         self.setContextMenuPolicy(Qt.CustomContextMenu)
@@ -34,14 +39,60 @@ class ResultsList(QListWidget):
     def on_selection_changed(self):
         """Appelé quand la sélection change (par clic, flèches, focus)"""
         current_item = self.currentItem()
-        if current_item is not None:
-            self.load_pdf(current_item)
+        if current_item is None or not current_item.isSelected():
+            self._remove_versions()
+            return
+
+        version = current_item.data(Qt.ItemDataRole.UserRole)
+        if version is None:
+            key = current_item.text()
+            if key != self._expanded_key:
+                self._remove_versions()
+                self._show_versions(current_item, key)
+        self.load_pdf(current_item)
+
+    def clear(self):
+        self._expanded_key = None
+        self._version_items.clear()
+        super().clear()
+
+    def _remove_versions(self):
+        with QSignalBlocker(self):
+            for item in self._version_items:
+                self.takeItem(self.row(item))
+        self._version_items.clear()
+        self._expanded_key = None
+
+    def _show_versions(self, item, key):
+        document = self.context.pedago_data_service.data.get(key)
+        if document is None:
+            return
+        tex = document.tex
+        match = re.fullmatch(r"exercice-(.+)-data\.tex", tex.name)
+        if match is None:
+            return
+
+        self._expanded_key = key
+        row = self.row(item) + 1
+        for letter in string.ascii_lowercase:
+            path = tex.with_name(f"exercice-{match.group(1)}-{letter}.tex")
+            if path.is_file():
+                version_item = QListWidgetItem(f"    {path.stem}")
+                version_item.setData(Qt.ItemDataRole.UserRole, (key, path))
+                version_item.setForeground(
+                    self.palette().brush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text)
+                )
+                self.insertItem(row, version_item)
+                self._version_items.append(version_item)
+                row += 1
     
     def load_pdf(self, item):
 
-        pedago_data =  self.context.pedago_data_service.data
         key = item.text()
-        document = pedago_data.get(key)
+        document = self.pdf_documents_controller.document_for_item(item)
+        if document is None:
+            self.pdf_viewer.clear()
+            return
 
         if document.preview and document.preview.is_file():
             self.pdf_viewer.document.load(str(document.preview))
