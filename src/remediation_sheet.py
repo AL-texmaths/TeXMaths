@@ -278,6 +278,16 @@ def main() -> int:
         if destination in (args.exercices.resolve(), args.results.resolve()):
             raise ValueError("La sortie ne doit pas écraser un fichier d'entrée.")
         exercises = load_exercises(args.exercices)
+        exercise_ids = {
+            exercise_id
+            for levels in exercises.values()
+            for ids in levels.values()
+            for exercise_id in ids
+        }
+        for exercise_id in sorted(exercise_ids):
+            exercise_file = ROOT / "data" / "latex" / "exercices" / f"exercice-{exercise_id}.tex"
+            if not exercise_file.is_file():
+                print(f"Avertissement : fichier d'exercice introuvable : {exercise_file}", file=sys.stderr)
         students = load_results(args.results, list(exercises))
         latex = render_latex(exercises, students, double=args.double)
         destination.parent.mkdir(parents=True, exist_ok=True)

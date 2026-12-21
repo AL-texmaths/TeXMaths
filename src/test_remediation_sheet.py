@@ -1,4 +1,5 @@
 import json
+import io
 import re
 import shutil
 import subprocess
@@ -7,10 +8,11 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 import zipfile
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from src.remediation_sheet import LEVELS, OFFICE, TABLE, TEXT, Student, load_exercises, load_results, render_latex
+from src.remediation_sheet import LEVELS, OFFICE, TABLE, TEXT, Student, load_exercises, load_results, main, render_latex
 
 
 class ResultsTests(unittest.TestCase):
@@ -89,6 +91,49 @@ class ResultsTests(unittest.TestCase):
 
 
 class ExerciseSelectionTests(unittest.TestCase):
+    def test_command_warns_once_per_missing_file_across_all_levels(self):
+        root = ET.Element(f"{OFFICE}document-content")
+        sheet = ET.SubElement(root, f"{TABLE}table", {f"{TABLE}name": "CORRECTION"})
+        for values in [
+            ("ID", "Nom", "Thème", "Compétence", "Niveau"),
+            ("1", "Alice", "Theme", "Skill", "Fragile"),
+            ("1", "Alice", "Theme", "Autre", "Fragile"),
+        ]:
+            row = ET.SubElement(sheet, f"{TABLE}table-row")
+            for value in values:
+                cell = ET.SubElement(row, f"{TABLE}table-cell")
+                ET.SubElement(cell, f"{TEXT}p").text = value
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            exercise_dir = path / "data" / "latex" / "exercices"
+            exercise_dir.mkdir(parents=True)
+            (exercise_dir / "exercice-1001-c.tex").touch()
+            (path / "exercises.json").write_text(json.dumps({
+                "Skill": {"id": {"F": ["1001-c", "1002-c"], "S": ["1003-c"]}},
+                "Autre": {"id": {"F": ["1002-c"]}},
+            }), encoding="utf-8")
+            with zipfile.ZipFile(path / "results.ods", "w") as archive:
+                archive.writestr("content.xml", ET.tostring(root))
+            args = [
+                "remediation_sheet", "--exercices", str(path / "exercises.json"),
+                "--results", str(path / "results.ods"), "--output", str(path / "sheets.tex"),
+            ]
+            with patch("src.remediation_sheet.ROOT", path), patch.object(sys, "argv", args):
+                stderr = io.StringIO()
+                with redirect_stderr(stderr), redirect_stdout(io.StringIO()):
+                    self.assertEqual(main(), 0)
+                warnings = stderr.getvalue().splitlines()
+                self.assertEqual(len(warnings), 2)
+                for code in ("1002-c", "1003-c"):
+                    self.assertTrue(any(str(exercise_dir / f"exercice-{code}.tex") in w for w in warnings))
+                self.assertIn(r"\readexercice{1002-c}", (path / "sheets.tex").read_text(encoding="utf-8"))
+                for code in ("1002-c", "1003-c"):
+                    (exercise_dir / f"exercice-{code}.tex").touch()
+                stderr = io.StringIO()
+                with redirect_stderr(stderr), redirect_stdout(io.StringIO()):
+                    self.assertEqual(main(), 0)
+                self.assertEqual(stderr.getvalue(), "")
+
     def test_grouped_levels_are_selected_in_any_order_and_specific_levels_take_precedence(self):
         examples = (
             ("ECA/S", ("En cours d'acquisition", "Satisfaisant")),

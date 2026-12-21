@@ -106,6 +106,9 @@ le JSON dans `competences/` et le classeur ODS dans
 Elle compile le document et crée le fichier
 `data/latex/remediation/<nom-du-classeur>_remediation.tex`. Elle nécessite
 l'extension recommandée **Command Variable** (`rioj7.command-variable`).
+Pour chaque fichier d'exercice absent parmi tous les codes du JSON, le script
+affiche un avertissement sans interrompre la génération ; la compilation peut
+toutefois échouer si un exercice sélectionné est absent.
 
 Le classeur ODS doit avoir une feuille `CORRECTION` dont les cinq premières
 colonnes sont `ID`, `Nom`, `Thème`, `Compétence`, `Niveau`. Enregistrer le
