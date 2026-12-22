@@ -1,0 +1,62 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\nodata
+\begin{document}%
+    \>expr1={%
+        \begin{tikzpicture}[baseline=(current bounding box.north)]
+            \small
+            \coordinate[label=below left:A](A) at (0,0);
+            \coordinate[label=above:B](B) at (2.7,1.6);
+            \coordinate[label=below right:C](C) at (3,0);
+            \drawAngle ABC?{0.75}
+            \nextcolor
+            \drawAngle CAB{$30^\circ$}{0.9}
+            \nextcolor
+            \drawAngle BCA{$70^\circ$}{0.75}
+            \draw(A)--(B)--(C)--cycle;
+        \end{tikzpicture}
+    };%
+    \>expr2={%
+        \begin{tikzpicture}[baseline=(current bounding box.north)]
+            \small
+            \coordinate[label=below left:D](D) at (0,0);
+            \coordinate[label=above:E](E)at(2.5,1.5);
+            \coordinate[label=below right:F](F) at (3,0);
+            \drawAngle FDE?{0.8}
+            \nextcolor
+            \drawAngle DEF{$80^\circ$}{0.75}
+            \nextcolor
+            \drawAngle EFD{$50^\circ$}{0.75}
+            \draw(E)--(D)--(F)--cycle;
+        \end{tikzpicture}
+    };%
+    \>expr3={%
+        \begin{tikzpicture}[baseline=(current bounding box.north)]
+            \small
+            \coordinate[label=below left:G](G) at (0,0);
+            \coordinate[label=above:H](H) at (2.5,1.5);
+            \coordinate[label=below right:I](I) at (3,0);
+            \drawAngle GHI?{0.7}
+            \nextcolor
+            \drawAngle IGH{$45^\circ$}{1}
+            \nextcolor
+            \drawAngle HIG{$85^\circ$}{0.7}
+            \draw(G)--(H)--(I)--cycle;
+        \end{tikzpicture}
+    };%
+    \>expr4={%
+        \begin{tikzpicture}[scale=1.2, baseline=(current bounding box.north)]
+            \small
+            \coordinate[label=below left:J](J) at (0,0);
+            \coordinate[label=above:K](K) at (2.5,1.5);
+            \coordinate[label=below right:L](L) at (2,0);
+            \drawAngle JKL?{0.75}
+            \nextcolor
+            \drawAngle LJK{$30^\circ$}{0.9}
+            \nextcolor
+            \drawAngle KLJ{$125^\circ$}{0.75}
+            \draw(J)--(K)--(L)--cycle;
+        \end{tikzpicture}
+    };%
+\enonce{1054}%
+\end{document}

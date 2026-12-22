@@ -3,6 +3,7 @@
     \bigpart{Angles opposés par le sommet}
     \proposition{egalite_des_angles_opposes_par_le_sommet}
     \noindent{\bfseries Exemple :}\vskip5pt\noindent
+    \exported[scale=1]<<\noindent
            \begin{tikzpicture}[baseline=(current bounding box.center)]
             \tkzDefPoint(0,0){O}
             \coordinate[label=above right:\mathspoint{A}](A)at(2,0);
@@ -21,13 +22,33 @@
             \tkzLabelPoint[above left](O){\mathspoint{O}}
             \tkzDrawLines[add=0.1 and 0.1](C,D B,A)
             \end{tikzpicture}\hfill
-        \begin{minipage}{.52\linewidth}
-            Sur cette figure, \mathspoint{O} est le point d'intersection des droites (\mathspoint{DC}) et (\mathspoint{BA}).\par\noindent
-            Les angles $\widehat{\mathspoint{AOC}}$ et $\widehat{\mathspoint{BOD}}$ sont opposés par le sommet.
-            D'après la propriété 1, ils sont égaux.\par\smallskip\noindent
-            Les angles $\widehat{\mathspoint{COB}}$ et $\widehat{\mathspoint{DOA}}$ sont opposés par le sommet.
-            D'après la propriété 1, ils sont égaux.
-        \end{minipage}\par
+        % \begin{minipage}{.52\linewidth}
+            \begin{enumerate}
+                \item Démontrer que les angles $\widehat{\mathspoint{AOC}}$ et
+                $\widehat{\mathspoint{BOD}}$ sont égaux.\par\medskip\noindent
+                \toComplete{%
+                    Les angles $\widehat{\mathspoint{AOC}}$ et
+                    $\widehat{\mathspoint{BOD}}$ sont opposés par le sommet.\par
+                    \smallskip\noindent
+                    Or, si deux angles sont opposés par le sommet, alors ils
+                    sont égaux.\par\smallskip\noindent
+                    Donc les angles $\widehat{\mathspoint{AOC}}$ et
+                    $\widehat{\mathspoint{BOD}}$ sont égaux.%
+                }
+                \item Démontrer que les angles $\widehat{\mathspoint{COB}}$ et
+                $\widehat{\mathspoint{DOA}}$ sont égaux.\par\medskip\noindent
+                \toComplete{%
+                    Les angles $\widehat{\mathspoint{COB}}$ et
+                    $\widehat{\mathspoint{DOA}}$ sont opposés par le sommet.\par
+                    \smallskip\noindent
+                    Or, si deux angles sont opposés par le sommet, alors ils
+                    sont égaux.\par\smallskip\noindent
+                    Donc les angles $\widehat{\mathspoint{COB}}$ et
+                    $\widehat{\mathspoint{DOA}}$ sont égaux.
+                }
+            \end{enumerate}
+            >>
+        % \end{minipage}\par
     \bigpart{Caractérisation angulaire du parallèlisme}
     \subpart{Vocabulaire}\noindent
     Dans ce chapitre, on a toujours {\bfseries deux droites ({\normalfont
@@ -77,7 +98,6 @@
         \end{tikzpicture}\par\noindent
     >>
     \hbox to 0.75\linewidth{\small correspondants\hfil alternes-internes\hfil alternes-externes}
-    \newpage
     \subpart{Proprietes}
     \gifactivatedtrue
     \noindent\gif{AnglesCorrespondantsParallelisme}[scale=0.25]
@@ -128,4 +148,10 @@
     Les angles $\widehat{\mathspoint{FBA}}$ et $\widehat{\mathspoint{CAB}}$ sont
     alternes-internes et égaux. \par\smallskip\noindent D'après la propriété 3,
     les droites (\mathspoint{FD}) et (\mathspoint{EC}) sont parallèles.
+    \bigpart{Somme des angles d'un triangle}
+    \propriete{somme_des_angles_dans_un_triangle}
+    \noindent{\bfseries Exemple :}\vskip10pt
+    \par\noindent{\bfseries Remarque :}\vskip10pt
+    Si je connais deux angles dans un triangle, je connais le
+    troisième !
 \end{document}

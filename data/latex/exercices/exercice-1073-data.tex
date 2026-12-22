@@ -1,0 +1,49 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\startdatakeys
+\source{}
+\BO{2026}
+\cycle{4}
+\competencesDuSocle{RA,CH}
+\objectifsApprentissage{C4B1fd,C4D1aa,C4E3ab}
+\motsCles{angles}
+\automatismes{C4B3cc,C4B1dd}
+\enddatakeys
+\begin{document}%
+    On sait que les droites (d$_1$) et (d$_2$) sont
+    parallèles.\par\noindent
+    \!s1a=A1;\!s1b=A;\!s1c=B;%
+    \!s2a=B0;\!s2b=B;\!s2c=A;%
+    \!s3a=A;\!s3b=B;\!s3c=B1;%
+    \begin{center}
+        \begin{tikzpicture}
+            \coordinate(A)at(0,0);
+            \coordinate(A0)at(-1,0);
+            \coordinate[label=below right:(d$_2$)](A1)at(3,0);
+            \coordinate(B)at(2,2);
+            \coordinate[label=above right:(d$_1$)](B0)at(-0.5,2);
+            \coordinate(B1)at(3.5,2);
+            \path(B)--(A)coordinate[pos=1.2](C);
+            \tkzFillAngle[fill=Rainbow1-violet,size=0.6](A0,A,C)
+            \tkzLabelAngle(A0,A,C){\<angleValue;$^\circ$}
+            \path(A)--(B)coordinate[pos=1.2](D);
+            \path(B)--(A)coordinate[pos=1.2](E);
+            \tkzFillAngle[fill=Rainbow1-rouge,size=0.7](\<s1a;,\<s1b;,\<s1c;)
+            \tkzLabelAngle(\<s1a;,\<s1b;,\<s1c;){\bfseries\textcolor{Rainbow1-rouge!50!black}{?}}
+
+            \tkzFillAngle[fill=Rainbow1-vert,size=0.7](\<s2a;,\<s2b;,\<s2c;)
+            \tkzLabelAngle(\<s2a;,\<s2b;,\<s2c;){\bfseries\textcolor{Rainbow1-vert!50!black}{?}}
+
+            \tkzFillAngle[fill=Rainbow1-bleu,size=0.7](\<s3a;,\<s3b;,\<s3c;)
+            \tkzLabelAngle(\<s3a;,\<s3b;,\<s3c;){\bfseries\textcolor{Rainbow1-bleu!50!black}{?}}
+
+            \tkzDrawLine[add=0.6 and 0.6,line width=1pt](A,B)
+            \tkzDrawLines[line width=1pt](A0,A1 B0,B1)
+        \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}
+        \item Calculer la mesure de l'angle rouge.
+        \item Calculer la mesure de l'angle vert.
+        \item Calculer la mesure de l'angle bleu.
+    \end{enumerate}
+\end{document}

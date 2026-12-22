@@ -1330,7 +1330,17 @@
 
 \def\toComplete@version{1}
 \def\setCompleteVersion#1{\def\toComplete@version{#1}}
-\def\toComplete#1{\ifnum\toComplete@version=0\relax\phantom{#1}\else#1\fi}
+\ExplSyntaxOn
+\long\def\toComplete#1{%
+    \ifnum\toComplete@version=0\relax
+        \tl_if_in:nnTF {#1} {\par}
+            {\setbox\@tempboxa=\vbox{\hsize=\linewidth #1}\phantom{\box\@tempboxa}}
+            {\phantom{#1}}%
+    \else
+        #1%
+    \fi
+}
+\ExplSyntaxOff
 
 \long\def\exported@command<<#1>>{%
     \ifSubfilesClassLoaded{\begingroup#1\endgroup}{\begingroup
