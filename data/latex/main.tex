@@ -855,7 +855,7 @@ calculatrice=autorisée%
 }{0647-c/2,0648-c/4,0649-c/3,0650-c/2,0651-c/4}
 \endsequence
 % endregion
-\sequence{Angles\ et\ parall\'elisme}\hiddenfalse
+\sequence{Angles\ et\ parall\'elisme}\hiddentrue
 % region
 	\addEvalCmp{Je connais le vocabulaire associé aux angles&communiquer}
 	\addEvalCmp{Je démontre des égalités d'angles ou des propriétés de parallélisme&raisonner}
@@ -872,7 +872,8 @@ calculatrice=autorisée%
     \doublesheet[title=Calculer des mesures d'angle grâce au parallélisme]{0508-c}{0509-c,0510-c}
     \doublesheet[title=Démontrer que deux droites sont parallèles]{0511-c,0512-c}{0513-c}
     \doublesheet[title=Connaître et utiliser la somme des angles d'un triangle (1)]{1054-c}{1054-d}
-    \doublesheet[title=Connaître et utiliser la somme des angles d'un triangle (2)]{1055-c,1056-c}{0702-c}
+    \doublesheet[title=Connaître et utiliser la somme des angles d'un triangle (2)]{1055-c}{0702-c}
+    \doublesheet[title=Connaître et utiliser la somme des angles d'un triangle (3)]{1056-c}{1053-c}
 \end{exercices}
 \questionsFlash{
     vocabulaire_angles_cinquieme-1,
@@ -883,7 +884,7 @@ calculatrice=autorisée%
     duree=50 min,
     consignes={%
         Uniquement exercice 1 à faire sur le sujet.
-        Toutes les questions doivent être justifiées,
+        Toutes les réponses doivent être justifiées,
         excepté pour les exercices 1 et 2.},
     calculatrice=interdite,
     first group=\multicolstrue,
@@ -895,7 +896,7 @@ calculatrice=autorisée%
     duree=50 min,
     consignes={%
         Uniquement exercice 1 à faire sur le sujet.
-        Toutes les questions doivent être justifiées,
+        Toutes les réponses doivent être justifiées,
         excepté pour les exercices 1 et 2.},
     calculatrice=autorisée,
     first group=\multicolstrue,
@@ -907,11 +908,8 @@ calculatrice=autorisée%
 % region
 \endsequence
 % endregion
-\sequence{Calcul\ litt\'eral}\hiddentrue
+\sequence{Calcul\ litt\'eral}\hiddenfalse
 % region
-	\addEvalCmp{Je produit une expression littérale pour modéliser un problème&modéliser}
-	\addEvalCmp{Je calcule avec des expressions littérales&calculer}
-	\addEvalCmp{Je présente correctement mes calculs&communiquer}
 \cours
 \activites{
     introduction_calcul_litteral-1,
@@ -922,26 +920,28 @@ calculatrice=autorisée%
     reduire_une_expression_litterale-2%
 }
 \begin{exercices}
-    \doublesheet{0466-c}{0471-c}
-    \doublesheet{0468-c}{0467-c}
-    \doublesheet{0472-c}{0490-d}
-    \doublesheet{0469-c}{0470-c}
-    \doublesheet{0474-c,0475-c}{0476-c}
-    \doublesheet{0477-c,0478-c}{0479-c,0480-c}
-    \simplesheet{0656-c,0656-d}
-    \simplesheet{0656-e,0656-f,0656-g}
-    \doublesheet{0484-d,0489-d}{0473-c}
-    \doublesheet{0468-d,0474-d,0478-d}{0467-d}
+    \doublesheet[title=Produire une expression littérale (1)]{0466-c}{0471-c}
+    \doublesheet[title=Produire une expression littérale (2)]{1064-c,0468-c}{0467-c}
+    \doublesheet[title=Programmes de calculs (1)]{0472-c}{0490-d}
+    \doublesheet[title=Programmes de calculs (2)]{0469-c}{0470-c}
+    \doublesheet[title=Evaluer une expression littérale]{0474-c,0475-c}{0476-c}
+    \doublesheet[title=Tester une égalité]{0477-c,0478-c}{0479-c,0480-c}
+    \doublesheet[title=Réduire une expression littérale (1)]{1066-c, 1067-c}{1068-c}
+    \simplesheet[title=Réduire une expression littérale (2)]{0656-c,0656-d}
+    \simplesheet[title=Réduire une expression littérale (3)]{0656-e,0656-f,0656-g}
+    \doublesheet[title=Bilan (1)]{0484-d,0489-d}{0473-c, 0473-d}
+    \doublesheet[title=Bilan (2)]{0468-d,0474-d,0478-d}{0467-d}
 \end{exercices}
 \evaluationAB{
     duree=50 min,
     consignes={Ne pas répondre sur le sujet.},
-    calculatrice=autorisée%
-    }{0474/6,0467/4,0469/4,0479/3,0471/3}
+    calculatrice=autorisée,
+    first group=\multicolstrue,
+    bareme=false%
+    }{{0474/6,0467/4,0469/4,0470/0,0479/3,1060-c/2,0656/3},{0471/3}}
 \evaluation{
         format=DS,
         sujet=C,
-        font=sf,
         duree=50 min,
         consignes={Ne pas répondre sur le sujet.},
         calculatrice=autorisée%
@@ -949,7 +949,6 @@ calculatrice=autorisée%
 \evaluation{
         format=DS,
         sujet=D,
-        font=sf,
         duree=50 min,
         consignes={Ne pas répondre sur le sujet.},
         calculatrice=autorisée%

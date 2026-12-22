@@ -1,14 +1,6 @@
 1. Trouver un moyen de regrouper les liens pédagogiques :  
 [Automatismes aléatoires algèbre sixième](https://lienbordas.fr/740362_050)  
 [Application reperage](https://lienbordas.fr/740362_040)  
-2. Préparer évaluation 5 DS5
-3. **IMPLEMENTER :** modifier le script python de generation des fiches de remediation.
-La tache generer fiches remediations doit vérifier l'existence des fichiers .tex
-correspondants aux exercices des fichiers data/competences/*.json de remediation
-et produire un warning pour chaque fichier tex non existant. Le code est donné dans
-le fichier json (par exemple "1016-c") et le script python doit vérifier la présence
-de data/latex/exercices/exercice-1016-c.tex. De manière générale, pour chaque code
-récupéré (items des listes), il faut vérifier la présence d fichier `data/latex/exercices/exercice-<codeExercice>.tex`.
 4. Exercices à reproduire Panoramaths 6e :
 - page 59 : 2 4 5 7 9 14 18
 - page 77 : 1 2 7 12 14 17 18 20 32 33 34 41 44
@@ -21,3 +13,4 @@ récupéré (items des listes), il faut vérifier la présence d fichier `data/l
 - page 191 : 1 5 7 8 18 23 24 31 30 38
 
 5. Préparer remediation DS5 5eme
+5. Préparer remediation DS6 6eme
