@@ -19,3 +19,5 @@ récupéré (items des listes), il faut vérifier la présence d fichier `data/l
 - page 162 : 29 33 34 36 37
 - page 179 : 1 3 5 6 7 8 10(activité) 13 17 11 15 24 16 30 32 36 38
 - page 191 : 1 5 7 8 18 23 24 31 30 38
+
+5. Préparer remediation DS5 5eme

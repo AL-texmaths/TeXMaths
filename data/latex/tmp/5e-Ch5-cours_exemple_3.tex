@@ -1,0 +1,8 @@
+\documentclass [varwidth]{standalone}
+%scale[1]
+%lmargin[30]
+%vmargins[30]
+\usepackage {texmaths-main}
+\begin {document}
+\setCompleteVersion {0}\noindent \begin {tikzpicture}[baseline=(current bounding box.center)] \coordinate [label=below left:A](A) at (0,0); \coordinate [label=above:B](B) at (2.7,1.6); \coordinate [label=below right:C](C) at (3,0); \tkzFillAngle [size=0.5,fill=\currentcolor ,draw=\currentcolor !50!black](A,B,C); \tkzLabelAngle [pos=0.75](A,B,C){\bfseries \small 80$^\circ $}; \nextcolor \tkzFillAngle [size=0.5,fill=\currentcolor ,draw=\currentcolor !50!black](C,A,B); \tkzLabelAngle [pos=0.9](C,A,B){\bfseries \small 35$^\circ $}; \nextcolor \tkzFillAngle [size=0.5,fill=\currentcolor ,draw=\currentcolor !50!black](B,C,A); \tkzLabelAngle [pos=0.75](B,C,A){\bfseries \small 65$^\circ $}; \draw (A)--(B)--(C)--cycle; \end {tikzpicture} \begin {minipage}{.5\linewidth } Calculer la mesure de l'angle manquant.\par \medskip \noindent \toComplete {On sait que $\widehat {\mathspoint {CAB}}=35^\circ $, $\widehat {\mathspoint {BCA}}=65^\circ $.\par \smallskip \noindent Or, la somme des angles d'un triangle est 180$^\circ $.\par \smallskip \noindent $$\begin {array}{ccccc} \widehat {\mathspoint {ABC}} &=& 180^\circ &-& (35^\circ + 65^\circ ) \\ &=& 180^\circ &-& 100^\circ \\ &=& &80^\circ \end {array}$$ Donc l'angle manquant mesure $80^\circ $. }\end {minipage} 
+\end {document}
