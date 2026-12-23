@@ -10,6 +10,7 @@
         \def\mainthmbgcolor{Rainbow1-rouge!50!white}%
         \def\maintblrbgcolor{Rainbow1-vert!30!white}%
         \def\maincodagecolor{red!80!black}
+        \def\mainquestionmarkcolor{Rainbow1-bleu!80!black}
         \colortotal=5
         \bgcolortotal=5
         \def\currentcolor{%
