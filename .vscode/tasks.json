@@ -285,7 +285,8 @@
             "args": [
                 "-m",
                 "src.make_new_doc",
-                "${input:newDocType}"
+                "${input:newDocType}",
+                "--doc-name=${input:newDocName}"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -312,6 +313,12 @@
                 "dnbqcm",
                 "diapo"
             ]
+        },
+        {
+            "id": "newDocName",
+            "type": "promptString",
+            "description": "Nom du document (lettres, chiffres, _ ; laisser vide pour exercice ou dnbqcm)",
+            "default": ""
         },
         {
             "id": "remediationExercices",

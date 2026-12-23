@@ -1,0 +1,56 @@
+\documentclass[activite]{thedocument}
+\startdatakeys
+    \source{originale}
+    \BO{2026}
+    \cycle{4}
+    \competencesDuSocle{RE,CA}
+    \objectifsApprentissage{C4A1da}
+\enddatakeys
+\begin{document}
+    \begin{enumerate}
+        \item Compter le nombre d'unités d'aire dans chacun des carrés.
+        \begin{center}
+            \begin{tikzpicture}[x=0.4cm,y=0.4cm]
+                \filldraw[fill=gray!40] (0,0) rectangle (1,1);
+                \node[below,align=center] at (0.5,0) {1 unité\\d'aire};
+
+                \draw[step=1] (5,0) grid (7,2);
+                \node[above] at (6,2) {A};
+
+                \draw[step=1] (10,0) grid (13,3);
+                \node[above] at (11.5,3) {B};
+
+                \draw[step=1] (16,0) grid (20,4);
+                \node[above] at (18,4) {C};
+            \end{tikzpicture}
+        \end{center}
+        Aire de A : \doted{35pt}\quad
+        Aire de B : \doted{35pt}\quad
+        Aire de C : \doted{35pt}
+
+        \item Calculer l'aire de chacun de ces carrés.
+        \begin{center}
+            \begin{tikzpicture}
+                \draw (0,0) rectangle (1.3,1.3);
+                \node[below] at (0.65,0) {4 cm};
+                \draw (5,0) rectangle (6.3,1.3);
+                \node[below] at (5.65,0) {7 cm};
+            \end{tikzpicture}
+        \end{center}
+        \answerspace{3em}
+
+        \item Traduire le schéma suivant par une phrase.
+        \begin{center}
+            \begin{tikzpicture}
+                \draw (0,0) rectangle (1.5,1.5);
+                \node[below] at (0.75,0) {3 cm};
+                \draw[->,thick] (2,0.75) -- (3.5,0.75);
+                \filldraw[fill=gray!40] (4,0) rectangle (5.5,1.5);
+                \node at (4.75,0.75) {9 cm$^2$};
+            \end{tikzpicture}
+        \end{center}
+        \answerspace{3em}
+        \item Traduire chacunes des phrases précédentes par un calcul.
+        \answerspace{3em}
+    \end{enumerate}
+\end{document}

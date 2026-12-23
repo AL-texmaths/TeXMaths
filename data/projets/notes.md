@@ -1,18 +1,17 @@
-- Je reconnais une paire d'angles alterne-internes, alterne-externes, correspondants, opposés par le sommet ou supplémentaires.
-- Je nomme les angles en utilisant la notation mathématiques adéquate.
-- Je sais que la somme de deux angles supplémentaires vaut
-180 degrés.
-- J'utilise les angles supplémentaires pour calculer une mesure d'angle manquante.
-- J'utilise les mesures d'angles d'une figure pour démontrer que des droites sont parallèles.
-- J'utilise une paire d'angle correcte pour démontrer le parallelisme de deux droite.
-- J'utilise le parallélisme pour calculer des mesures d'angles.
-- J'écris mes calculs pour justfier ma réponse.
-- Je conclus par une phrase réponse.
-- J'utilise la bonne opération pour calculer une mesure d'angle.
-- Je connais la somme des mesures des trois angles d'un triangle.
-- J'utilise la somme des angles d'un triangle pour calculer un angle manquant.
+- Je connais la signification du verbe "Évaluer".
+- J'identifie toutes les opérations dans une expression littérale.
+- Je remplace correctement la lettre par sa valeur dans une expression numérique.
+- Je rédige correctement mes calculs.
 - Je ne fais pas d'erreurs de calculs.
-- J'utilise correctement mon rapporteur.
-- Je sais tracer un triangle connaissant les angles et une
-longueur.
-- Mes traits de constructions sont précis.
+- Je respecte les priorités opératoires.
+- Je représente une longeur géométrique par une expression littérale.
+- J'ai compris le fonctionnement d'un programme de calcul.
+- Je représente un programme de calcul en utilisant une expression littérale.
+- Je représente une expression littérale en utilisant une expression numérique.
+- Je connais la signification du verbe "Tester".
+- Je retrouve l'expression littérale qui modélise un problème algébrique.
+- Je sais simplifier une expression littérale.
+- Je sais réduire une somme.
+- Je sais réduire un produit.
+- Je comprends la logique d'une une suite de motifs.
+- Je sais produire une formule sous la forme d'une expression littérale permettant de calculer un nombre lié à un motif.

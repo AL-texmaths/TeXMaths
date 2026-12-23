@@ -13,4 +13,5 @@
 - page 191 : 1 5 7 8 18 23 24 31 30 38
 
 5. Préparer remediation DS5 5eme
-5. Préparer remediation DS6 6eme
+6. Préparer remediation DS6 6eme
+7. Préparer le chapitre puissances 5ème

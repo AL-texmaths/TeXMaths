@@ -87,6 +87,17 @@ Les exécutables suivants doivent être installés et accessibles via le `PATH` 
 | ImageMagick (`magick`) | Conversion d'images et de GIF |
 | FFmpeg (`ffmpeg`) | Encodage et traitement des vidéos |
 
+## Création d'un document
+
+La tâche VS Code **make new doc** demande le type puis le nom du document.
+Pour `activite`, `flash` et `diapo`, le nom contient uniquement des lettres
+non accentuées, des chiffres et des underscores. Pour `exercice` et `dnbqcm`,
+laisser le nom vide : leur identifiant est attribué automatiquement.
+
+En ligne de commande, utiliser par exemple
+`python -m src.make_new_doc activite --doc-name=carre_magique`.
+L'option `--doc-name` est requise pour `activite`, `flash` et `diapo`.
+
 ## Fiches de remédiation
 
 Depuis la racine du projet :

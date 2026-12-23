@@ -87,7 +87,7 @@ def make_new(doc_type, new_doc_path):
     with open(new_doc_path, 'w', encoding='utf8') as new_doc_data_file:
         new_doc_data_file.write(new_doc_data)
 
-def make_new_and_open(doc_type):
+def make_new_and_open(doc_type, name):
     if doc_type not in DOC_TYPE:
         raise ValueError(
             f'Type de document inconnu : {doc_type}. '
@@ -113,11 +113,6 @@ def make_new_and_open(doc_type):
             )
         return
 
-    while True:
-        name = input('Entrez le nom du document ')
-        if re.findall(r'^[A-Za-z_\\d]+$', name):
-            break
-        print(f'Le nom ne convient pas : {name}')
     path_pattern = get_pattern(doc_type, extension='tex').replace('([A-Za-z_\\d]+)', name)
 
     new_document_id = 1
@@ -156,7 +151,7 @@ def make_new_and_open(doc_type):
         )
 
 
-if __name__ == '__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Créer un nouveau document LaTeX."
     )
@@ -166,8 +161,19 @@ if __name__ == '__main__':
         choices=DOC_TYPE.keys(),
         help="Type de document à créer"
     )
+    parser.add_argument(
+        "--doc-name",
+        help="Nom du document (lettres, chiffres et underscores)"
+    )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    make_new_and_open(args.doc_type)
+    if args.doc_type not in ('exercice', 'dnbqcm'):
+        if not args.doc_name or not re.fullmatch(r'[A-Za-z_0-9]+', args.doc_name):
+            parser.error("--doc-name est requis et doit contenir uniquement des lettres, chiffres et underscores")
 
+    make_new_and_open(args.doc_type, args.doc_name)
+
+
+if __name__ == '__main__':
+    main()
