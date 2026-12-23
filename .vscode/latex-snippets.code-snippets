@@ -128,5 +128,9 @@
 	"PDF": {
 		"prefix": "pdf-insert",
 		"body": "\\pdf[scale=${1:scale}]{${2:file_name_no_extension}}"
+	},
+	"PIC": {
+		"prefix": "picture-insert",
+		"body": "\\pic[scale=${1:scale}]{${2:file_name}}"
 	}
 }

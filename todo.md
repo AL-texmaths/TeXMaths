@@ -1,8 +1,8 @@
 1. Trouver un moyen de regrouper les liens pédagogiques :  
 [Automatismes aléatoires algèbre sixième](https://lienbordas.fr/740362_050)  
 [Application reperage](https://lienbordas.fr/740362_040)  
-4. Exercices à reproduire Panoramaths 6e :
-- page 59 : 2 4 5 7 9 14 18
+4. Exercices à reproduire PNM6E2025 :
+- page 59 : *2* *4* *5* *7* *9* *14* *18* (organisation et gestion de données)
 - page 77 : 1 2 7 12 14 17 18 20 32 33 34 41 44
 - page 88 : 5 8 10 11 12 15 17 21 23 37 42 45 60 65 71
 - page 102 : 2 6 11 40 39 42 45 50 51
