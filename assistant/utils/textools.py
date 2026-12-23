@@ -9,15 +9,17 @@ from assistant.models.config import Config
 from assistant.utils.resolve import resolve_executable
 from assistant.utils.misc import insert_nested
 
+LATEXMK_ARGS = (
+    "-interaction=nonstopmode",
+    "-file-line-error",
+    "-lualatex",
+    "-shell-escape",
+    "-recorder",
+)
+
 def compile_latex(
     tex_file: str | Path,
-    args: list[str] = [
-        "-interaction=nonstopmode",
-        "-file-line-error",
-        "-lualatex",
-        "-shell-escape",
-        "-recorder"
-        ],
+    args: list[str] | tuple[str, ...] = LATEXMK_ARGS,
     motor: str = "latexmk",
     outputdir: str | Path | None = None,
     logger=print,
@@ -105,7 +107,9 @@ def check_code_index_data(code_labels_dir, texmf_dir, config:Config|None=None, l
                     compile = True
         
         if compile:
-            result = compile_latex(tex_file, logger=logger, config=config)
+            result = compile_latex(
+                tex_file, args=[*LATEXMK_ARGS, "-g"], logger=logger, config=config
+            )
             if result.returncode != 0:
                 logger(f"Compilation of {tex_file} failed. Please check the LaTeX file.")
                 failed = True
