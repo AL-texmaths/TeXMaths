@@ -34,6 +34,20 @@
         \end{itemize}
     \end{mdframed}
 \end{minipage}}
+\def\simpleProgram#1{%
+    \begin{minipage}{\programlenght\linewidth}
+        \begin{mdframed}[%
+            backgroundcolor=\currentcolor!50!white,
+            linecolor=\currentcolor,
+            roundcorner=5pt%
+            ]
+            \begin{itemize}
+                \item Choisir un nombre.
+                #1
+            \end{itemize}
+        \end{mdframed}
+    \end{minipage}
+    }
 % -----------------------
 % Tableaux de conversions
 % -----------------------

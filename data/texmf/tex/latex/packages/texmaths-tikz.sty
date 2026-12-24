@@ -36,6 +36,7 @@
 }
 \def\circlenum#1{%
     \begin{tikzpicture}[baseline=(O.base)]
+        \coordinate(O)at(0,-0.12);
         \draw(0,0)circle(.25);
         \draw node at(0,0){#1};
     \end{tikzpicture}%

@@ -136,5 +136,9 @@
 	"EXPR": {
 		"prefix": "expr",
 		"body": "\\>expr${1:number}=${2:expression};%$0"
+	},
+	"Question mark": {
+		"prefix": "QM",
+		"body": "\\questionmark $0"
 	}
 }

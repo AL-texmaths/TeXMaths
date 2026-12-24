@@ -121,7 +121,35 @@
 
 
 
-\newcommand{\pic}[2][]{\pgfkeys{/pic/.cd,#1}\includegraphics[scale=\scale]{pic/#2}}
+\newif\iftexmaths@picfound
+\newcommand{\texmaths@checkpicfile}[1]{%
+  \texmaths@picfoundfalse
+  \IfFileExists{\texmaths@path@root data/graphics/pic/#1}{%
+    \texmaths@picfoundtrue
+  }{%
+    \@for\texmaths@picextension:=\Gin@extensions\do{%
+      \IfFileExists{\texmaths@path@root data/graphics/pic/#1\texmaths@picextension}{%
+        \texmaths@picfoundtrue
+      }{}%
+    }%
+  }%
+}
+\newcommand{\pic}[2][]{%
+  \pgfkeys{/pic/.cd,#1}%
+  \texmaths@checkpicfile{#2}%
+  \iftexmaths@picfound
+    \includegraphics[scale=\scale]{pic/#2}%
+  \else
+    \PackageWarning{texmaths-path}{Fichier image introuvable : pic/#2}%
+    \fbox{%
+      \parbox{0.9\linewidth}{%
+        \centering
+        \textbf{Fichier image introuvable}\\
+        \texttt{pic/#2}%
+      }%
+    }%
+  \fi
+}
 \newcommand{\svg}[2][]{\includesvg[#1]{#2.svg}}
 \newcommand{\eps}[2][]{\includegraphics[#1]{eps/#2.eps}}
 \newcommand{\ps}[2][]{\includegraphics[#1]{ps/#2.ps}}
