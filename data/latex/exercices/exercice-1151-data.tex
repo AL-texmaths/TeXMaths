@@ -1,0 +1,28 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{texmaths-tikz}%
+\startdatakeys
+    \source{PNM6E2025}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{}
+    \objectifsApprentissage{}
+\enddatakeys
+\begin{document}%
+    \newcount\nextstep
+    \nextstep=0
+    \def\next{\advance\nextstep by 1\relax\par\noindent\circlenum{\the\nextstep}\hspace{.5em}}
+    La voiture téléguidée de Yousra effectue le parcours
+    ci-dessous.
+    \begin{center}
+        \pic[scale=0.3]{PNM6E2025-162-29-pic.png}
+    \end{center}
+    \noindent Compléter les étapes ci-dessous pour reproduire
+    ce trajet.
+    \next Avancer de \doted{2em} mètres en ligne droite.
+    \next Tourner à gauche de \doted{2em} degrés.
+    \next Rouler sur \doted{2em} mètres.
+    \next Effectuer un virage à droite de \doted{2em} degrés.
+    \next Avancer de \doted{2em} mètres.
+    \next Effectuer un virage à droite de \doted{2em} degrés.
+    \next Avancer de \doted{2em} mètres.
+\end{document}
