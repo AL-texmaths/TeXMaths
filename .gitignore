@@ -58,4 +58,4 @@ data/graphics/.nextcloudsync.log
 
 assistant/logs/app.log
 assistant/logs/diagnostics/
-assistant/usr_data/config.json
+assistant/usr_data/config.json*.deb
