@@ -11,9 +11,8 @@
 - page 145 : *5* *6* *24* *26* *27* *36* (médiatrice)
 - page 162 : *29* *33* *34* *36* *37* (angles et triangles)
 - page 179 : *1* *3* *5* *6* *7* *9* *10(activité)* *13* *17* *11* *15* *24* *16* *30* *32* *36* *38* (triangles particuliers)
-- page 191 : *1* *5* *7* *8* *16* *18* 23 24 31 30 38
+- page 191 : *1* *5* *7* *8* *16* *18* *22* *23* *24* *31* *30* *38* (somme des angles d'un triangle)
 
-6eme cercles circonscrit : triangles en tikz dont il faut construire le cercle circonscrit.
 5eme distributivite : PNM6E2025 page 90 : 25 26 27 28 29 30 32 33 34
 5eme opérations sur les fraction : PNM6E2025 page 113
 
@@ -22,7 +21,8 @@
 7. Préparer le chapitre puissances 5ème
 8. Normaliser l'affichage des programmes de calcul.
 
-1. IMPLEMENTER
-- réfléchir à un moyen de spécifier les exercices déjà traités dans l'années, ou alors l'assistant doit être en lien avec le main pour savoir si l'exercice est présent, dans quel chapitre,
-en tant qu'exercice en classe ou en tant qu'exerice en devoir
-surveillé. L'idée est de savoir s'il est utilisable en devoir commun.
+IMPLEMENTER
+1. Réfléchir à un moyen de spécifier les exercices déjà traités dans l'années, ou alors l'assistant doit être en lien avec le main pour savoir si l'exercice est présent, dans quel chapitre, en tant qu'exercice en classe ou en tant qu'exerice en devoir surveillé. L'idée est de savoir s'il est utilisable en devoir commun.
+Concernant l'affichage de l'information dans le gui, je souhaite que l'information soit présente au niveau des métadonnées, en premier. Par exemple il sera inscrit que l'exercice affiché est présent dans tel et tel chapitre pour tel niveau en tant qu'exercice ou en tant qu'évaluation.
+2. Améliorer le filtre de recherche de documents de l'assistant en permettant à l'utilisateur de ne conserver que les documents qui ne sont pas inclus dans le "main"
+ou inversement.

@@ -1,0 +1,21 @@
+\documentclass[exercice]{thedocument}%
+\usepackage{tikz}%
+\startdatakeys
+    \source{originale}
+    \BO{2026}
+    \cycle{3}
+    \competencesDuSocle{RE}
+    \objectifsApprentissage{C3C2as}
+\enddatakeys
+\begin{document}%
+    Construire le cercle circonscrit aux triangles suivants~:
+    \begin{center}
+        \begin{tikzpicture}[rotate=30]
+            \draw(0,0)--(4,0)--(1.5,2.5)--cycle;
+        \end{tikzpicture}%
+        \hskip20pt
+        \begin{tikzpicture}[rotate=-10,scale=1.3]
+            \draw(0,0)--(2,0)--(1.5,2.5)--cycle;
+        \end{tikzpicture}
+    \end{center}
+\end{document}

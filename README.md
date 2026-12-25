@@ -159,6 +159,30 @@ Sans `--compile`, seul le fichier `.tex` est créé ; avec cette
 option, la recette `latexmk` de VS Code est appliquée et `latexmk` et LuaLaTeX
 doivent être accessibles dans le `PATH`.
 
+## Index des exercices du classeur
+
+La compilation de `data/latex/main.tex` produit `main-exercices.csv`, en UTF-8.
+Chaque ligne décrit une référence déclarée dans une séquence, y compris si
+celle-ci est masquée :
+
+- `id` : identifiant de l'exercice, à conserver comme chaîne pour garder les zéros ;
+- `reference` : identifiant avec sa version éventuelle, tel que déclaré ;
+- `niveau`, `sequence`, `cle_sequence` : emplacement dans le classeur ;
+- `utilisation` : `feuille` ou `evaluation` ;
+- `masquee` : `1` si la séquence est masquée, `0` sinon.
+
+Une référence utilisée plusieurs fois produit plusieurs lignes. Pour une
+évaluation AB, la référence déclarée n'est enregistrée qu'une fois ; une
+référence sans version ne précise donc pas les versions A ou B effectivement
+choisies à la compilation. Le fichier est réécrit à chaque compilation et peut
+être lu avec `csv.DictReader` en Python.
+
+L'index recense les commandes `\simplesheet`, `\doublesheet`, `\afoursheet`,
+`\exercice`, `\evaluation` et `\evaluationAB` écrites directement dans le
+corps des séquences. Il ne parcourt pas les fichiers inclus ni les commandes
+construites dynamiquement ou imbriquées dans les arguments d'autres commandes.
+Les commentaires LaTeX ne sont pas indexés.
+
 ## Génération du glossaire
 
 Depuis la racine du projet, `python -m src.generate_glossary --compile` génère

@@ -722,6 +722,71 @@
             { \exercice{##1}\relax }
     }
 
+\tl_new:N \l__main_index_reference_tl
+\tl_new:N \l__main_index_id_tl
+\tl_new:N \l__main_index_level_tl
+\tl_new:N \l__main_index_chapter_tl
+\seq_new:N \l__main_index_parts_seq
+
+\cs_new_protected:Npn \main@index@escape:N #1
+    {
+        \tl_set:Nx #1 { \tl_to_str:V #1 }
+        \tl_replace_all:Nnn #1 { " } { "" }
+    }
+
+\cs_new_protected:Npn \main@index@entry:nn #1#2
+    {
+        \seq_set_split:Nnn \l__main_index_parts_seq { / } {#2}
+        \seq_pop_left:NN \l__main_index_parts_seq \l__main_index_reference_tl
+        \tl_trim_spaces:N \l__main_index_reference_tl
+        \tl_if_blank:VF \l__main_index_reference_tl
+            {
+                \seq_set_split:NnV \l__main_index_parts_seq { - }
+                    \l__main_index_reference_tl
+                \seq_pop_left:NN \l__main_index_parts_seq \l__main_index_id_tl
+                \tl_set_eq:NN \l__main_index_level_tl \main@level
+                \tl_set_eq:NN \l__main_index_chapter_tl \main@sequence@key
+                \main@index@escape:N \l__main_index_id_tl
+                \main@index@escape:N \l__main_index_reference_tl
+                \main@index@escape:N \l__main_index_level_tl
+                \main@index@escape:N \l__main_index_chapter_tl
+                \immediate\write\main@index@canal
+                    {
+                        "\l__main_index_id_tl",
+                        "\l__main_index_reference_tl",
+                        "\l__main_index_level_tl",
+                        \the\main@sequence@count,
+                        "\l__main_index_chapter_tl",
+                        #1,
+                        \ifhidden 1\else 0\fi
+                    }
+            }
+    }
+
+\cs_new_protected:Npn \main@index@list:nn #1#2
+    {
+        \clist_map_inline:nn {#2} { \main@index@entry:nn {#1} {##1} }
+    }
+
+\cs_new_protected:Npn \main@index@evaluation:n #1
+    {
+        \tl_if_head_is_group:nTF {#1}
+            {
+                \clist_map_inline:nn {#1}
+                    { \main@index@list:nn {evaluation} {##1} }
+            }
+            { \main@index@list:nn {evaluation} {#1} }
+    }
+
+\cs_new_protected:Npn \main@index@sheet #1
+    { \main@index@list:nn {feuille} {#1} }
+\cs_new_protected:Npn \main@index@eval #1
+    { \main@index@evaluation:n {#1} }
+\cs_new_protected:Npn \main@index@exercise #1
+    { \main@index@entry:nn {feuille} {#1} }
+\cs_new_protected:Npn \main@index@scan
+    { \peek_remove_spaces:n { \futurelet\main@index@next\main@index@dispatch } }
+
 \cs_new_protected:Npn \main@process@activite #1
     {
         \global\advance\main@activite@count1\relax
@@ -1199,6 +1264,44 @@
     \label{\main@level}%
     \addcontentsline{toc}{section}{\main@level}%
     }
+% Scan sequence tokens without executing hidden content or expanding arguments.
+\def\main@index@end{\main@index@end}
+\def\main@index@dispatch{%
+    \let\main@index@action\main@index@skip
+    \ifx\main@index@next\main@index@end
+        \let\main@index@action\main@index@stop
+    \else\ifx\main@index@next\simplesheet
+        \let\main@index@action\main@index@single
+    \else\ifx\main@index@next\doublesheet
+        \let\main@index@action\main@index@double
+    \else\ifx\main@index@next\afoursheet
+        \let\main@index@action\main@index@afour
+    \else\ifx\main@index@next\evaluation
+        \let\main@index@action\main@index@eval@command
+    \else\ifx\main@index@next\evaluationAB
+        \let\main@index@action\main@index@eval@command
+    \else\ifx\main@index@next\exercice
+        \let\main@index@action\main@index@direct
+    \fi\fi\fi\fi\fi\fi\fi
+    \main@index@action
+}
+\long\def\main@index@skip#1{\main@index@scan}
+\def\main@index@stop#1{}
+\def\main@index@single#1{%
+    \@ifnextchar[{\main@index@single@opt}{\main@index@single@opt[]}%
+}
+\long\def\main@index@single@opt[#1]#2{%
+    \main@index@sheet{#2}\main@index@scan
+}
+\def\main@index@double#1{%
+    \@ifnextchar[{\main@index@double@opt}{\main@index@double@opt[]}%
+}
+\long\def\main@index@double@opt[#1]#2#3{%
+    \main@index@sheet{#2}\main@index@sheet{#3}\main@index@scan
+}
+\long\def\main@index@afour#1#2{\main@index@sheet{#2}\main@index@scan}
+\long\def\main@index@eval@command#1#2#3{\main@index@eval{#3}\main@index@scan}
+\long\def\main@index@direct#1#2#3{\main@index@exercise{#2}\main@index@scan}
 \def\@underscore{\string_}
 \long\def\sequence#1#2#3\endsequence{%
     #2%
@@ -1208,6 +1311,9 @@
     \advance\main@sequence@count1\relax
     \sequence@example@count0\relax
     \sequence@exercice@count0\relax
+    \ifSubfilesClassLoaded{}{%
+        \begingroup\main@index@scan#3\main@index@end\endgroup
+    }%
     \label{\main@level:\the\main@sequence@count}%
     \def\main@toc@chapter{\bfseries Chapitre \the\main@sequence@count\ : \main@sequence@name}%
     \ifhidden\main@note{hidden}%
@@ -1387,9 +1493,12 @@
         \newwrite\QFcanal
         \newwrite\DIAPOcanal
         \newwrite\exportedCanal
+        \newwrite\main@index@canal
         \immediate\openout\canal=\jobname-structure.txt%
         \immediate\openout\QFcanal=\jobname-QF.txt%
         \immediate\openout\DIAPOcanal=\jobname-diapo.txt%
+        \immediate\openout\main@index@canal=\jobname-exercices.csv%
+        \immediate\write\main@index@canal{id,reference,niveau,sequence,cle_sequence,utilisation,masquee}%
         }%
         % Cleaning exemples dir before compilation
         \run@python{-m src.clean_dir data/latex/exemples}
@@ -1400,6 +1509,7 @@
         \immediate\closeout\QFcanal
         \immediate\closeout\DIAPOcanal
         \immediate\closeout\exportedCanal
+        \immediate\closeout\main@index@canal
         }%
     }
 \makeatother

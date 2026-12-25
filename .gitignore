@@ -15,6 +15,7 @@ data/latex/**/*.ilg
 data/latex/**/*.ind
 data/latex/**/*.snm
 data/latex/**/*.txt
+data/latex/*-exercices.csv
 
 data/latex/glossaire.tex
 
