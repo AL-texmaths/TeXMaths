@@ -5,8 +5,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from PySide6.QtWidgets import QApplication, QWidget
+from PySide6.QtCore import Qt
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QTabWidget, QVBoxLayout, QWidget
 
+from assistant.gui.main_window import MainWindow
 from assistant.gui.tabs.enonce_tab import EnonceTab
 from assistant.services.enonce_service import EnonceService, render_enonce
 from assistant.services.html_service import HtmlService
@@ -49,6 +52,34 @@ class EnonceTabTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
+
+    def test_tab_shortcuts_open_enonces(self):
+        class ShortcutWindow(MainWindow):
+            def __init__(self):
+                QWidget.__init__(self)
+
+            def resizeEvent(self, event):
+                QWidget.resizeEvent(self, event)
+
+            def closeEvent(self, event):
+                QWidget.closeEvent(self, event)
+
+        window = ShortcutWindow()
+        window.tab_widget = QTabWidget()
+        for label in ("Progression", "Documents", "Énoncés"):
+            window.tab_widget.addTab(QWidget(), label)
+        layout = QVBoxLayout(window)
+        layout.addWidget(window.tab_widget)
+        window.init_tab_shortcuts()
+        window.show()
+        window.activateWindow()
+        QTest.qWait(20)
+        for key in (Qt.Key.Key_3, Qt.Key.Key_QuoteDbl):
+            window.tab_widget.setCurrentIndex(0)
+            QTest.keyClick(window, key, Qt.KeyboardModifier.ControlModifier)
+            self.assertEqual(window.tab_widget.currentIndex(), 2)
+        window.close()
+        window.deleteLater()
 
     def test_search_filter_preview_refresh_and_error(self):
         class FakeWebView(QWidget):

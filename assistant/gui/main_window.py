@@ -71,11 +71,7 @@ class MainWindow(QWidget):
         self.update_search()
         self.regex_panel.search_line.setFocus()
 
-        self.shortcut_tab_1 = QShortcut(QKeySequence("Ctrl+&"), self)
-        self.shortcut_tab_1.activated.connect(self.go_tab_1)
-
-        self.shortcut_tab_2 = QShortcut(QKeySequence("Ctrl+é"), self)
-        self.shortcut_tab_2.activated.connect(self.go_tab_2)
+        self.init_tab_shortcuts()
 
         # Initialize save timers for debouncing
         self._save_gui_settings_timer = QTimer()
@@ -88,12 +84,26 @@ class MainWindow(QWidget):
         # Exécuté une seule fois, une fois la fenêtre affichée.
         QTimer.singleShot(0, self.auto_update_data_index)
 
+    def init_tab_shortcuts(self):
+        self.shortcut_tab_1 = QShortcut(QKeySequence("Ctrl+&"), self)
+        self.shortcut_tab_1.activated.connect(self.go_tab_1)
+
+        self.shortcut_tab_2 = QShortcut(QKeySequence("Ctrl+é"), self)
+        self.shortcut_tab_2.activated.connect(self.go_tab_2)
+
+        self.shortcut_tab_3 = QShortcut(self)
+        self.shortcut_tab_3.setKeys([QKeySequence("Ctrl+3"), QKeySequence('Ctrl+"')])
+        self.shortcut_tab_3.activated.connect(self.go_tab_3)
+
     def go_tab_1(self):
         self.tab_widget.setCurrentIndex(0)
         QTimer.singleShot(0, self.regex_panel.search_line.setFocus)
     
     def go_tab_2(self):
         self.tab_widget.setCurrentIndex(1)
+
+    def go_tab_3(self):
+        self.tab_widget.setCurrentIndex(2)
 
     def init_services(self):
 
