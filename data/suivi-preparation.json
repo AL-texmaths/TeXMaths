@@ -112,11 +112,11 @@
         "recopier": "realise",
         "controle": "realise",
         "configuration": "realise",
-        "fiches": "a_faire",
-        "connaissances": "a_faire",
-        "enonces": "a_faire",
-        "cours": "a_faire",
-        "activites": "a_faire",
+        "fiches": "realise",
+        "connaissances": "realise",
+        "enonces": "realise",
+        "cours": "en_cours",
+        "activites": "realise",
         "remediation": "a_faire"
       }
     },

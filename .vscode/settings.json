@@ -23,6 +23,7 @@
         "data/latex/**/*.fls":true,
         "*.toml": true,
         "*.txt": false,
+        "data/latex/main-exercices.csv": true,
         "data/latex/glossaire.tex": true,
         "data/latex/glossaire-generated.tex": true
     },
