@@ -642,6 +642,9 @@
         \tl_trim_spaces:N \l__main_eval_exercice_id_tl
         \tl_set:Nx \l__main_eval_bareme_tl
             { \seq_use:Nn \l__main_eval_split_seq { / } }
+        \tl_if_blank:VTF \l__main_eval_bareme_tl
+            { \tl_set:Nn \l__main_eval_bareme_tl { 0 } }
+            { }
         \cs_set:Npx \@exerciceID { \exp_not:V \l__main_eval_exercice_id_tl }
         \main@eval@apply@answer_space@expl
         \exp_args:NV \set@eval@exercices \l__main_eval_bareme_tl

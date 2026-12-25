@@ -30,3 +30,6 @@ reste affiché :
 ```latex
 \evaluationAB{bareme=false, duree=50 min}{0647/2,0779/4}
 ```
+
+Dans le dernier argument, le barème peut être omis ; il vaut alors `0`
+(par exemple, `0647` équivaut à `0647/0`).

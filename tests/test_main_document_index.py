@@ -192,8 +192,11 @@ class MainIndexLatexTests(unittest.TestCase):
 \main@eval@insert@exercise {0151}{}{2}
 \ExplSyntaxOff
 \makeatother
+\makeatletter
+\def\set@eval@exercices#1{\typeout{BAREME:#1}}
+\makeatother
 \sequence{Visible}\hiddenfalse
-\evaluationAB{bareme=false}{0151/2,0152/3}
+\evaluationAB{bareme=false}{0151,0152/3}
 \endsequence
 \end{document}
 """
@@ -213,6 +216,8 @@ class MainIndexLatexTests(unittest.TestCase):
             self.assertIn("INSERTED:0151-a", result.stdout)
             self.assertIn("INSERTED:0151-b", result.stdout)
             self.assertIn("INSERTED:0152-c", result.stdout)
+            self.assertIn("BAREME:0", result.stdout)
+            self.assertIn("BAREME:3", result.stdout)
             self.assertIn("sans version non indexee", result.stdout)
             with (root / "main-exercices.csv").open(encoding="utf-8", newline="") as stream:
                 rows = list(csv.DictReader(stream))
