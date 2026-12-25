@@ -6,6 +6,11 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
+STALE_INDEX_MESSAGE = (
+    "Données de la dernière compilation : main.tex a été modifié depuis. "
+    "Recompilez-le pour actualiser l'index."
+)
+
 
 class MainIndexError(Exception):
     pass
@@ -27,6 +32,7 @@ class MainDocumentIndex:
         self._signature: tuple[int, int, int, int] | None = None
         self._entries: dict[tuple[str, str], list[MainDocumentOccurrence]] = {}
         self._last_error: str | None = None
+        self.stale = False
 
     def read(self) -> dict[tuple[str, str], list[MainDocumentOccurrence]]:
         try:
@@ -34,8 +40,7 @@ class MainDocumentIndex:
                 raise ValueError("Le dossier LaTeX n'est pas configuré.")
             stat = self.path.stat()
             main_source = self.path.with_name("main.tex")
-            if main_source.stat().st_mtime_ns > stat.st_mtime_ns:
-                raise ValueError("main.tex est plus récent que son index.")
+            self.stale = main_source.stat().st_mtime_ns > stat.st_mtime_ns
             signature = (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino)
             if signature == self._signature:
                 return self._entries
@@ -81,11 +86,11 @@ class MainDocumentIndex:
             stat = self.path.stat()
             if (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino) != signature:
                 raise ValueError("L'index est en cours de modification ; réessayez.")
-            if main_source.stat().st_mtime_ns > stat.st_mtime_ns:
-                raise ValueError("main.tex est plus récent que son index.")
+            self.stale = main_source.stat().st_mtime_ns > stat.st_mtime_ns
         except (OSError, UnicodeError, csv.Error, ValueError) as error:
             self._signature = None
             self._entries = {}
+            self.stale = False
             message = (
                 f"Index des documents de main indisponible : {error} "
                 "Compilez main.tex puis réessayez."

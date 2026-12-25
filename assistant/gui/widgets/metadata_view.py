@@ -10,7 +10,7 @@ from PySide6.QtWebEngineWidgets import QWebEngineView
 
 from assistant.utils.misc import camel_to_sentence
 from assistant.models.pedago import PedagoDoc
-from assistant.services.main_document_index import MainIndexError
+from assistant.services.main_document_index import MainIndexError, STALE_INDEX_MESSAGE
 
 
 class MetadataView(QWidget):
@@ -93,6 +93,8 @@ class MetadataView(QWidget):
                 html_parts.append(f"<p><b>Présence dans main :</b> {escape(str(error))}</p>")
             else:
                 heading = "Présence dans main"
+                if self.context.main_document_index.stale:
+                    html_parts.append(f"<p><i>{escape(STALE_INDEX_MESSAGE)}</i></p>")
                 if occurrences:
                     lines = []
                     locations = dict.fromkeys(

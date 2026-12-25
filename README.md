@@ -236,8 +236,10 @@ Pour afficher tous les documents correspondant au filtre, saisir `.*`.
 
 L'index décrit des références, et non la preuve qu'un exercice a été traité
 pendant l'année. Les évaluations ne distinguent pas devoir surveillé, devoir
-maison ou contrôle. Si l'index est absent, invalide ou antérieur à `main.tex`,
-l'assistant le signale et ne classe pas les documents : recompiler `main.tex`.
+maison ou contrôle. Si `main.tex` est plus récent que l'index, l'assistant
+utilise les données de la dernière compilation et signale qu'elles peuvent
+être périmées. Si l'index est absent ou invalide, il ne classe pas les
+documents : recompiler `main.tex`.
 
 ## Génération du glossaire
 

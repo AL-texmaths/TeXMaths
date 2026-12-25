@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 
 from PySide6.QtWidgets import QApplication, QListWidgetItem
 
+from assistant.gui.tabs.document_tab import DocumentTab
 from assistant.gui.widgets.metadata_view import MetadataView
 from assistant.gui.widgets.results_list import ResultsList
 from assistant.models.pedago import PedagoDoc
@@ -52,6 +53,59 @@ class MainIndexTests(unittest.TestCase):
         )
         with self.assertRaises(MainIndexError):
             self.index.read()
+
+    def test_newer_main_keeps_last_index_and_refreshes_staleness(self):
+        self.assertEqual(self.index.occurrences("exercice", "0151-a")[0].niveau, "6e")
+        self.assertFalse(self.index.stale)
+        csv_time = self.csv.stat().st_mtime_ns
+        os.utime(self.root / "main.tex", ns=(csv_time + 2_000_000_000,) * 2)
+        self.assertEqual(self.index.occurrences("exercice", "0151-a")[0].niveau, "6e")
+        self.assertTrue(self.index.stale)
+        self.assertEqual(
+            MainDocumentIndex(self.csv).occurrences("exercice", "0151-a")[0].niveau, "6e"
+        )
+        os.utime(self.csv, ns=(csv_time + 3_000_000_000,) * 2)
+        self.assertEqual(self.index.occurrences("exercice", "0151-a")[0].niveau, "6e")
+        self.assertFalse(self.index.stale)
+
+    def test_stale_index_is_used_and_announced_in_metadata(self):
+        csv_time = self.csv.stat().st_mtime_ns
+        os.utime(self.root / "main.tex", ns=(csv_time + 2_000_000_000,) * 2)
+        doc = PedagoDoc(
+            "exercice", "0151-a", self.root / "exercice-0151-a.tex",
+            self.root / "doc.pdf", "test",
+        )
+        view = SimpleNamespace(
+            context=SimpleNamespace(main_document_index=self.index),
+            pedago_config=SimpleNamespace(metadata=[]),
+            _refresh_view=lambda: None,
+        )
+        MetadataView.show_document(view, doc)
+        self.assertIn("6e", view._last_body_html)
+        self.assertIn("dernière compilation", view._last_body_html)
+
+    def test_stale_index_filters_results_and_announces_warning(self):
+        csv_time = self.csv.stat().st_mtime_ns
+        os.utime(self.root / "main.tex", ns=(csv_time + 2_000_000_000,) * 2)
+        data_file = self.root / "exercice-0151-data.tex"
+        data_file.touch()
+        (self.root / "exercice-0151-a.tex").touch()
+        doc = PedagoDoc("exercice", "0151", data_file, self.root / "doc.pdf", "test")
+        service = SearchPDFService(SimpleNamespace(data={"exercice-0151": doc}), self.index)
+        filters = SearchFilters("test", ["exercice"], ["enonce"], 0, "included")
+        results_list = Mock()
+        status = Mock()
+        tab = SimpleNamespace(
+            build_search_filters=lambda: filters,
+            pdf_filters=SimpleNamespace(empty_selection_message=lambda: ""),
+            search_pdf_controller=service,
+            context=SimpleNamespace(main_document_index=self.index),
+            filter_status=status,
+            results_list=results_list,
+        )
+        DocumentTab.update_results(tab)
+        results_list.addItem.assert_called_once_with("exercice-0151")
+        self.assertIn("dernière compilation", status.setText.call_args.args[0])
 
     def test_filter_matches_individual_versions_but_returns_parent(self):
         data_file = self.root / "exercice-0151-data.tex"

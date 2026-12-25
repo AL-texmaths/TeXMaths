@@ -20,7 +20,7 @@ from assistant.gui.widgets.search_input import SearchInput
 from assistant.gui.widgets.regex_help import install_regex_help
 from assistant.gui.widgets.pdf_filters import PDFFiltersButton
 from assistant.app.logger import logger
-from assistant.services.main_document_index import MainIndexError
+from assistant.services.main_document_index import MainIndexError, STALE_INDEX_MESSAGE
 
 
 class DocumentTab(QWidget):
@@ -236,6 +236,8 @@ class DocumentTab(QWidget):
             message = "Filtre main actif : seules les versions d'exercices et les activités sont recherchées."
         try:
             results = self.search_pdf_controller.search(filters)
+            if filters.main_presence != "all" and self.context.main_document_index.stale:
+                message = f"{message} {STALE_INDEX_MESSAGE}".strip()
         except MainIndexError as error:
             message = str(error)
             results = []
