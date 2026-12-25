@@ -31,7 +31,8 @@ data/tmp
 data/logs
 data/brevet
 
-tests
+tests/*
+!tests/test_enonce_search.py
 output
 dist
 build

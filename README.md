@@ -78,6 +78,16 @@ utilisateur. Une catégorie réglée sur « Tous » inclut aussi les nouveaux
 éléments ; dans une sélection personnalisée, les nouveaux éléments restent
 décochés et les éléments temporairement absents restent mémorisés.
 
+## Recherche d'énoncés
+
+L'onglet « Énoncés » recherche sans distinction de casse par expression
+régulière dans le type, le nom et le contenu LaTeX des fichiers situés dans
+`data/latex/enonces/<type>/`. Un filtre limite la recherche à un type ;
+« Actualiser » recharge les fichiers après une modification sur disque.
+La prévisualisation utilise KaTeX pour les formules et traite les commandes
+de mise en forme courantes. Les constructions non prises en charge, notamment
+TikZ, ne sont pas dessinées : le source LaTeX reste accessible sous l'aperçu.
+
 ## Dépendances externes
 
 Les exécutables suivants doivent être installés et accessibles via le `PATH` :

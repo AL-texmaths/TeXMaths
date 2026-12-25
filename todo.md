@@ -22,7 +22,7 @@
 8. Normaliser l'affichage des programmes de calcul.
 
 IMPLEMENTER
-1. Generation d'un fichier todo.md à partir des titres de chapitre et des niveaux défini dans les fichier json de progression. Mon objectifs et de me permettre d'avoir une vision permanente des objectifs atteint concernant la préparation de mes cours.  
+1. Generation d'un fichier todo.md à partir des titres de chapitre et des niveaux défini dans les fichier json de progression (data/progressions/). Mon objectifs et de me permettre d'avoir une vision permanente des objectifs atteint concernant la préparation de mes cours.  
 Je pensais initialement à un fichier todo.md mais tu peux potentiellement me proposer d'autres types de fichiers qui seraient plus adaptés à mon besoin. L'idée est que la préparation est divisée en sous-tâches, chaque sous tâches étant liée à un chapitre, voilà les sous tâches pour un chapitre (tu peux reformuler pour plus de clarté/concision) :
 
 >PROTOCOLE DE CREATION/MISE A JOUR DE CHAPITRE

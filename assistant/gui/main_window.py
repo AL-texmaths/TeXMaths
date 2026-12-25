@@ -12,6 +12,7 @@ from assistant.controllers.theme_controller import ThemeController
 from assistant.gui.dialogs.unused_items_dialog import UnusedItemsDialog
 from assistant.gui.dialogs.diagnostic_dialog import DiagnosticDialog
 from assistant.gui.tabs.document_tab import DocumentTab
+from assistant.gui.tabs.enonce_tab import EnonceTab
 from assistant.services.latex_service import LatexService
 from assistant.services.update_data_service import UpdateDataService
 from assistant.services.environment_service import EnvironmentService
@@ -170,7 +171,9 @@ class MainWindow(QWidget):
         self.document_tab = DocumentTab(self.context)
         self.document_tab.load_data()
         self.tab_widget.addTab(self.document_tab, "Documents")
-        self.tabs = [self.tab_widget, self.document_tab]
+        self.enonce_tab = EnonceTab(self.context)
+        self.tab_widget.addTab(self.enonce_tab, "Énoncés")
+        self.tabs = [self.tab_widget, self.document_tab, self.enonce_tab]
 
         self.main_layout.addWidget(self.tab_widget)
 
@@ -229,6 +232,7 @@ class MainWindow(QWidget):
             self.progression_panel.refresh_theme_colors()
             self.document_tab.results_list.on_selection_changed()
             self.preview_panel.refresh_view()
+            self.enonce_tab.refresh_preview()
         finally:
             self._applying_theme = False
 
