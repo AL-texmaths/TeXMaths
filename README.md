@@ -94,6 +94,18 @@ TikZ, ne sont pas dessinées : le source LaTeX reste accessible sous l'aperçu.
 Lancer `python3 -m src.suivi_preparation` depuis la racine du projet. Une page
 s'ouvre dans le navigateur à l'adresse <http://127.0.0.1:8765/> ; laisser la
 commande active pendant son utilisation et l'arrêter avec Ctrl+C.
+Sous Windows, utiliser `py -m src.suivi_preparation` depuis la racine du projet.
+Dans VS Code, la tâche « Suivi de préparation des chapitres » lance le serveur
+sans afficher le terminal. Utiliser « Tâches : Terminer la tâche » pour
+l'arrêter ; le terminal reste consultable en cas d'erreur.
+Pour cette tâche, Windows utilise `.venv\Scripts\python.exe`, ou à défaut
+`..\..\Programmes\Python\python.exe` comme les autres tâches du projet.
+L'onglet « Paramètres » permet de choisir l'ouverture automatique dans le
+navigateur par défaut ou l'ouverture manuelle. Le choix, enregistré dans
+`data/suivi-preparation-config.json`, prend effet au prochain lancement.
+Pour ouvrir manuellement dans VS Code, lancer la tâche, puis utiliser la
+palette de commandes « Simple Browser: Show » et saisir
+`http://127.0.0.1:8765/`.
 
 Les tâches sont enregistrées automatiquement dans
 `data/suivi-preparation.json`. Les fichiers JSON de `data/progressions/` sont
@@ -103,7 +115,8 @@ de niveau ou de chapitre est considéré comme une disparition et une création.
 Un chapitre terminé est automatiquement replié mais reste consultable.
 Les boutons « Tout replier » et « Tout déplier » agissent sur les chapitres.
 Les cases des fichiers masquent leurs chapitres sans supprimer leur suivi ;
-leur sélection est mémorisée dans le navigateur utilisé.
+leur sélection est mémorisée dans `data/suivi-preparation.json` et réutilisée
+au prochain lancement, quel que soit le navigateur.
 
 ## Dépendances externes
 

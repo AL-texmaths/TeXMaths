@@ -5,8 +5,9 @@ import unittest
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+from unittest.mock import patch
 
-from src.suivi_preparation import STATUSES, TASKS, Store, create_server
+from src.suivi_preparation import Config, STATUSES, TASKS, Store, create_server
 
 
 class SuiviPreparationTests(unittest.TestCase):
@@ -29,7 +30,7 @@ class SuiviPreparationTests(unittest.TestCase):
     def test_synchronisation_conserve_les_etats_et_les_chapitres_absents(self):
         initial = self.store.snapshot()
         self.assertEqual(len(initial["chapitres"]), 2)
-        self.assertEqual(len(initial["taches"]), 9)
+        self.assertIn("remediation", initial["taches"])
         identity = ["progression.json", "6e", "Fractions"]
         self.store.update(identity, "cours", "en_cours")
         self.write_progression(["Angles", "Géométrie"])
@@ -66,6 +67,52 @@ class SuiviPreparationTests(unittest.TestCase):
         self.assertEqual(snapshot["fichiers"], ["progression.json", "vide.json"])
         self.assertTrue(all(chapter["absent"] for chapter in snapshot["chapitres"]))
 
+    def test_selection_persistante_sans_perdre_les_etats(self):
+        identity = ["progression.json", "6e", "Fractions"]
+        self.store.update(identity, "cours", "en_cours")
+        self.store.update_filters(["progression.json"])
+        restored = Store(self.progressions, self.path).snapshot()
+        self.assertEqual(restored["fichiers_masques"], ["progression.json"])
+        self.assertEqual(restored["chapitres"][0]["taches"]["cours"], "en_cours")
+        self.store.update(identity, "cours", "realise")
+        self.assertEqual(self.store.snapshot()["fichiers_masques"], ["progression.json"])
+        with self.assertRaises(ValueError):
+            self.store.update_filters([42])
+        self.assertEqual(self.store.snapshot()["fichiers_masques"], ["progression.json"])
+
+    def test_migration_remediation_conserve_les_etats(self):
+        self.store.update(["progression.json", "6e", "Fractions"], "cours", "realise")
+        self.store.update_filters(["progression.json"])
+        original = json.loads(self.path.read_text(encoding="utf-8"))
+        for chapter in original["chapitres"]:
+            chapter["taches"].pop("remediation")
+        self.path.write_text(json.dumps(original), encoding="utf-8")
+        migrated = Store(self.progressions, self.path).snapshot()
+        self.assertEqual(migrated["chapitres"][0]["taches"]["cours"], "realise")
+        self.assertTrue(all(c["taches"]["remediation"] == "a_faire" for c in migrated["chapitres"]))
+        self.assertEqual(migrated["fichiers_masques"], ["progression.json"])
+        self.assertEqual(json.loads(self.path.read_text())["chapitres"][0]["taches"]["remediation"], "a_faire")
+
+    def test_configuration_et_ouverture(self):
+        config = Config(self.path.with_name("config.json"))
+        self.assertEqual(config.read(), {"ouverture": "navigateur"})
+        config.update({"ouverture": "manuel"})
+        self.assertEqual(Config(config.path).read(), {"ouverture": "manuel"})
+        with self.assertRaises(ValueError):
+            config.update({"ouverture": "inconnu"})
+        self.assertEqual(config.read(), {"ouverture": "manuel"})
+        with patch("src.suivi_preparation.Config", return_value=config), \
+             patch("src.suivi_preparation.create_server") as create, \
+             patch("src.suivi_preparation.webbrowser.open") as browser:
+            create.return_value.server_port = 8765
+            from src.suivi_preparation import main
+            main()
+            browser.assert_not_called()
+            config.update({"ouverture": "navigateur"})
+            browser.return_value = True
+            main()
+            browser.assert_called_once_with("http://127.0.0.1:8765/")
+
     def test_api_persiste_et_refuse_les_requetes_sans_jeton(self):
         server = create_server(self.store, 0)
         thread = threading.Thread(target=server.serve_forever)
@@ -91,7 +138,29 @@ class SuiviPreparationTests(unittest.TestCase):
             result = json.load(response)
         self.assertEqual(result["chapitres"][0]["taches"]["cours"], "realise")
         self.assertEqual(json.loads(self.path.read_text())["chapitres"][0]["taches"]["cours"], "realise")
-        self.assertEqual(len(TASKS), 9)
+        filters = json.dumps({"fichiers_masques": ["progression.json"]}).encode()
+        request = Request(url + "/api/filtres", data=filters, headers={"X-Suivi-Token": token})
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["fichiers_masques"], ["progression.json"])
+        self.assertEqual(Store(self.progressions, self.path).snapshot()["fichiers_masques"], ["progression.json"])
+        invalid = json.dumps({"fichiers_masques": [42]}).encode()
+        request = Request(url + "/api/filtres", data=invalid, headers={"X-Suivi-Token": token})
+        with self.assertRaises(HTTPError) as rejected:
+            urlopen(request)
+        self.assertEqual(rejected.exception.code, 400)
+        rejected.exception.close()
+        self.assertEqual(self.store.snapshot()["fichiers_masques"], ["progression.json"])
+        config_payload = json.dumps({"ouverture": "manuel"}).encode()
+        with self.assertRaises(HTTPError) as rejected:
+            urlopen(Request(url + "/api/config", data=config_payload))
+        self.assertEqual(rejected.exception.code, 403)
+        rejected.exception.close()
+        request = Request(url + "/api/config", data=config_payload, headers={"X-Suivi-Token": token})
+        with urlopen(request) as response:
+            self.assertEqual(json.load(response), {"ouverture": "manuel"})
+        with urlopen(url + "/api/config") as response:
+            self.assertEqual(json.load(response), {"ouverture": "manuel"})
 
 
 if __name__ == "__main__":

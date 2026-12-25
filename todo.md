@@ -15,32 +15,3 @@
 
 5eme distributivite : PNM6E2025 page 90 : *25* *26* *27* *28* *29* *30* *32* *33* *34*
 5eme opérations sur les fraction : *PNM6E2025 page 113*
-
-5. Préparer remediation DS5 5eme
-6. Préparer remediation DS6 6eme
-7. Préparer le chapitre puissances 5ème
-8. Normaliser l'affichage des programmes de calcul.
-
-IMPLEMENTER
-1. Generation d'un fichier (todo.md ?) à partir des titres de chapitre et des niveaux défini dans les fichier json de progression (data/progressions/). Mon objectifs et de me permettre d'avoir une vision permanente des objectifs atteint concernant la préparation de mes cours.  
-Je pensais initialement à un fichier todo.md mais tu peux potentiellement me proposer d'autres types de fichiers qui seraient plus adaptés à mon besoin. L'idée est que la préparation est divisée en sous-tâches, chaque sous tâches étant liée à un chapitre, voilà les sous tâches pour un chapitre (tu peux reformuler pour plus de clarté/concision) :
-
->PROTOCOLE DE CREATION/MISE A JOUR DE CHAPITRE
->1. Recenser des exercices intéressant dans les manuels (20-30).
->2. Recopier les exercices manquants dans la base
-de donnée.
->3. Choisir une petite dizaine d'exercices pour le contrôle.
->4. Remplir le fichier de configuration .yaml du contrôle avec les compétences à évaluer.
->5. Pour chaque sur-competence définie, créer une
-fiche d'exercice.
->6. Lister les connaissances nécessaire.
->7. Vérifier la présence des énoncés *.tex.
->8. Écrire le cours qui compile les connaissances et procédures nécessaires.
->8. Pour chaque connaissance/procédure définie dans le cours, choisir une activité d'introduction.
-
-
-ATTENTION : pour te guider dans ton choix d'une extension de fichier adapté je souhaite que le fichier possède un sytème de hide/show et me permette de noter des symboles correspondant à "En cours" "Réalisé" ou "A faire" au niveau de chaque tâche.
-Si toutes les tâches d'un chapitre sont faite, le chapitre sera symbolisé "Réalisé" et hidden.
-
-Avant d'effectuer toute modification, explique moi ce que tu compte faire et pose moi des questions pour plus de précision si besoin.
-

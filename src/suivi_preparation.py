@@ -21,8 +21,45 @@ TASKS = {
     "enonces": "Vérifier la présence des énoncés TeX",
     "cours": "Rédiger le cours et ses procédures",
     "activites": "Choisir une activité d’introduction pour chaque connaissance ou procédure",
+    "remediation": "Préparer une séance de remédiation",
 }
 STATUSES = ("a_faire", "en_cours", "realise")
+DEFAULT_CONFIG = {"ouverture": "navigateur"}
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+            temp_path = Path(handle.name)
+            json.dump(data, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+        os.replace(temp_path, path)
+    finally:
+        if temp_path is not None and temp_path.exists():
+            temp_path.unlink()
+
+
+class Config:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.lock = threading.Lock()
+
+    def read(self):
+        if not self.path.exists():
+            return DEFAULT_CONFIG.copy()
+        data = json.loads(self.path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or set(data) != {"ouverture"} or data["ouverture"] not in ("navigateur", "manuel"):
+            raise ValueError(f"Configuration invalide : {self.path}")
+        return data
+
+    def update(self, data):
+        if not isinstance(data, dict) or set(data) != {"ouverture"} or data["ouverture"] not in ("navigateur", "manuel"):
+            raise ValueError("Configuration invalide")
+        with self.lock:
+            write_json(self.path, data)
+        return data
 
 
 def load_chapters(directory):
@@ -59,10 +96,13 @@ class Store:
 
     def _read(self):
         if not self.path.exists():
-            return []
+            return {"version": 1, "chapitres": []}
         data = json.loads(self.path.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("chapitres"), list):
             raise ValueError(f"Fichier de suivi invalide : {self.path}")
+        hidden = data.get("fichiers_masques")
+        if hidden is not None and (not isinstance(hidden, list) or not all(isinstance(name, str) for name in hidden) or len(set(hidden)) != len(hidden)):
+            raise ValueError(f"Sélection de fichiers invalide dans {self.path}")
         chapters = data["chapitres"]
         identities = set()
         for chapter in chapters:
@@ -70,27 +110,22 @@ class Store:
                 raise ValueError(f"Chapitre invalide dans {self.path}")
             identity = (chapter["source"], chapter["niveau"], chapter["titre"])
             tasks = chapter.get("taches")
-            if identity in identities or not isinstance(tasks, dict) or set(tasks) != set(TASKS) or any(value not in STATUSES for value in tasks.values()):
+            if not isinstance(tasks, dict):
+                raise ValueError(f"États invalides dans {self.path} : {identity}")
+            if set(tasks) == set(TASKS) - {"remediation"}:
+                tasks["remediation"] = "a_faire"
+            if identity in identities or set(tasks) != set(TASKS) or any(value not in STATUSES for value in tasks.values()):
                 raise ValueError(f"États invalides ou chapitre en double dans {self.path} : {identity}")
             identities.add(identity)
-        return chapters
+        return data
 
-    def _write(self, chapters):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        temp_path = None
-        try:
-            with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=self.path.parent, delete=False) as handle:
-                temp_path = Path(handle.name)
-                json.dump({"version": 1, "chapitres": chapters}, handle, ensure_ascii=False, indent=2)
-                handle.write("\n")
-            os.replace(temp_path, self.path)
-        finally:
-            if temp_path is not None and temp_path.exists():
-                temp_path.unlink()
+    def _write(self, data):
+        write_json(self.path, data)
 
     def _sync(self):
         current = load_chapters(self.progressions)
-        stored = self._read()
+        data = self._read()
+        stored = data["chapitres"]
         by_identity = {(c["source"], c["niveau"], c["titre"]): c for c in stored}
         result = []
         for source, level, title in current:
@@ -101,13 +136,14 @@ class Store:
                            "taches": {task: "a_faire" for task in TASKS}}
             result.append(chapter)
         result.extend(by_identity.values())
-        return result, set(current)
+        data["chapitres"] = result
+        return data, set(current)
 
     def snapshot(self):
         with self.lock:
-            chapters, current = self._sync()
-            self._write(chapters)
-            return self._response(chapters, current)
+            data, current = self._sync()
+            self._write(data)
+            return self._response(data, current)
 
     def update(self, identity, task, status):
         if not isinstance(identity, list) or len(identity) != 3 or not all(isinstance(item, str) for item in identity):
@@ -115,17 +151,28 @@ class Store:
         if task not in TASKS or status not in STATUSES:
             raise ValueError("Tâche ou état invalide")
         with self.lock:
-            chapters, current = self._sync()
-            for chapter in chapters:
+            data, current = self._sync()
+            for chapter in data["chapitres"]:
                 if (chapter["source"], chapter["niveau"], chapter["titre"]) == tuple(identity):
                     chapter["taches"][task] = status
-                    self._write(chapters)
-                    return self._response(chapters, current)
+                    self._write(data)
+                    return self._response(data, current)
             raise ValueError("Chapitre introuvable")
 
-    def _response(self, chapters, current):
+    def update_filters(self, hidden):
+        if not isinstance(hidden, list) or not all(isinstance(name, str) for name in hidden) or len(set(hidden)) != len(hidden):
+            raise ValueError("Sélection de fichiers invalide")
+        with self.lock:
+            data, current = self._sync()
+            data["fichiers_masques"] = hidden
+            self._write(data)
+            return self._response(data, current)
+
+    def _response(self, data, current):
+        chapters = data["chapitres"]
         return {
             "taches": TASKS,
+            "fichiers_masques": data.get("fichiers_masques"),
             "fichiers": sorted(
                 {path.name for path in self.progressions.glob("*.json")}
                 | {chapter["source"] for chapter in chapters}
@@ -137,7 +184,9 @@ class Store:
         }
 
 
-def create_server(store, port=8765):
+def create_server(store, port=8765, config=None):
+    if config is None:
+        config = Config(store.path.with_name("suivi-preparation-config.json"))
     token = secrets.token_urlsafe(32)
     html = (Path(__file__).with_name("suivi_preparation.html").read_text(encoding="utf-8")
             .replace("__TOKEN__", token).encode("utf-8"))
@@ -166,6 +215,11 @@ def create_server(store, port=8765):
                     self.json_response(200, store.snapshot())
                 except (OSError, ValueError) as exc:
                     self.json_response(500, {"erreur": str(exc)})
+            elif self.path == "/api/config":
+                try:
+                    self.json_response(200, config.read())
+                except (OSError, ValueError) as exc:
+                    self.json_response(500, {"erreur": str(exc)})
             else:
                 self.json_response(404, {"erreur": "Page introuvable"})
 
@@ -173,7 +227,7 @@ def create_server(store, port=8765):
             if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
                 self.json_response(403, {"erreur": "Accès refusé"})
                 return
-            if self.path != "/api/suivi":
+            if self.path not in ("/api/suivi", "/api/filtres", "/api/config"):
                 self.json_response(404, {"erreur": "Page introuvable"})
                 return
             if not secrets.compare_digest(self.headers.get("X-Suivi-Token", ""), token):
@@ -186,7 +240,12 @@ def create_server(store, port=8765):
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError("Requête invalide")
-                result = store.update(data.get("chapitre"), data.get("tache"), data.get("etat"))
+                if self.path == "/api/filtres":
+                    result = store.update_filters(data.get("fichiers_masques"))
+                elif self.path == "/api/config":
+                    result = config.update(data)
+                else:
+                    result = store.update(data.get("chapitre"), data.get("tache"), data.get("etat"))
                 self.json_response(200, result)
             except (ValueError, TypeError) as exc:
                 self.json_response(400, {"erreur": str(exc)})
@@ -198,10 +257,13 @@ def create_server(store, port=8765):
 
 def main():
     store = Store(ROOT / "data" / "progressions", ROOT / "data" / "suivi-preparation.json")
-    server = create_server(store)
+    config = Config(ROOT / "data" / "suivi-preparation-config.json")
+    settings = config.read()
+    server = create_server(store, config=config)
     url = f"http://127.0.0.1:{server.server_port}/"
     print(f"Suivi disponible sur {url} — Ctrl+C pour arrêter.", flush=True)
-    webbrowser.open(url)
+    if settings["ouverture"] == "navigateur" and not webbrowser.open(url):
+        print(f"Impossible d'ouvrir le navigateur. Ouvrez {url} manuellement.", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

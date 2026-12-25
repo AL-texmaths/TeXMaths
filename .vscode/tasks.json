@@ -1,6 +1,36 @@
 {
     "tasks": [
         {
+            "label": "Suivi de préparation des chapitres",
+            "type": "process",
+            "command": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "command": "cmd.exe",
+                "args": [
+                    "/d",
+                    "/c",
+                    "scripts\\run_python.bat",
+                    "-m",
+                    "src.suivi_preparation"
+                ]
+            },
+            "args": [
+                "-m",
+                "src.suivi_preparation"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never",
+                "focus": false,
+                "panel": "dedicated",
+                "showReuseMessage": false
+            }
+        },
+        {
             "label": "Open focused PDF with PDF-XChange",
             "type": "process",
             "command": "\\Root\\Programmes\\PDF-XChange\\PDFXEdit.exe",

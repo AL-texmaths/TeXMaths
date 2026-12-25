@@ -14,7 +14,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -30,7 +31,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -46,7 +48,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -62,7 +65,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -78,7 +82,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -94,7 +99,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -102,15 +108,16 @@
       "niveau": "6e",
       "titre": "Inititation à l'algèbre",
       "taches": {
-        "recenser": "a_faire",
-        "recopier": "a_faire",
-        "controle": "a_faire",
-        "configuration": "a_faire",
+        "recenser": "realise",
+        "recopier": "realise",
+        "controle": "realise",
+        "configuration": "realise",
         "fiches": "a_faire",
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -126,7 +133,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -142,7 +150,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -158,7 +167,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -174,7 +184,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -190,7 +201,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -206,7 +218,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -222,7 +235,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -238,7 +252,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -254,7 +269,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -270,7 +286,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -286,7 +303,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -302,7 +320,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -318,7 +337,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -334,7 +354,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -350,7 +371,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -366,7 +388,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -382,7 +405,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -398,7 +422,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -414,7 +439,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -430,7 +456,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -446,7 +473,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -462,7 +490,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -478,7 +507,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -494,7 +524,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -510,7 +541,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -526,7 +558,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -542,7 +575,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -558,7 +592,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -574,7 +609,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -590,7 +626,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -606,7 +643,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -622,7 +660,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -638,7 +677,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -654,7 +694,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -670,7 +711,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -686,7 +728,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -702,7 +745,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -718,7 +762,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -734,7 +779,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -750,7 +796,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -766,7 +813,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -782,7 +830,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -798,7 +847,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -814,7 +864,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -830,7 +881,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -846,7 +898,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -862,7 +915,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -878,7 +932,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -894,7 +949,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -910,7 +966,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -926,7 +983,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -942,7 +1000,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -958,7 +1017,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -974,7 +1034,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -990,7 +1051,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -1006,7 +1068,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -1022,7 +1085,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -1038,7 +1102,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -1054,7 +1119,8 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     },
     {
@@ -1070,8 +1136,12 @@
         "connaissances": "a_faire",
         "enonces": "a_faire",
         "cours": "a_faire",
-        "activites": "a_faire"
+        "activites": "a_faire",
+        "remediation": "a_faire"
       }
     }
+  ],
+  "fichiers_masques": [
+    "progression-cycle4-26_27.json"
   ]
 }

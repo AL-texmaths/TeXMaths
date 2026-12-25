@@ -13,6 +13,7 @@
     #erreur, #erreur-filtres { color: #a00000; white-space: pre-wrap; }
     fieldset { margin: 1rem 0; border: 1px solid #ccd4df; border-radius: .4rem; }
     #fichiers { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+    nav { display: flex; gap: .5rem; margin: 1rem 0; }
     details { background: white; border: 1px solid #ccd4df; border-radius: .4rem; margin: .5rem 0; }
     summary { cursor: pointer; padding: .7rem; font-weight: 600; }
     .absent { color: #9c4e00; }
@@ -24,6 +25,22 @@
 </head>
 <body>
   <h1>Préparation des chapitres</h1>
+  <nav aria-label="Navigation">
+    <button id="onglet-suivi" type="button" aria-pressed="true">Suivi</button>
+    <button id="onglet-parametres" type="button" aria-pressed="false">Paramètres</button>
+  </nav>
+  <section id="parametres" hidden>
+    <h2>Paramètres</h2>
+    <label for="ouverture">Ouverture au prochain lancement</label>
+    <select id="ouverture">
+      <option value="navigateur">Navigateur par défaut</option>
+      <option value="manuel">Manuellement dans VS Code</option>
+    </select>
+    <button id="enregistrer-parametres" type="button">Enregistrer</button>
+    <p>Pour ouvrir dans VS Code : lancez « Simple Browser: Show » et saisissez http://127.0.0.1:8765/.</p>
+    <p id="message-parametres" role="status"></p>
+  </section>
+  <div id="suivi">
   <p class="info">Les états sont enregistrés automatiquement. Un chapitre terminé se replie automatiquement.</p>
   <button id="actualiser" type="button">Actualiser les progressions</button>
   <button id="replier" type="button">Tout replier</button>
@@ -35,6 +52,7 @@
   <p id="erreur-filtres" role="alert"></p>
   <p id="erreur" role="alert"></p>
   <main id="contenu" aria-live="polite"></main>
+  </div>
   <script>
     const token = "__TOKEN__";
     const content = document.querySelector("#contenu");
@@ -44,33 +62,35 @@
     const expand = document.querySelector("#deplier");
     const files = document.querySelector("#fichiers");
     const filterError = document.querySelector("#erreur-filtres");
-    const storageKey = "texmaths-suivi-fichiers-masques";
+    const settingsPanel = document.querySelector("#parametres");
+    const trackingPanel = document.querySelector("#suivi");
+    const trackingTab = document.querySelector("#onglet-suivi");
+    const settingsTab = document.querySelector("#onglet-parametres");
+    const opening = document.querySelector("#ouverture");
+    const saveSettings = document.querySelector("#enregistrer-parametres");
+    const settingsMessage = document.querySelector("#message-parametres");
+    const oldStorageKey = "texmaths-suivi-fichiers-masques";
     const labels = {a_faire: "○ À faire", en_cours: "◐ En cours", realise: "● Réalisé"};
     let data;
     let expanded = new Map();
     let hiddenFiles = new Set();
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved !== null) {
-        const parsed = JSON.parse(saved);
-        if (!Array.isArray(parsed) || !parsed.every(name => typeof name === "string")) {
-          throw new Error("sélection enregistrée invalide");
-        }
-        hiddenFiles = new Set(parsed);
-      }
-    } catch (err) {
-      filterError.textContent = `Impossible de lire la sélection des fichiers : ${err.message}`;
-    }
-
     function identity(chapter) {
       return JSON.stringify([chapter.source, chapter.niveau, chapter.titre]);
     }
 
-    async function request(options) {
-      const response = await fetch("/api/suivi", options);
+    async function request(options, path = "/api/suivi") {
+      const response = await fetch(path, options);
       const result = await response.json();
       if (!response.ok) throw new Error(result.erreur || `Erreur HTTP ${response.status}`);
       return result;
+    }
+
+    function saveFilters(hidden) {
+      return request({
+        method: "POST",
+        headers: {"Content-Type": "application/json", "X-Suivi-Token": token},
+        body: JSON.stringify({fichiers_masques: [...hidden]})
+      }, "/api/filtres");
     }
 
     function renderFiles() {
@@ -80,18 +100,22 @@
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.checked = !hiddenFiles.has(name);
-        checkbox.addEventListener("change", () => {
+        checkbox.addEventListener("change", async () => {
           const next = new Set(hiddenFiles);
           if (checkbox.checked) next.delete(name);
           else next.add(name);
+          setBusy(true);
           try {
-            localStorage.setItem(storageKey, JSON.stringify([...next]));
-            hiddenFiles = next;
+            data = await saveFilters(next);
+            hiddenFiles = new Set(data.fichiers_masques);
             filterError.textContent = "";
+            renderFiles();
             render();
           } catch (err) {
             checkbox.checked = !hiddenFiles.has(name);
             filterError.textContent = `Impossible d'enregistrer la sélection des fichiers : ${err.message}`;
+          } finally {
+            setBusy(false);
           }
         });
         label.append(checkbox, document.createTextNode(` ${name}`));
@@ -158,6 +182,7 @@
               const updated = next.chapitres.find(item => identity(item) === key);
               if (!done && Object.values(updated.taches).every(value => value === "realise")) expanded.set(key, false);
               data = next;
+              hiddenFiles = new Set(data.fichiers_masques || []);
               renderFiles();
               error.textContent = "";
             } catch (err) {
@@ -188,10 +213,68 @@
       content.querySelectorAll("details").forEach(details => { details.open = open; });
     }
 
+    async function showSettings() {
+      trackingPanel.hidden = true;
+      settingsPanel.hidden = false;
+      trackingTab.setAttribute("aria-pressed", "false");
+      settingsTab.setAttribute("aria-pressed", "true");
+      opening.disabled = true;
+      saveSettings.disabled = true;
+      try {
+        const settings = await request(undefined, "/api/config");
+        opening.value = settings.ouverture;
+        settingsMessage.textContent = "";
+        opening.disabled = false;
+        saveSettings.disabled = false;
+      } catch (err) {
+        settingsMessage.textContent = `Impossible de lire les paramètres : ${err.message}`;
+      }
+    }
+
+    trackingTab.addEventListener("click", () => {
+      trackingPanel.hidden = false;
+      settingsPanel.hidden = true;
+      trackingTab.setAttribute("aria-pressed", "true");
+      settingsTab.setAttribute("aria-pressed", "false");
+    });
+    settingsTab.addEventListener("click", showSettings);
+    saveSettings.addEventListener("click", async () => {
+      opening.disabled = true;
+      saveSettings.disabled = true;
+      try {
+        await request({
+          method: "POST",
+          headers: {"Content-Type": "application/json", "X-Suivi-Token": token},
+          body: JSON.stringify({ouverture: opening.value})
+        }, "/api/config");
+        settingsMessage.textContent = "Paramètres enregistrés pour le prochain lancement.";
+      } catch (err) {
+        settingsMessage.textContent = `Impossible d'enregistrer les paramètres : ${err.message}`;
+      } finally {
+        opening.disabled = false;
+        saveSettings.disabled = false;
+      }
+    });
+
     async function load() {
       setBusy(true);
       try {
         data = await request();
+        if (data.fichiers_masques === null) {
+          try {
+            const saved = localStorage.getItem(oldStorageKey);
+            if (saved !== null) {
+              const parsed = JSON.parse(saved);
+              if (!Array.isArray(parsed) || !parsed.every(name => typeof name === "string")) {
+                throw new Error("sélection enregistrée invalide");
+              }
+              data = await saveFilters(new Set(parsed));
+            }
+          } catch (err) {
+            filterError.textContent = `Impossible de reprendre l'ancienne sélection : ${err.message}`;
+          }
+        }
+        hiddenFiles = new Set(data.fichiers_masques || []);
         error.textContent = "";
         renderFiles();
         render();
