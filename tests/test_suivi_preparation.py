@@ -58,6 +58,14 @@ class SuiviPreparationTests(unittest.TestCase):
             self.store.snapshot()
         self.assertEqual(self.path.read_bytes(), original)
 
+    def test_liste_les_fichiers_vides_et_ceux_des_chapitres_absents(self):
+        self.store.snapshot()
+        self.source.unlink()
+        (self.progressions / "vide.json").write_text("[]", encoding="utf-8")
+        snapshot = self.store.snapshot()
+        self.assertEqual(snapshot["fichiers"], ["progression.json", "vide.json"])
+        self.assertTrue(all(chapter["absent"] for chapter in snapshot["chapitres"]))
+
     def test_api_persiste_et_refuse_les_requetes_sans_jeton(self):
         server = create_server(self.store, 0)
         thread = threading.Thread(target=server.serve_forever)

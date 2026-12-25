@@ -123,10 +123,13 @@ class Store:
                     return self._response(chapters, current)
             raise ValueError("Chapitre introuvable")
 
-    @staticmethod
-    def _response(chapters, current):
+    def _response(self, chapters, current):
         return {
             "taches": TASKS,
+            "fichiers": sorted(
+                {path.name for path in self.progressions.glob("*.json")}
+                | {chapter["source"] for chapter in chapters}
+            ),
             "chapitres": [
                 {**chapter, "absent": (chapter["source"], chapter["niveau"], chapter["titre"]) not in current}
                 for chapter in chapters

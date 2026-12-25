@@ -10,7 +10,9 @@
     button, select { font: inherit; padding: .35rem; }
     button { cursor: pointer; }
     .info { color: #505d70; }
-    #erreur { color: #a00000; white-space: pre-wrap; }
+    #erreur, #erreur-filtres { color: #a00000; white-space: pre-wrap; }
+    fieldset { margin: 1rem 0; border: 1px solid #ccd4df; border-radius: .4rem; }
+    #fichiers { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
     details { background: white; border: 1px solid #ccd4df; border-radius: .4rem; margin: .5rem 0; }
     summary { cursor: pointer; padding: .7rem; font-weight: 600; }
     .absent { color: #9c4e00; }
@@ -24,6 +26,13 @@
   <h1>Préparation des chapitres</h1>
   <p class="info">Les états sont enregistrés automatiquement. Un chapitre terminé se replie automatiquement.</p>
   <button id="actualiser" type="button">Actualiser les progressions</button>
+  <button id="replier" type="button">Tout replier</button>
+  <button id="deplier" type="button">Tout déplier</button>
+  <fieldset>
+    <legend>Fichiers de progression affichés</legend>
+    <div id="fichiers"></div>
+  </fieldset>
+  <p id="erreur-filtres" role="alert"></p>
   <p id="erreur" role="alert"></p>
   <main id="contenu" aria-live="polite"></main>
   <script>
@@ -31,9 +40,27 @@
     const content = document.querySelector("#contenu");
     const error = document.querySelector("#erreur");
     const refresh = document.querySelector("#actualiser");
+    const collapse = document.querySelector("#replier");
+    const expand = document.querySelector("#deplier");
+    const files = document.querySelector("#fichiers");
+    const filterError = document.querySelector("#erreur-filtres");
+    const storageKey = "texmaths-suivi-fichiers-masques";
     const labels = {a_faire: "○ À faire", en_cours: "◐ En cours", realise: "● Réalisé"};
     let data;
     let expanded = new Map();
+    let hiddenFiles = new Set();
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved !== null) {
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed) || !parsed.every(name => typeof name === "string")) {
+          throw new Error("sélection enregistrée invalide");
+        }
+        hiddenFiles = new Set(parsed);
+      }
+    } catch (err) {
+      filterError.textContent = `Impossible de lire la sélection des fichiers : ${err.message}`;
+    }
 
     function identity(chapter) {
       return JSON.stringify([chapter.source, chapter.niveau, chapter.titre]);
@@ -46,11 +73,38 @@
       return result;
     }
 
+    function renderFiles() {
+      files.replaceChildren();
+      for (const name of data.fichiers) {
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = !hiddenFiles.has(name);
+        checkbox.addEventListener("change", () => {
+          const next = new Set(hiddenFiles);
+          if (checkbox.checked) next.delete(name);
+          else next.add(name);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify([...next]));
+            hiddenFiles = next;
+            filterError.textContent = "";
+            render();
+          } catch (err) {
+            checkbox.checked = !hiddenFiles.has(name);
+            filterError.textContent = `Impossible d'enregistrer la sélection des fichiers : ${err.message}`;
+          }
+        });
+        label.append(checkbox, document.createTextNode(` ${name}`));
+        files.append(label);
+      }
+    }
+
     function render() {
       content.replaceChildren();
       let group;
       let lastGroup;
       for (const chapter of data.chapitres) {
+        if (hiddenFiles.has(chapter.source)) continue;
         const groupKey = JSON.stringify([chapter.source, chapter.niveau]);
         if (groupKey !== lastGroup) {
           group = document.createElement("section");
@@ -66,7 +120,9 @@
         const inProgress = values.some(value => value !== "a_faire");
         const details = document.createElement("details");
         details.open = expanded.has(key) ? expanded.get(key) : !done;
-        details.addEventListener("toggle", () => expanded.set(key, details.open));
+        details.addEventListener("toggle", () => {
+          if (details.isConnected) expanded.set(key, details.open);
+        });
         const summary = document.createElement("summary");
         summary.textContent = `${done ? labels.realise : inProgress ? labels.en_cours : labels.a_faire} — ${chapter.titre} (${values.filter(value => value === "realise").length}/${values.length})`;
         if (chapter.absent) {
@@ -102,6 +158,7 @@
               const updated = next.chapitres.find(item => identity(item) === key);
               if (!done && Object.values(updated.taches).every(value => value === "realise")) expanded.set(key, false);
               data = next;
+              renderFiles();
               error.textContent = "";
             } catch (err) {
               error.textContent = `Enregistrement impossible : ${err.message}`;
@@ -120,7 +177,15 @@
 
     function setBusy(busy) {
       refresh.disabled = busy;
+      collapse.disabled = busy || !data;
+      expand.disabled = busy || !data;
+      files.querySelectorAll("input").forEach(input => { input.disabled = busy; });
       content.querySelectorAll("select").forEach(select => { select.disabled = busy; });
+    }
+
+    function setExpanded(open) {
+      for (const chapter of data.chapitres) expanded.set(identity(chapter), open);
+      content.querySelectorAll("details").forEach(details => { details.open = open; });
     }
 
     async function load() {
@@ -128,6 +193,7 @@
       try {
         data = await request();
         error.textContent = "";
+        renderFiles();
         render();
       } catch (err) {
         error.textContent = `Actualisation impossible : ${err.message}`;
@@ -136,6 +202,9 @@
       }
     }
     refresh.addEventListener("click", load);
+    collapse.addEventListener("click", () => setExpanded(false));
+    expand.addEventListener("click", () => setExpanded(true));
+    setBusy(true);
     load();
   </script>
 </body>
