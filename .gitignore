@@ -33,6 +33,7 @@ data/brevet
 
 tests/*
 !tests/test_enonce_search.py
+!tests/test_suivi_preparation.py
 output
 dist
 build

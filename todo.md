@@ -22,7 +22,7 @@
 8. Normaliser l'affichage des programmes de calcul.
 
 IMPLEMENTER
-1. Generation d'un fichier todo.md à partir des titres de chapitre et des niveaux défini dans les fichier json de progression (data/progressions/). Mon objectifs et de me permettre d'avoir une vision permanente des objectifs atteint concernant la préparation de mes cours.  
+1. Generation d'un fichier (todo.md ?) à partir des titres de chapitre et des niveaux défini dans les fichier json de progression (data/progressions/). Mon objectifs et de me permettre d'avoir une vision permanente des objectifs atteint concernant la préparation de mes cours.  
 Je pensais initialement à un fichier todo.md mais tu peux potentiellement me proposer d'autres types de fichiers qui seraient plus adaptés à mon besoin. L'idée est que la préparation est divisée en sous-tâches, chaque sous tâches étant liée à un chapitre, voilà les sous tâches pour un chapitre (tu peux reformuler pour plus de clarté/concision) :
 
 >PROTOCOLE DE CREATION/MISE A JOUR DE CHAPITRE
@@ -42,13 +42,5 @@ fiche d'exercice.
 ATTENTION : pour te guider dans ton choix d'une extension de fichier adapté je souhaite que le fichier possède un sytème de hide/show et me permette de noter des symboles correspondant à "En cours" "Réalisé" ou "A faire" au niveau de chaque tâche.
 Si toutes les tâches d'un chapitre sont faite, le chapitre sera symbolisé "Réalisé" et hidden.
 
-2. Nouvel onglet qui consiste en une recherche
-d'énoncé. Mes énoncés mathématiques sont stockés
-dans le dossier data/latex/enonces organisé en
-sous-dossier qui contienent des fichier .tex
-qui ne sont pas compilable mais destinés à
-être inclus dans d'autres fichiers .tex.  
-Le nom du sous-dossier correspond au type
-d'énoncé.  
-Dans le GUI, l'utilisateur doit pouvoir effectuer une recherche regex similaire à celle du deuxième onglet, qui lui montrera les énoncés correspondant à sa recherche. Puisque les fichiers *.tex ne sont pas compilables, il faudrait les afficher avec katex.
+Avant d'effectuer toute modification, explique moi ce que tu compte faire et pose moi des questions pour plus de précision si besoin.
 

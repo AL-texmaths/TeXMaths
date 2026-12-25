@@ -89,6 +89,19 @@ La prévisualisation utilise KaTeX pour les formules et traite les commandes
 de mise en forme courantes. Les constructions non prises en charge, notamment
 TikZ, ne sont pas dessinées : le source LaTeX reste accessible sous l'aperçu.
 
+## Suivi de préparation des chapitres
+
+Lancer `python3 -m src.suivi_preparation` depuis la racine du projet. Une page
+s'ouvre dans le navigateur à l'adresse <http://127.0.0.1:8765/> ; laisser la
+commande active pendant son utilisation et l'arrêter avec Ctrl+C.
+
+Les tâches sont enregistrées automatiquement dans
+`data/suivi-preparation.json`. Les fichiers JSON de `data/progressions/` sont
+relus à l'ouverture et avec le bouton « Actualiser les progressions ».
+Les chapitres disparus sont conservés et signalés : un renommage de fichier,
+de niveau ou de chapitre est considéré comme une disparition et une création.
+Un chapitre terminé est automatiquement replié mais reste consultable.
+
 ## Dépendances externes
 
 Les exécutables suivants doivent être installés et accessibles via le `PATH` :

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suivi de préparation des chapitres</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 1000px; margin: auto; padding: 1.5rem; color: #202735; background: #f5f7fa; }
+    h1 { margin-bottom: .3rem; }
+    button, select { font: inherit; padding: .35rem; }
+    button { cursor: pointer; }
+    .info { color: #505d70; }
+    #erreur { color: #a00000; white-space: pre-wrap; }
+    details { background: white; border: 1px solid #ccd4df; border-radius: .4rem; margin: .5rem 0; }
+    summary { cursor: pointer; padding: .7rem; font-weight: 600; }
+    .absent { color: #9c4e00; }
+    ul { list-style: none; padding: 0 1rem; }
+    li { display: flex; gap: .75rem; align-items: center; justify-content: space-between; padding: .4rem 0; }
+    select { min-width: 10rem; }
+    @media (max-width: 600px) { li { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <h1>Préparation des chapitres</h1>
+  <p class="info">Les états sont enregistrés automatiquement. Un chapitre terminé se replie automatiquement.</p>
+  <button id="actualiser" type="button">Actualiser les progressions</button>
+  <p id="erreur" role="alert"></p>
+  <main id="contenu" aria-live="polite"></main>
+  <script>
+    const token = "__TOKEN__";
+    const content = document.querySelector("#contenu");
+    const error = document.querySelector("#erreur");
+    const refresh = document.querySelector("#actualiser");
+    const labels = {a_faire: "○ À faire", en_cours: "◐ En cours", realise: "● Réalisé"};
+    let data;
+    let expanded = new Map();
+
+    function identity(chapter) {
+      return JSON.stringify([chapter.source, chapter.niveau, chapter.titre]);
+    }
+
+    async function request(options) {
+      const response = await fetch("/api/suivi", options);
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.erreur || `Erreur HTTP ${response.status}`);
+      return result;
+    }
+
+    function render() {
+      content.replaceChildren();
+      let group;
+      let lastGroup;
+      for (const chapter of data.chapitres) {
+        const groupKey = JSON.stringify([chapter.source, chapter.niveau]);
+        if (groupKey !== lastGroup) {
+          group = document.createElement("section");
+          const heading = document.createElement("h2");
+          heading.textContent = `${chapter.niveau} — ${chapter.source}`;
+          group.append(heading);
+          content.append(group);
+          lastGroup = groupKey;
+        }
+        const key = identity(chapter);
+        const values = Object.values(chapter.taches);
+        const done = values.every(value => value === "realise");
+        const inProgress = values.some(value => value !== "a_faire");
+        const details = document.createElement("details");
+        details.open = expanded.has(key) ? expanded.get(key) : !done;
+        details.addEventListener("toggle", () => expanded.set(key, details.open));
+        const summary = document.createElement("summary");
+        summary.textContent = `${done ? labels.realise : inProgress ? labels.en_cours : labels.a_faire} — ${chapter.titre} (${values.filter(value => value === "realise").length}/${values.length})`;
+        if (chapter.absent) {
+          const warning = document.createElement("span");
+          warning.className = "absent";
+          warning.textContent = " — absent de la progression";
+          summary.append(warning);
+        }
+        details.append(summary);
+        const list = document.createElement("ul");
+        for (const [task, title] of Object.entries(data.taches)) {
+          const row = document.createElement("li");
+          const label = document.createElement("label");
+          const select = document.createElement("select");
+          select.id = `tache-${content.querySelectorAll("select").length}-${list.children.length}`;
+          label.htmlFor = select.id;
+          label.textContent = title;
+          for (const [value, text] of Object.entries(labels)) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = text;
+            select.append(option);
+          }
+          select.value = chapter.taches[task];
+          select.addEventListener("change", async () => {
+            setBusy(true);
+            try {
+              const next = await request({
+                method: "POST",
+                headers: {"Content-Type": "application/json", "X-Suivi-Token": token},
+                body: JSON.stringify({chapitre: JSON.parse(key), tache: task, etat: select.value})
+              });
+              const updated = next.chapitres.find(item => identity(item) === key);
+              if (!done && Object.values(updated.taches).every(value => value === "realise")) expanded.set(key, false);
+              data = next;
+              error.textContent = "";
+            } catch (err) {
+              error.textContent = `Enregistrement impossible : ${err.message}`;
+            } finally {
+              render();
+              setBusy(false);
+            }
+          });
+          row.append(label, select);
+          list.append(row);
+        }
+        details.append(list);
+        group.append(details);
+      }
+    }
+
+    function setBusy(busy) {
+      refresh.disabled = busy;
+      content.querySelectorAll("select").forEach(select => { select.disabled = busy; });
+    }
+
+    async function load() {
+      setBusy(true);
+      try {
+        data = await request();
+        error.textContent = "";
+        render();
+      } catch (err) {
+        error.textContent = `Actualisation impossible : ${err.message}`;
+      } finally {
+        setBusy(false);
+      }
+    }
+    refresh.addEventListener("click", load);
+    load();
+  </script>
+</body>
+</html>
