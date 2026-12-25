@@ -10,10 +10,10 @@
 *40* *44* (opérations sur les fractions)
 - page 145 : *5* *6* *24* *26* *27* *36* (médiatrice)
 - page 162 : *29* *33* *34* *36* *37* (angles et triangles)
-- page 179 : *1* *3* *5* *6* *7* *9* *10(activité)* *13* *17* *11* *15* *24* *16* 30 32 36 38
+- page 179 : *1* *3* *5* *6* *7* *9* *10(activité)* *13* *17* *11* *15* *24* *16* *30* *32* *36* *38* (triangles particuliers)
+- page 191 : *1* *5* *7* *8* *16* *18* 23 24 31 30 38
 
-- page 191 : 1 5 7 8 18 23 24 31 30 38
-
+6eme cercles circonscrit : triangles en tikz dont il faut construire le cercle circonscrit.
 5eme distributivite : PNM6E2025 page 90 : 25 26 27 28 29 30 32 33 34
 5eme opérations sur les fraction : PNM6E2025 page 113
 
