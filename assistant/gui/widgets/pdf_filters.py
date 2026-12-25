@@ -1,11 +1,15 @@
+from typing import Literal
+
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
+    QButtonGroup,
     QCheckBox,
     QFrame,
     QHBoxLayout,
     QLabel,
     QMenu,
     QPushButton,
+    QRadioButton,
     QScrollArea,
     QToolButton,
     QVBoxLayout,
@@ -116,6 +120,7 @@ class PDFFiltersButton(QToolButton):
 
     def __init__(self, filters: PDFFiltersModel, parent=None):
         super().__init__(parent)
+        self.filters = filters
         self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         menu = QMenu(self)
         action = QWidgetAction(menu)
@@ -125,6 +130,32 @@ class PDFFiltersButton(QToolButton):
         self.fields = FilterSection("Champs de recherche", filters.fields, panel)
         layout.addWidget(self.types)
         layout.addWidget(self.fields)
+        presence_label = QLabel("Présence dans main")
+        presence_label.setToolTip("Exercices et activités")
+        layout.addWidget(presence_label)
+        presence_layout = QHBoxLayout()
+        self.main_presence_group = QButtonGroup(panel)
+        self.main_presence_buttons: dict[str, QRadioButton] = {}
+        for value, label in (
+            ("all", "Tous"),
+            ("included", "Présents"),
+            ("excluded", "Absents"),
+        ):
+            button = QRadioButton(label, panel)
+            self.main_presence_group.addButton(button)
+            self.main_presence_buttons[value] = button
+            presence_layout.addWidget(button)
+        self.main_presence_buttons[filters.main_presence].setChecked(True)
+        self.main_presence_buttons["all"].toggled.connect(
+            lambda checked: self._main_presence_changed("all") if checked else None
+        )
+        self.main_presence_buttons["included"].toggled.connect(
+            lambda checked: self._main_presence_changed("included") if checked else None
+        )
+        self.main_presence_buttons["excluded"].toggled.connect(
+            lambda checked: self._main_presence_changed("excluded") if checked else None
+        )
+        layout.addLayout(presence_layout)
         reset = QPushButton("Réinitialiser les filtres")
         reset.clicked.connect(self.reset_filters)
         layout.addWidget(reset)
@@ -145,6 +176,8 @@ class PDFFiltersButton(QToolButton):
         fields = list(self.fields.checkboxes)
         self.types.selection = filters.types
         self.fields.selection = filters.fields
+        self.filters = filters
+        self._set_main_presence(filters.main_presence)
         self.set_items(types, fields)
 
     def reset_filters(self):
@@ -152,6 +185,19 @@ class PDFFiltersButton(QToolButton):
             section.blockSignals(True)
             section.select_all()
             section.blockSignals(False)
+        self._set_main_presence("all")
+        self.filters.main_presence = "all"
+        self._selection_changed()
+
+    def _set_main_presence(self, value: str):
+        for button in self.main_presence_buttons.values():
+            button.blockSignals(True)
+        self.main_presence_buttons[value].setChecked(True)
+        for button in self.main_presence_buttons.values():
+            button.blockSignals(False)
+
+    def _main_presence_changed(self, value: Literal["all", "included", "excluded"]):
+        self.filters.main_presence = value
         self._selection_changed()
 
     def _selection_changed(self):
@@ -159,7 +205,11 @@ class PDFFiltersButton(QToolButton):
         self.changed.emit()
 
     def _update_summary(self):
-        active = not self.types.selection.all_selected or not self.fields.selection.all_selected
+        active = (
+            not self.types.selection.all_selected
+            or not self.fields.selection.all_selected
+            or self.filters.main_presence != "all"
+        )
         self.setText("Filtres •" if active else "Filtres")
         summaries = []
         for label, section in (("Types", self.types), ("Champs", self.fields)):
@@ -169,6 +219,7 @@ class PDFFiltersButton(QToolButton):
                 checked = section.checked_items()
                 description = ", ".join(checked) if checked else "aucun"
             summaries.append(f"{label} : {description}")
+        summaries.append(f"Main : {self.main_presence_buttons[self.filters.main_presence].text()}")
         self.setToolTip("\n".join(summaries))
 
     def empty_selection_message(self) -> str:

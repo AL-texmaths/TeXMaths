@@ -2,11 +2,13 @@ import re
 from datetime import datetime
 
 from assistant.models.search_filters import SearchFilters
+from assistant.services.main_document_index import MainDocumentIndex, MainIndexError
 
 class SearchPDFService:
 
-    def __init__(self, pedago_data_service):
+    def __init__(self, pedago_data_service, main_index: MainDocumentIndex | None = None):
         self.pedago_data_service = pedago_data_service
+        self.main_index = main_index
 
     def search(
             self,
@@ -20,6 +22,12 @@ class SearchPDFService:
                 return []
             if not filters.active_prefixes or not filters.active_fields:
                 return []
+
+            main_entries = None
+            if filters.main_presence != "all":
+                if self.main_index is None:
+                    raise MainIndexError("Index des documents de main non configuré.")
+                main_entries = self.main_index.read()
             
             matching_items = []
 
@@ -28,6 +36,12 @@ class SearchPDFService:
 
                 if _type not in filters.active_prefixes:
                     continue
+                if main_entries is not None:
+                    if _type not in {"exercice", "activite"}:
+                        continue
+                    present = MainDocumentIndex.key(_type, pedadoc_obj.id) in main_entries
+                    if present != (filters.main_presence == "included"):
+                        continue
 
                 # Filtre champs vides
                 # skip = False

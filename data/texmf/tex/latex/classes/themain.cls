@@ -741,9 +741,13 @@
         \tl_trim_spaces:N \l__main_index_reference_tl
         \tl_if_blank:VF \l__main_index_reference_tl
             {
-                \seq_set_split:NnV \l__main_index_parts_seq { - }
-                    \l__main_index_reference_tl
-                \seq_pop_left:NN \l__main_index_parts_seq \l__main_index_id_tl
+                \str_if_eq:nnTF {#1} {activite}
+                    { \tl_set_eq:NN \l__main_index_id_tl \l__main_index_reference_tl }
+                    {
+                        \seq_set_split:NnV \l__main_index_parts_seq { - }
+                            \l__main_index_reference_tl
+                        \seq_pop_left:NN \l__main_index_parts_seq \l__main_index_id_tl
+                    }
                 \tl_set_eq:NN \l__main_index_level_tl \main@level
                 \tl_set_eq:NN \l__main_index_chapter_tl \main@sequence@key
                 \main@index@escape:N \l__main_index_id_tl
@@ -758,7 +762,8 @@
                         \the\main@sequence@count,
                         "\l__main_index_chapter_tl",
                         #1,
-                        \ifhidden 1\else 0\fi
+                        \ifhidden 1\else 0\fi,
+                        \str_if_eq:nnTF {#1} {activite} {activite} {exercice}
                     }
             }
     }
@@ -784,6 +789,8 @@
     { \main@index@evaluation:n {#1} }
 \cs_new_protected:Npn \main@index@exercise #1
     { \main@index@entry:nn {feuille} {#1} }
+\cs_new_protected:Npn \main@index@activities #1
+    { \main@index@list:nn {activite} {#1} }
 \cs_new_protected:Npn \main@index@scan
     { \peek_remove_spaces:n { \futurelet\main@index@next\main@index@dispatch } }
 
@@ -1282,7 +1289,9 @@
         \let\main@index@action\main@index@eval@command
     \else\ifx\main@index@next\exercice
         \let\main@index@action\main@index@direct
-    \fi\fi\fi\fi\fi\fi\fi
+    \else\ifx\main@index@next\activites
+        \let\main@index@action\main@index@activites
+    \fi\fi\fi\fi\fi\fi\fi\fi
     \main@index@action
 }
 \long\def\main@index@skip#1{\main@index@scan}
@@ -1302,6 +1311,7 @@
 \long\def\main@index@afour#1#2{\main@index@sheet{#2}\main@index@scan}
 \long\def\main@index@eval@command#1#2#3{\main@index@eval{#3}\main@index@scan}
 \long\def\main@index@direct#1#2#3{\main@index@exercise{#2}\main@index@scan}
+\long\def\main@index@activites#1#2{\main@index@activities{#2}\main@index@scan}
 \def\@underscore{\string_}
 \long\def\sequence#1#2#3\endsequence{%
     #2%
@@ -1498,7 +1508,7 @@
         \immediate\openout\QFcanal=\jobname-QF.txt%
         \immediate\openout\DIAPOcanal=\jobname-diapo.txt%
         \immediate\openout\main@index@canal=\jobname-exercices.csv%
-        \immediate\write\main@index@canal{id,reference,niveau,sequence,cle_sequence,utilisation,masquee}%
+        \immediate\write\main@index@canal{id,reference,niveau,sequence,cle_sequence,utilisation,masquee,type}%
         }%
         % Cleaning exemples dir before compilation
         \run@python{-m src.clean_dir data/latex/exemples}

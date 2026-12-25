@@ -159,16 +159,17 @@ Sans `--compile`, seul le fichier `.tex` est créé ; avec cette
 option, la recette `latexmk` de VS Code est appliquée et `latexmk` et LuaLaTeX
 doivent être accessibles dans le `PATH`.
 
-## Index des exercices du classeur
+## Index des documents du classeur
 
 La compilation de `data/latex/main.tex` produit `main-exercices.csv`, en UTF-8.
 Chaque ligne décrit une référence déclarée dans une séquence, y compris si
 celle-ci est masquée :
 
-- `id` : identifiant de l'exercice, à conserver comme chaîne pour garder les zéros ;
-- `reference` : identifiant avec sa version éventuelle, tel que déclaré ;
+- `type` : `exercice` ou `activite` ;
+- `id` : identifiant de base de l'exercice ou identifiant complet de l'activité ;
+- `reference` : identifiant tel que déclaré, avec sa version éventuelle ;
 - `niveau`, `sequence`, `cle_sequence` : emplacement dans le classeur ;
-- `utilisation` : `feuille` ou `evaluation` ;
+- `utilisation` : `feuille`, `evaluation` ou `activite` ;
 - `masquee` : `1` si la séquence est masquée, `0` sinon.
 
 Une référence utilisée plusieurs fois produit plusieurs lignes. Pour une
@@ -178,10 +179,23 @@ choisies à la compilation. Le fichier est réécrit à chaque compilation et pe
 être lu avec `csv.DictReader` en Python.
 
 L'index recense les commandes `\simplesheet`, `\doublesheet`, `\afoursheet`,
-`\exercice`, `\evaluation` et `\evaluationAB` écrites directement dans le
-corps des séquences. Il ne parcourt pas les fichiers inclus ni les commandes
+`\exercice`, `\evaluation`, `\evaluationAB` et `\activites` écrites directement
+dans le corps des séquences. Il ne parcourt pas les fichiers inclus ni les commandes
 construites dynamiquement ou imbriquées dans les arguments d'autres commandes.
 Les commentaires LaTeX ne sont pas indexés.
+
+Dans l'onglet Documents de l'assistant, les métadonnées des exercices et activités affichent
+en premier leurs séquences et utilisations dans `main`. Le filtre « Présence
+dans main » permet de conserver les exercices et activités présents ou absents ;
+lorsqu'il est actif, les autres types de documents sont exclus. La recherche
+porte sur l'identifiant de base des exercices, toutes versions confondues,
+et sur l'identifiant complet des activités. Pour afficher tous les documents
+correspondant au filtre, saisir `.*` dans le champ de recherche.
+
+L'index décrit des références, et non la preuve qu'un exercice a été traité
+pendant l'année. Les évaluations ne distinguent pas devoir surveillé, devoir
+maison ou contrôle. Si l'index est absent, invalide ou antérieur à `main.tex`,
+l'assistant le signale et ne classe pas les documents : recompiler `main.tex`.
 
 ## Génération du glossaire
 

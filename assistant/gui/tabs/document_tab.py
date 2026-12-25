@@ -20,6 +20,7 @@ from assistant.gui.widgets.search_input import SearchInput
 from assistant.gui.widgets.regex_help import install_regex_help
 from assistant.gui.widgets.pdf_filters import PDFFiltersButton
 from assistant.app.logger import logger
+from assistant.services.main_document_index import MainIndexError
 
 
 class DocumentTab(QWidget):
@@ -215,20 +216,31 @@ class DocumentTab(QWidget):
             active_prefixes=self.pdf_filters.types.checked_items(),
             active_fields=self.pdf_filters.fields.checked_items(),
             sort_mode=self.sort_order_combo.currentIndex(),
+            main_presence=self.pdf_filters.filters.main_presence,
         )
 
     def _count_matches(self, pattern: str) -> int:
         filters = replace(self.build_search_filters(), pattern=pattern)
-        return len(self.search_pdf_controller.search(filters))
+        try:
+            return len(self.search_pdf_controller.search(filters))
+        except MainIndexError as error:
+            self.filter_status.setText(str(error))
+            self.filter_status.show()
+            return 0
 
     def update_results(self):
 
         filters = self.build_search_filters()
         message = self.pdf_filters.empty_selection_message()
+        if filters.main_presence != "all" and not message:
+            message = "Filtre main actif : seuls les exercices et activités sont recherchés."
+        try:
+            results = self.search_pdf_controller.search(filters)
+        except MainIndexError as error:
+            message = str(error)
+            results = []
         self.filter_status.setText(message)
         self.filter_status.setVisible(bool(message))
-
-        results = self.search_pdf_controller.search(filters)
 
         self.results_list.clear()
 

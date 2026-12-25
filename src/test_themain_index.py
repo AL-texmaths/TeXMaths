@@ -14,8 +14,10 @@ FIXTURE = r"""
 \documentclass{themain}
 \begin{document}
 \renewcommand{\readexercice}[1]{Test.}
+\renewcommand{\subfile}[1]{Activité de test.}
 \level{6e}
 \sequence{Test\ "quote"}\hiddenfalse
+\activites{nom-avec-tirets-1, nom-avec-tirets-2}
 \begin{exercices}
     \simplesheet[title={Un titre [entre crochets]}]{0001-c, 0002-d}
     \doublesheet{0001-d}{0003-c}
@@ -27,6 +29,8 @@ FIXTURE = r"""
 \endsequence
 \sequence{Cache}\hiddentrue
 % \simplesheet{9999-c}
+% \activites{ignoree-1}
+\activites{ecriture_nombres_entiers-1, nom-avec-tirets-1}
 \simplesheet{0010-c}
 \evaluation{}{0010/1}
 \endsequence
@@ -74,6 +78,8 @@ class ThemainIndexTests(unittest.TestCase):
             self.assertEqual(
                 [(row["reference"], row["utilisation"]) for row in rows],
                 [
+                    ("nom-avec-tirets-1", "activite"),
+                    ("nom-avec-tirets-2", "activite"),
                     ("0001-c", "feuille"),
                     ("0002-d", "feuille"),
                     ("0001-d", "feuille"),
@@ -85,12 +91,24 @@ class ThemainIndexTests(unittest.TestCase):
                     ("0007", "evaluation"),
                     ("0008-c", "evaluation"),
                     ("0009", "evaluation"),
+                    ("ecriture_nombres_entiers-1", "activite"),
+                    ("nom-avec-tirets-1", "activite"),
                     ("0010-c", "feuille"),
                     ("0010", "evaluation"),
                     ("0011-c", "feuille"),
                 ],
             )
             self.assertEqual(rows[0], {
+                "id": "nom-avec-tirets-1",
+                "reference": "nom-avec-tirets-1",
+                "niveau": "6e",
+                "sequence": "1",
+                "cle_sequence": 'Test_"quote"',
+                "utilisation": "activite",
+                "masquee": "0",
+                "type": "activite",
+            })
+            self.assertEqual(rows[2], {
                 "id": "0001",
                 "reference": "0001-c",
                 "niveau": "6e",
@@ -98,6 +116,7 @@ class ThemainIndexTests(unittest.TestCase):
                 "cle_sequence": 'Test_"quote"',
                 "utilisation": "feuille",
                 "masquee": "0",
+                "type": "exercice",
             })
             self.assertEqual(rows[-2]["sequence"], "2")
             self.assertEqual(rows[-2]["masquee"], "1")
@@ -118,6 +137,14 @@ class ThemainIndexTests(unittest.TestCase):
             and row["niveau"] == "6e"
             and row["cle_sequence"] == "Entiers_naturels"
             and row["utilisation"] == "feuille"
+            and row["masquee"] == "1"
+            for row in rows
+        ))
+        self.assertTrue(any(
+            row["id"] == "ecriture_nombres_entiers-1"
+            and row["type"] == "activite"
+            and row["niveau"] == "6e"
+            and row["cle_sequence"] == "Entiers_naturels"
             and row["masquee"] == "1"
             for row in rows
         ))

@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from typing import Literal
 
 class CurrentSettings(BaseModel):
     theme: str
@@ -33,6 +34,7 @@ class PDFSelectionModel(BaseModel):
 class PDFFiltersModel(BaseModel):
     types: PDFSelectionModel = Field(default_factory=PDFSelectionModel)
     fields: PDFSelectionModel = Field(default_factory=PDFSelectionModel)
+    main_presence: Literal["all", "included", "excluded"] = "all"
 
 class DocumentTabGUIModel(BaseModel):
     vertical_splitter: int

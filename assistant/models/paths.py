@@ -2,6 +2,7 @@ from pathlib import Path
 from assistant.utils.resolve import resolve_path
 
 class Paths:
+    latex: Path | None
 
     def __init__(self, config):
 

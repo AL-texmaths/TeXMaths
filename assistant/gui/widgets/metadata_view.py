@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from html import escape
 
 from PySide6.QtCore import QTimer, QUrl
 from PySide6.QtGui import QPalette
@@ -8,6 +9,8 @@ from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout
 from PySide6.QtWebEngineWidgets import QWebEngineView
 
 from assistant.utils.misc import camel_to_sentence
+from assistant.models.pedago import PedagoDoc
+from assistant.services.main_document_index import MainIndexError
 
 
 class MetadataView(QWidget):
@@ -73,11 +76,53 @@ class MetadataView(QWidget):
         
 
 
-    def show_document(self, document: dict):
+    def show_document(self, document: PedagoDoc):
         """
         Affiche les métadonnées d'un document.
         """
         html_parts = []
+
+        if document.type in {"exercice", "activite"}:
+            try:
+                occurrences = self.context.main_document_index.occurrences(
+                    document.type, document.id
+                )
+            except MainIndexError as error:
+                html_parts.append(f"<p><b>Présence dans main :</b> {escape(str(error))}</p>")
+            else:
+                heading = (
+                    "Présence dans main — toutes versions"
+                    if document.type == "exercice"
+                    else "Présence dans main"
+                )
+                if occurrences:
+                    lines = []
+                    locations = dict.fromkeys(
+                        (item.niveau, item.sequence, item.cle_sequence, item.utilisation)
+                        for item in occurrences
+                    )
+                    for niveau, sequence, chapter, utilisation in locations:
+                        usage = {
+                            "feuille": "feuille d'exercices",
+                            "evaluation": "évaluation",
+                            "activite": "activité",
+                        }[utilisation]
+                        chapter = chapter.replace("_", " ")
+                        lines.append(
+                            "<li>"
+                            f"{escape(niveau)} — chapitre "
+                            f"{escape(sequence)} : {escape(chapter)} — {usage}"
+                            "</li>"
+                        )
+                    html_parts.append(
+                        f"<p><b>{heading} :</b></p>"
+                        f"<ul>{''.join(lines)}</ul>"
+                    )
+                else:
+                    html_parts.append(
+                        f"<p><b>{heading} :</b> "
+                        "aucune référence indexée.</p>"
+                    )
 
         for key in self.pedago_config.metadata:
 

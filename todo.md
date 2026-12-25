@@ -22,7 +22,7 @@
 8. Normaliser l'affichage des programmes de calcul.
 
 IMPLEMENTER
-1. Réfléchir à un moyen de spécifier les exercices déjà traités dans l'années, ou alors l'assistant doit être en lien avec le main pour savoir si l'exercice est présent, dans quel chapitre, en tant qu'exercice en classe ou en tant qu'exerice en devoir surveillé. L'idée est de savoir s'il est utilisable en devoir commun.
+1. Réfléchir à un moyen de spécifier les exercices déjà traités dans l'années, ou alors l'assistant doit être en lien avec le main pour savoir si l'exercice est présent, dans quel chapitre, en tant qu'exercice en classe ou en tant qu'exerice en devoir surveillé. L'idée est de savoir s'il est utilisable en devoir commun. Cela passe maintenant par le fichier main-exercices.csv.
 Concernant l'affichage de l'information dans le gui, je souhaite que l'information soit présente au niveau des métadonnées, en premier. Par exemple il sera inscrit que l'exercice affiché est présent dans tel et tel chapitre pour tel niveau en tant qu'exercice ou en tant qu'évaluation.
 2. Améliorer le filtre de recherche de documents de l'assistant en permettant à l'utilisateur de ne conserver que les documents qui ne sont pas inclus dans le "main"
 ou inversement.

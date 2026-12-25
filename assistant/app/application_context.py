@@ -17,6 +17,7 @@ from assistant.controllers.progression_controller import ProgressionController
 from assistant.controllers.code_index_controller import CodeIndexController
 from assistant.controllers.session_controller import SessionController
 from assistant.services.search_pdf_service import SearchPDFService
+from assistant.services.main_document_index import MainDocumentIndex
 from assistant.services.pedago_data_service import PedagoDataService
 from assistant.services.process_service import ProcessService
 from assistant.services.html_service import HtmlService
@@ -44,6 +45,7 @@ class AppContext:
     code_index_controller: CodeIndexController
     pedago_data_service: PedagoDataService
     search_pdf_service: SearchPDFService
+    main_document_index: MainDocumentIndex
     process_service: ProcessService
     html_service: HtmlService
 
@@ -104,8 +106,13 @@ def create_context(main_window) -> AppContext:
         default_theme=theme_name
         )
 
+    latex_path = paths.latex
+    main_document_index = MainDocumentIndex(
+        latex_path / "main-exercices.csv" if latex_path is not None else None
+    )
     search_pdf_service = SearchPDFService(
         pedago_data_service=pedago_data_service,
+        main_index=main_document_index,
     )
 
     html_service = HtmlService()
@@ -131,6 +138,7 @@ def create_context(main_window) -> AppContext:
         theme_service=theme_service,
         pedago_data_service=pedago_data_service,
         search_pdf_service=search_pdf_service,
+        main_document_index=main_document_index,
         process_service=process_service,
         html_service=html_service
     )
