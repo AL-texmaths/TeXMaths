@@ -3,6 +3,7 @@ from datetime import datetime
 
 from assistant.models.search_filters import SearchFilters
 from assistant.services.main_document_index import MainDocumentIndex, MainIndexError
+from assistant.services.exercise_versions import exercise_versions
 
 class SearchPDFService:
 
@@ -39,9 +40,18 @@ class SearchPDFService:
                 if main_entries is not None:
                     if _type not in {"exercice", "activite"}:
                         continue
-                    present = MainDocumentIndex.key(_type, pedadoc_obj.id) in main_entries
-                    if present != (filters.main_presence == "included"):
-                        continue
+                    if _type == "exercice":
+                        versions = exercise_versions(pedadoc_obj.tex)
+                        if not any(
+                            (MainDocumentIndex.key(_type, f"{pedadoc_obj.id}-{path.stem[-1]}") in main_entries)
+                            == (filters.main_presence == "included")
+                            for path in versions
+                        ):
+                            continue
+                    else:
+                        present = MainDocumentIndex.key(_type, pedadoc_obj.id) in main_entries
+                        if present != (filters.main_presence == "included"):
+                            continue
 
                 # Filtre champs vides
                 # skip = False

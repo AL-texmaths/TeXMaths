@@ -82,7 +82,9 @@ class MetadataView(QWidget):
         """
         html_parts = []
 
-        if document.type in {"exercice", "activite"}:
+        if document.type == "activite" or (
+            document.type == "exercice" and not document.tex.name.endswith("-data.tex")
+        ):
             try:
                 occurrences = self.context.main_document_index.occurrences(
                     document.type, document.id
@@ -90,11 +92,7 @@ class MetadataView(QWidget):
             except MainIndexError as error:
                 html_parts.append(f"<p><b>Présence dans main :</b> {escape(str(error))}</p>")
             else:
-                heading = (
-                    "Présence dans main — toutes versions"
-                    if document.type == "exercice"
-                    else "Présence dans main"
-                )
+                heading = "Présence dans main"
                 if occurrences:
                     lines = []
                     locations = dict.fromkeys(

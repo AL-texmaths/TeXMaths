@@ -605,17 +605,21 @@
             { \exp_args:NV \setanswerspace \l__main_eval_answer_space_tl }
     }
 
+\cs_new_protected:Npn \main@eval@resolve@version:nnN #1#2#3
+    {
+        \tl_set:Nx #3 { #1-\str_lowercase:f {#2} }
+        \tl_set:Nx \l_tmpa_tl { exercices/exercice-\tl_use:N #3.tex }
+        \exp_args:NV \file_if_exist:nF \l_tmpa_tl
+            { \tl_set:Nn #3 { #1-c } }
+    }
+
 \cs_new_protected:Npn \main@eval@insert@exercise #1#2#3
     {
         \tl_if_blank:nTF {#2}
             {
-                \tl_set:Ne \l_tmpa_tl { exercices/exercice-#1-\tl_use:N \l__main_eval_sujet_tl.tex }
-                \exp_args:NV \file_if_exist:nTF \l_tmpa_tl
-                    {
-                        \tl_set:Ne \l_tmpa_tl { #1-\tl_use:N \l__main_eval_sujet_tl }
-                        \exp_args:NV \exercice \l_tmpa_tl {#3}
-                    }
-                    { \exercice{#1-c}{#3} }
+                \main@eval@resolve@version:nnN {#1}
+                    { \tl_use:N \l__main_eval_sujet_tl } \l_tmpb_tl
+                \exp_args:NV \exercice \l_tmpb_tl {#3}
             }
             { \exercice{\@exerciceID}{#3} }
     }
@@ -727,6 +731,10 @@
 \tl_new:N \l__main_index_level_tl
 \tl_new:N \l__main_index_chapter_tl
 \seq_new:N \l__main_index_parts_seq
+\seq_new:N \l__main_index_resolved_seq
+\tl_new:N \l__main_index_eval_reference_tl
+\tl_new:N \l__main_index_resolved_tl
+\clist_new:N \l__main_index_subjects_clist
 
 \cs_new_protected:Npn \main@index@escape:N #1
     {
@@ -739,6 +747,19 @@
         \seq_set_split:Nnn \l__main_index_parts_seq { / } {#2}
         \seq_pop_left:NN \l__main_index_parts_seq \l__main_index_reference_tl
         \tl_trim_spaces:N \l__main_index_reference_tl
+        \str_if_eq:nnF {#1} {activite}
+            {
+                \tl_if_blank:VF \l__main_index_reference_tl
+                    {
+                        \tl_if_in:VnF \l__main_index_reference_tl { - }
+                            {
+                                \PackageWarning{themain}
+                                    {Reference~d'exercice~sans~version~non~indexee:
+                                    ~\tl_use:N \l__main_index_reference_tl}
+                                \tl_clear:N \l__main_index_reference_tl
+                            }
+                    }
+            }
         \tl_if_blank:VF \l__main_index_reference_tl
             {
                 \str_if_eq:nnTF {#1} {activite}
@@ -773,20 +794,61 @@
         \clist_map_inline:nn {#2} { \main@index@entry:nn {#1} {##1} }
     }
 
+\cs_new_protected:Npn \main@index@eval@entry:n #1
+    {
+        \seq_set_split:Nnn \l__main_index_parts_seq { / } {#1}
+        \seq_pop_left:NN \l__main_index_parts_seq \l__main_index_eval_reference_tl
+        \tl_trim_spaces:N \l__main_index_eval_reference_tl
+        \tl_if_blank:VF \l__main_index_eval_reference_tl
+            {
+                \tl_if_in:VnTF \l__main_index_eval_reference_tl { - }
+                    { \exp_args:NnV \main@index@entry:nn {evaluation} \l__main_index_eval_reference_tl }
+                    {
+                        \seq_clear:N \l__main_index_resolved_seq
+                        \clist_map_inline:Nn \l__main_index_subjects_clist
+                            {
+                                \exp_args:NV \main@eval@resolve@version:nnN
+                                    \l__main_index_eval_reference_tl {##1} \l__main_index_resolved_tl
+                                \seq_if_in:NVF \l__main_index_resolved_seq \l__main_index_resolved_tl
+                                    {
+                                        \seq_put_right:NV \l__main_index_resolved_seq \l__main_index_resolved_tl
+                                        \exp_args:NnV \main@index@entry:nn {evaluation} \l__main_index_resolved_tl
+                                    }
+                            }
+                    }
+            }
+    }
+
+\cs_new_protected:Npn \main@index@eval@list:n #1
+    { \clist_map_inline:nn {#1} { \main@index@eval@entry:n {##1} } }
+
 \cs_new_protected:Npn \main@index@evaluation:n #1
     {
         \tl_if_head_is_group:nTF {#1}
             {
                 \clist_map_inline:nn {#1}
-                    { \main@index@list:nn {evaluation} {##1} }
+                    { \main@index@eval@list:n {##1} }
             }
-            { \main@index@list:nn {evaluation} {#1} }
+            { \main@index@eval@list:n {#1} }
     }
 
 \cs_new_protected:Npn \main@index@sheet #1
     { \main@index@list:nn {feuille} {#1} }
-\cs_new_protected:Npn \main@index@eval #1
-    { \main@index@evaluation:n {#1} }
+\cs_new_protected:Npn \main@index@eval #1#2
+    {
+        \group_begin:
+        \main@eval@set@keys {#1}
+        \clist_set:Ne \l__main_index_subjects_clist { \tl_use:N \l__main_eval_sujet_tl }
+        \main@index@evaluation:n {#2}
+        \group_end:
+    }
+\cs_new_protected:Npn \main@index@eval@ab #1
+    {
+        \group_begin:
+        \clist_set:Nn \l__main_index_subjects_clist {a,b}
+        \main@index@evaluation:n {#1}
+        \group_end:
+    }
 \cs_new_protected:Npn \main@index@exercise #1
     { \main@index@entry:nn {feuille} {#1} }
 \cs_new_protected:Npn \main@index@activities #1
@@ -1286,7 +1348,7 @@
     \else\ifx\main@index@next\evaluation
         \let\main@index@action\main@index@eval@command
     \else\ifx\main@index@next\evaluationAB
-        \let\main@index@action\main@index@eval@command
+        \let\main@index@action\main@index@eval@ab@command
     \else\ifx\main@index@next\exercice
         \let\main@index@action\main@index@direct
     \else\ifx\main@index@next\activites
@@ -1309,7 +1371,8 @@
     \main@index@sheet{#2}\main@index@sheet{#3}\main@index@scan
 }
 \long\def\main@index@afour#1#2{\main@index@sheet{#2}\main@index@scan}
-\long\def\main@index@eval@command#1#2#3{\main@index@eval{#3}\main@index@scan}
+\long\def\main@index@eval@command#1#2#3{\main@index@eval{#2}{#3}\main@index@scan}
+\long\def\main@index@eval@ab@command#1#2#3{\main@index@eval@ab{#3}\main@index@scan}
 \long\def\main@index@direct#1#2#3{\main@index@exercise{#2}\main@index@scan}
 \long\def\main@index@activites#1#2{\main@index@activities{#2}\main@index@scan}
 \def\@underscore{\string_}

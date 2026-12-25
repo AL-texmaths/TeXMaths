@@ -61,8 +61,8 @@ class MainDocumentIndex:
                         or (
                             row["type"] == "exercice"
                             and not (
-                                row["reference"] == row["id"]
-                                or row["reference"].startswith(row["id"] + "-")
+                                row["reference"].startswith(row["id"] + "-")
+                                and len(row["reference"]) > len(row["id"]) + 1
                             )
                         )
                         or (row["type"] == "activite" and row["reference"] != row["id"])
@@ -76,7 +76,7 @@ class MainDocumentIndex:
                         utilisation=row["utilisation"],
                         masquee=row["masquee"] == "1",
                     )
-                    entries.setdefault((row["type"], row["id"]), []).append(occurrence)
+                    entries.setdefault((row["type"], row["reference"]), []).append(occurrence)
 
             stat = self.path.stat()
             if (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino) != signature:
@@ -102,8 +102,6 @@ class MainDocumentIndex:
 
     @staticmethod
     def key(document_type: str, document_id: str) -> tuple[str, str]:
-        if document_type == "exercice":
-            document_id = document_id.split("-", 1)[0]
         return document_type, document_id
 
     def occurrences(self, document_type: str, document_id: str) -> list[MainDocumentOccurrence]:

@@ -233,7 +233,7 @@ class DocumentTab(QWidget):
         filters = self.build_search_filters()
         message = self.pdf_filters.empty_selection_message()
         if filters.main_presence != "all" and not message:
-            message = "Filtre main actif : seuls les exercices et activités sont recherchés."
+            message = "Filtre main actif : seules les versions d'exercices et les activités sont recherchées."
         try:
             results = self.search_pdf_controller.search(filters)
         except MainIndexError as error:
@@ -243,6 +243,7 @@ class DocumentTab(QWidget):
         self.filter_status.setVisible(bool(message))
 
         self.results_list.clear()
+        self.results_list.main_presence = filters.main_presence
 
         for key, _ in results:
             self.results_list.addItem(key)

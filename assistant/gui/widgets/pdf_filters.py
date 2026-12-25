@@ -131,7 +131,7 @@ class PDFFiltersButton(QToolButton):
         layout.addWidget(self.types)
         layout.addWidget(self.fields)
         presence_label = QLabel("Présence dans main")
-        presence_label.setToolTip("Exercices et activités")
+        presence_label.setToolTip("Versions d'exercices et activités")
         layout.addWidget(presence_label)
         presence_layout = QHBoxLayout()
         self.main_presence_group = QButtonGroup(panel)

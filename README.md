@@ -207,16 +207,17 @@ celle-ci est masquée :
 
 - `type` : `exercice` ou `activite` ;
 - `id` : identifiant de base de l'exercice ou identifiant complet de l'activité ;
-- `reference` : identifiant tel que déclaré, avec sa version éventuelle ;
+- `reference` : identifiant complet de la version de l'exercice ou de l'activité ;
 - `niveau`, `sequence`, `cle_sequence` : emplacement dans le classeur ;
 - `utilisation` : `feuille`, `evaluation` ou `activite` ;
 - `masquee` : `1` si la séquence est masquée, `0` sinon.
 
-Une référence utilisée plusieurs fois produit plusieurs lignes. Pour une
-évaluation AB, la référence déclarée n'est enregistrée qu'une fois ; une
-référence sans version ne précise donc pas les versions A ou B effectivement
-choisies à la compilation. Le fichier est réécrit à chaque compilation et peut
-être lu avec `csv.DictReader` en Python.
+Une référence utilisée plusieurs fois produit plusieurs lignes. Dans une
+évaluation AB, un exercice sans suffixe est indexé pour chaque sujet avec la
+version correspondante (`a` ou `b`), ou `c` lorsque celle-ci est absente.
+Une version explicitement indiquée reste inchangée. Une référence sans version
+dans une feuille n'est pas indexée et provoque un avertissement. Le fichier est
+réécrit à chaque compilation et peut être lu avec `csv.DictReader` en Python.
 
 L'index recense les commandes `\simplesheet`, `\doublesheet`, `\afoursheet`,
 `\exercice`, `\evaluation`, `\evaluationAB` et `\activites` écrites directement
@@ -224,13 +225,14 @@ dans le corps des séquences. Il ne parcourt pas les fichiers inclus ni les comm
 construites dynamiquement ou imbriquées dans les arguments d'autres commandes.
 Les commentaires LaTeX ne sont pas indexés.
 
-Dans l'onglet Documents de l'assistant, les métadonnées des exercices et activités affichent
-en premier leurs séquences et utilisations dans `main`. Le filtre « Présence
-dans main » permet de conserver les exercices et activités présents ou absents ;
-lorsqu'il est actif, les autres types de documents sont exclus. La recherche
-porte sur l'identifiant de base des exercices, toutes versions confondues,
-et sur l'identifiant complet des activités. Pour afficher tous les documents
-correspondant au filtre, saisir `.*` dans le champ de recherche.
+Dans l'onglet Documents, les métadonnées des versions d'exercices et des
+activités affichent leurs séquences et utilisations dans `main`. Le filtre
+« Présence dans main » conserve les fiches d'exercices ayant au moins une
+version correspondante et les activités correspondantes ; seules les versions
+correspondantes sont dépliées sous chaque fiche. Une fiche peut donc apparaître
+dans les deux filtres si certaines de ses versions sont présentes et d'autres
+absentes. Les autres types de documents sont exclus lorsque le filtre est actif.
+Pour afficher tous les documents correspondant au filtre, saisir `.*`.
 
 L'index décrit des références, et non la preuve qu'un exercice a été traité
 pendant l'année. Les évaluations ne distinguent pas devoir surveillé, devoir

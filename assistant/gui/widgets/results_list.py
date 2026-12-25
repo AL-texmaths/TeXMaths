@@ -1,13 +1,12 @@
 import logging
-import re
-import string
-
 from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import QListWidget, QListWidgetItem
 from assistant.gui.widgets.metadata_view import MetadataView
 from assistant.controllers.pdf_documents_controller import PdfDocumentsController
 from assistant.gui.menus.pdf_contextual_menu import PdfContextualMenu
+from assistant.services.exercise_versions import exercise_versions
+from assistant.services.main_document_index import MainIndexError
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +26,7 @@ class ResultsList(QListWidget):
         self.metadata_view = metadata_view
         self._expanded_key = None
         self._version_items = []
+        self.main_presence = "all"
         self.itemClicked.connect(self.load_pdf)
         self.itemSelectionChanged.connect(self.on_selection_changed)
         self.setContextMenuPolicy(Qt.CustomContextMenu)
@@ -67,24 +67,32 @@ class ResultsList(QListWidget):
         document = self.context.pedago_data_service.data.get(key)
         if document is None:
             return
-        tex = document.tex
-        match = re.fullmatch(r"exercice-(.+)-data\.tex", tex.name)
-        if match is None:
+        paths = exercise_versions(document.tex)
+        if not paths:
             return
 
+        if self.main_presence != "all":
+            try:
+                entries = self.context.main_document_index.read()
+            except MainIndexError as error:
+                logger.warning("Impossible de filtrer les versions : %s", error)
+                return
+            paths = [
+                path for path in paths
+                if (("exercice", f"{document.id}-{path.stem[-1]}") in entries)
+                == (self.main_presence == "included")
+            ]
         self._expanded_key = key
         row = self.row(item) + 1
-        for letter in string.ascii_lowercase:
-            path = tex.with_name(f"exercice-{match.group(1)}-{letter}.tex")
-            if path.is_file():
-                version_item = QListWidgetItem(f"    {path.stem}")
-                version_item.setData(Qt.ItemDataRole.UserRole, (key, path))
-                version_item.setForeground(
-                    self.palette().brush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text)
-                )
-                self.insertItem(row, version_item)
-                self._version_items.append(version_item)
-                row += 1
+        for path in paths:
+            version_item = QListWidgetItem(f"    {path.stem}")
+            version_item.setData(Qt.ItemDataRole.UserRole, (key, path))
+            version_item.setForeground(
+                self.palette().brush(QPalette.ColorGroup.Disabled, QPalette.ColorRole.Text)
+            )
+            self.insertItem(row, version_item)
+            self._version_items.append(version_item)
+            row += 1
     
     def load_pdf(self, item):
 
