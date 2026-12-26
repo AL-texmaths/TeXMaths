@@ -116,7 +116,7 @@
         "connaissances": "realise",
         "enonces": "realise",
         "cours": "en_cours",
-        "activites": "realise",
+        "activites": "en_cours",
         "remediation": "a_faire"
       }
     },
@@ -1142,7 +1142,6 @@
     }
   ],
   "fichiers_masques": [
-    "progression-6eme-26-27.json",
-    "progression-cycle4-26_27.json"
+    "progression-6eme-26-27.json"
   ]
 }

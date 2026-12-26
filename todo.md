@@ -20,3 +20,5 @@ Peut-être faire deux contrôles dans le même chapitre ?
 Voir ci cela pose problème en terme de nommage des documents (Ch6-DSA, etc)
 6. Permettre aux feuilles a4 \afoursheet d'accepter l'option title comme les feuilles \simplesheet ou \doublesheet, ou alors créer une option "format=A4" pour les feuilles d'exercices \simplesheet ou \doublesheet.
 7. BUG TO FIX: Suivi de preparation des chapitre ne mémorise pas le pliage/dépliage des chapitres.
+8. BUG TO FIX: dans main.tex, la pagination écrit 1/2 alors que le devoir surveillé tient sur une page unique (chapitre sur les sommes de nombres décimaux en sixième)
+9. NEW API: Noter le nombre total de compétences sur la ficher de résumé des compétences du fichier actif
