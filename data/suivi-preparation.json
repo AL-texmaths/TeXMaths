@@ -142,8 +142,8 @@
       "niveau": "6e",
       "titre": "Géométrie dans le triangle",
       "taches": {
-        "recenser": "a_faire",
-        "recopier": "a_faire",
+        "recenser": "realise",
+        "recopier": "realise",
         "controle": "a_faire",
         "configuration": "a_faire",
         "fiches": "a_faire",
@@ -159,9 +159,9 @@
       "niveau": "6e",
       "titre": "Décimaux: multiplication et divisions",
       "taches": {
-        "recenser": "a_faire",
-        "recopier": "a_faire",
-        "controle": "a_faire",
+        "recenser": "realise",
+        "recopier": "realise",
+        "controle": "realise",
         "configuration": "a_faire",
         "fiches": "a_faire",
         "connaissances": "a_faire",
@@ -176,9 +176,9 @@
       "niveau": "6e",
       "titre": "Organisation et gestion de données",
       "taches": {
-        "recenser": "a_faire",
-        "recopier": "a_faire",
-        "controle": "a_faire",
+        "recenser": "realise",
+        "recopier": "en_cours",
+        "controle": "en_cours",
         "configuration": "a_faire",
         "fiches": "a_faire",
         "connaissances": "a_faire",
@@ -193,7 +193,7 @@
       "niveau": "6e",
       "titre": "Opérations sur les fractions",
       "taches": {
-        "recenser": "a_faire",
+        "recenser": "en_cours",
         "recopier": "a_faire",
         "controle": "a_faire",
         "configuration": "a_faire",
@@ -414,9 +414,9 @@
       "niveau": "5eme",
       "titre": "Angles et parallélisme",
       "taches": {
-        "recenser": "a_faire",
-        "recopier": "a_faire",
-        "controle": "a_faire",
+        "recenser": "realise",
+        "recopier": "realise",
+        "controle": "realise",
         "configuration": "a_faire",
         "fiches": "a_faire",
         "connaissances": "a_faire",
@@ -448,15 +448,15 @@
       "niveau": "5eme",
       "titre": "Introduction au calcul littéral",
       "taches": {
-        "recenser": "a_faire",
-        "recopier": "a_faire",
-        "controle": "a_faire",
-        "configuration": "a_faire",
-        "fiches": "a_faire",
-        "connaissances": "a_faire",
-        "enonces": "a_faire",
-        "cours": "a_faire",
-        "activites": "a_faire",
+        "recenser": "realise",
+        "recopier": "realise",
+        "controle": "realise",
+        "configuration": "realise",
+        "fiches": "realise",
+        "connaissances": "realise",
+        "enonces": "realise",
+        "cours": "realise",
+        "activites": "en_cours",
         "remediation": "a_faire"
       }
     },
@@ -1142,6 +1142,7 @@
     }
   ],
   "fichiers_masques": [
+    "progression-6eme-26-27.json",
     "progression-cycle4-26_27.json"
   ]
 }

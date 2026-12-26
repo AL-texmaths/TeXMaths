@@ -18,3 +18,5 @@
 5. Préparer un exercice qui demande de construire quatre triangles : 2 simples et 2 particuliers pour le contrôle sur les triangles en sixième.
 Peut-être faire deux contrôles dans le même chapitre ?
 Voir ci cela pose problème en terme de nommage des documents (Ch6-DSA, etc)
+6. Permettre aux feuilles a4 \afoursheet d'accepter l'option title comme les feuilles \simplesheet ou \doublesheet, ou alors créer une option "format=A4" pour les feuilles d'exercices \simplesheet ou \doublesheet.
+7. BUG TO FIX: Suivi de preparation des chapitre ne mémorise pas le pliage/dépliage des chapitres.
