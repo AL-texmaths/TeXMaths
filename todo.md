@@ -15,3 +15,6 @@
 
 5eme distributivite : PNM6E2025 page 90 : *25* *26* *27* *28* *29* *30* *32* *33* *34*
 5eme opérations sur les fraction : *PNM6E2025 page 113*
+5. Préparer un exercice qui demande de construire quatre triangles : 2 simples et 2 particuliers pour le contrôle sur les triangles en sixième.
+Peut-être faire deux contrôles dans le même chapitre ?
+Voir ci cela pose problème en terme de nommage des documents (Ch6-DSA, etc)
