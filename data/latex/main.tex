@@ -247,7 +247,7 @@
     ]{1035-c,1043-c}
     \simplesheet[
         title=Résoudre un problème algébrique.
-    ]{1028-c,1042-c}
+    ]{1028-c,1042-c,1202-c}
     \doublesheet[
         title=Modéliser un problème à l'aide d'un schéma en barres (2).
     ]{1044-c}{1045-c}
@@ -265,7 +265,7 @@
 }{0580-c/0,1044-c/0,1033-c/0,1029-c/0,0579-c/0,0581-c/0}
 \endsequence
 % endregion
-\sequence{Sommes\ de\ nombres\ d\'ecimaux}\hiddenfalse
+\sequence{Sommes\ de\ nombres\ d\'ecimaux}\hiddentrue
 % region
 \cours
 \activites{
@@ -275,7 +275,7 @@
 \begin{exercices}
     \doublesheet[
         title=Encadrer un nombre décimal
-    ]{0224-c}{1201-c,0977-c}
+    ]{1085-c,1201-c,0977-c}{0224-c}
     \doublesheet[
         title=Arrondir un nombre décimal
     ]{1115-c,1204-c}{1203-c}
@@ -298,7 +298,7 @@
     calculatrice = interdite,
     bareme=false,
     first group=\multicolstrue
-}{{0977,1200,0224,0242,1097,1205,1090}}
+}{{108',0977,1200,0224,0242,1097,1205,1090}}
 \endsequence
 % endregion
 \sequence{G\'eometrie\ dans\ le\ triangle}\hiddentrue
@@ -360,31 +360,76 @@
     division_decimale-1%
     }
 \begin{exercices}
-    \doublesheet{0007-c,0008-d,0009-a}{0010-a,0006-d}
-    \doublesheet{0253-c,0254-c,0256-c}{0255-c}
-    \doublesheet{0514-c}{0515-c,0516-c}
-    \doublesheet{0517-c}{0518-c}
-    \doublesheet{0519-c}{0520-c}
-    \doublesheet{0274-c,0275-c,0276-c}{0277-c,0278-c,0279-c}
+    \doublesheet[%
+        title=Calculer mentalement
+    ]{1125-c,1129-c}{1127-c,1113-c}
+    \doublesheet[%
+        title=Calculer un produit de nombres décimaux
+    ]{1097-d}{0007-c,0008-d}
+    \doublesheet[%
+        title=Calculer le quotient d'un nombre décimal par un nombre entier
+    ]{0519-c}{0280-c}
+    \doublesheet[%
+        title=Utiliser des ordres de grandeur
+    ]{1117-c}{1123-c,1116-c}
+    \doublesheet[%
+        title={Multiplication par 10,100,1000 ou 0,1 ; 0,001 ; 0,0001}
+    ]{1108-c}{1111-c,1109-c}
+    \doublesheet[%
+        title={Division par 10, 100, 1000 ou 0,1 ; 0,001 ; 0,0001}
+    ]{0514-c}{1126-c}
+    \doublesheet[%
+        title=Résolution de problèmes (1)
+    ]{0253-c}{0255-c}
+    \doublesheet[%
+        title=Resolution de problèmes (2)
+    ]{1120-c}{1122-c,0279-c}
     \doublesheet[%
         title=Résolution de problèmes algébriques
-    ]{1099-d}{}
+    ]{1099-d,0006-d}{1097-d,1134-c}
 \end{exercices}
 \evaluationAB{%
     duree=50 min,
-    consignes={},
+    consignes={
+        Les exercices pour lesquels il faut compléter doivent
+        être résolus sur le sujet.},
     bareme=false,
-    calculatrice interdite%
-}{1099-c}
+    calculatrice=interdite,
+    multicols=\multicolstrue,
+    skip page id=1126-c%
+}{0280,1099,1118,1107,0517,1126,1122,1123}
 \endsequence
 % endregion
 \sequence{Organisation\ et\ gestion\ de\ donn\'ees}\hiddentrue
 % region
 \cours
+\begin{exercices}
+    \afoursheet
+    % [%
+    %     title=Lire et construire un tableau
+    % ]%
+    {1074-c,1080-c,1081-c}
+    \afoursheet
+    % [%
+    %     title=Lire un diagramme en barre
+    % ]%
+    {1079-c,1076-c,1077-c}
+    \afoursheet
+    % [%
+    %     title=Lire un diagrammes circulaire
+    % ]%
+    {1075-c,1078-c,1083-c,0996-c}
+    \afoursheet
+    % [%
+    %     title=Lire et construire un graphique
+    % ]%
+    {1082-c,0356-c}
+\end{exercices}
 \evaluationAB{
     duree=50 min,
     consignes={Répondre directement sur le sujet.},
-    multicols=\multicolstrue
+    multicols=\multicolstrue,
+    bareme=false%
 }{0352-c/4,0353/4,0357/4,0354/4,0355/4,0356/4}
 \evaluation{
     duree=50 min,
@@ -395,8 +440,22 @@
 }{0352-c/4,0353-c/4,0357-c/4,0354-c/4,0356-c/4}
 \endsequence
 % endregion
-\sequence{Op\'erations\ sur\ les\ fractions}\hiddentrue% (A CREER)
+\sequence{Op\'erations\ sur\ les\ fractions}\hiddentrue
 % region
+\begin{exercices}
+    \doublesheet[%
+        title=Additionner et soustraire des fractions de même dénominateur
+    ]{0610-c,0610-d}{1137-e,1138-c}
+    \doublesheet[%
+        title=Ajouter un nombre entier et une fraction (1)
+    ]{1136-c,1137-c}{1136-d,1137-d}
+    \doublesheet[%
+        title=Calculer la fraction d'une quantité (1)
+    ]{1139-c}{1140-c,1140-d}
+    \doublesheet[%
+        title=Calculer la fraction d'une quantité (2)
+    ]{1141-c,1142-c}{1143-c,1144-c}
+\end{exercices}
 \endsequence
 % endregion
 \sequence{Proportionnalit\'e}\hiddentrue
@@ -933,7 +992,7 @@
 }
 \endsequence
 % endregion
-\sequence{Calcul\ litt\'eral}\hiddentrue
+\sequence{Calcul\ litt\'eral}\hiddenfalse
 % region
 \cours
 \activites{
