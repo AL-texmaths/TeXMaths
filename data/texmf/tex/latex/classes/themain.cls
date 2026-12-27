@@ -1367,7 +1367,19 @@
 \def\enddoc{\par
     \ifdoceven\ifodd\number\numexpr\thepage-\main@doc@real@first@page+1\relax
         \newpage\pagestyle{\main@page@style}\hbox{}\fi\fi
-    \label{maindoc\the\main@documents}%
+    \ifdim\pagegoal=\maxdimen
+        \ifnum\thepage>\main@doc@real@first@page\relax
+            % The last page has already been shipped; a delayed label would land on the next one.
+            \if@filesw
+                \immediate\write\@auxout{\string\newlabel{maindoc\the\main@documents}%
+                    {{}{\number\numexpr\thepage-1\relax}{}{}{}}}%
+            \fi
+        \else
+            \label{maindoc\the\main@documents}%
+        \fi
+    \else
+        \label{maindoc\the\main@documents}%
+    \fi
     }
 
 \def\level#1{%

@@ -255,6 +255,53 @@ class ThemainIndexTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("LaTeX Error: Key", result.stdout)
 
+    @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext indisponible")
+    def test_evaluation_pagination_after_page_shipout(self):
+        source_text = r"""
+\documentclass{themain}
+\makeatletter
+\def\run@python#1{}
+\def\readexercice#1{%
+    EXERCISE-#1
+    \edef\testid{#1}\def\longone{0004-c}\def\longtwo{0005-c}%
+    \ifx\testid\longone\rule{0pt}{400pt}\fi
+    \ifx\testid\longtwo\rule{0pt}{400pt}\fi
+}
+\let\originalrun\main@eval@run@lists
+\begin{document}
+\level{6e}
+\sequence{Pagination}\hiddenfalse
+\begincoursstyle Cours court.\endcoursstyle
+\def\main@eval@run@lists#1{\originalrun{#1}\newpage}
+\evaluationAB{bareme=false,multicols=\multicolstrue}{0001-c,0002-c,0003-c}
+\let\main@eval@run@lists\originalrun
+\evaluation{sujet=C,bareme=false}{0001-c}
+\evaluation{sujet=D,bareme=false}{0004-c,0005-c}
+\evaluation{sujet=E,bareme=false}{0001-c}
+\def\main@eval@run@lists#1{\originalrun{#1}\newpage}
+\evaluation{sujet=F,bareme=false}{0001-c}
+\endsequence
+\end{document}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            source = directory / "fixture.tex"
+            source.write_text(source_text, encoding="utf-8")
+            self.compile(source, directory)
+            self.compile(source, directory)
+            text = subprocess.run(
+                ["pdftotext", "-layout", str(directory / "fixture.pdf"), "-"],
+                check=True, capture_output=True, text=True,
+            ).stdout
+            pages = [page for page in text.split("\f") if page.strip()]
+            self.assertEqual(len(pages), 9)
+            self.assertRegex(pages[0], r"\b1/2\b")
+            self.assertRegex(pages[1], r"\b2/2\b")
+            for index in (2, 3, 4, 7, 8):
+                self.assertRegex(pages[index], r"\b1/1\b")
+            self.assertRegex(pages[5], r"\b1/2\b")
+            self.assertRegex(pages[6], r"\b2/2\b")
+
 
 if __name__ == "__main__":
     unittest.main()
