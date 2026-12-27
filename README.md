@@ -199,6 +199,22 @@ Sans `--compile`, seul le fichier `.tex` est créé ; avec cette
 option, la recette `latexmk` de VS Code est appliquée et `latexmk` et LuaLaTeX
 doivent être accessibles dans le `PATH`.
 
+## Feuilles d'exercices du classeur
+
+Dans un environnement `exercices`, `\exosheet` crée par défaut une feuille
+simple en A5 paysage. L'option `format=A4` sélectionne le format A4 portrait ;
+`type=double` dispose deux listes côte à côte. L'option `title` remplace
+l'en-tête par un titre encadré, répété sur les pages suivantes.
+
+```latex
+\exosheet[format=A4,title={Mon titre}]{0334-c,0334-d}
+\exosheet[type=double,format=A4]{0335-c,0335-d}{0335-e}
+```
+
+Les commandes `\simplesheet`, `\doublesheet` et `\afoursheet` restent
+compatibles. Les trois acceptent `title` ; les deux premières acceptent
+également `format=A4`. Sans option, elles conservent leurs formats habituels.
+
 ## Index des documents du classeur
 
 La compilation de `data/latex/main.tex` produit `main-exercices.csv`, en UTF-8.
@@ -219,7 +235,7 @@ Une version explicitement indiquée reste inchangée. Une référence sans versi
 dans une feuille n'est pas indexée et provoque un avertissement. Le fichier est
 réécrit à chaque compilation et peut être lu avec `csv.DictReader` en Python.
 
-L'index recense les commandes `\simplesheet`, `\doublesheet`, `\afoursheet`,
+L'index recense les commandes `\exosheet`, `\simplesheet`, `\doublesheet`, `\afoursheet`,
 `\exercice`, `\evaluation`, `\evaluationAB` et `\activites` écrites directement
 dans le corps des séquences. Il ne parcourt pas les fichiers inclus ni les commandes
 construites dynamiquement ou imbriquées dans les arguments d'autres commandes.

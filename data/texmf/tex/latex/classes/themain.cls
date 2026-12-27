@@ -1207,40 +1207,79 @@
 }
 \ExplSyntaxOn
 \tl_new:N \l__main_sheet_title_tl
+\tl_new:N \l__main_sheet_type_tl
+\tl_new:N \l__main_sheet_format_tl
 \bool_new:N \l__main_sheet_has_title_bool
 \keys_define:nn { themain / sheet }
     {
+        type .choice:,
+        type / simple .code:n = { \tl_set:Nn \l__main_sheet_type_tl {simple} },
+        type / double .code:n = { \tl_set:Nn \l__main_sheet_type_tl {double} },
+        format .choice:,
+        format / A5 .code:n = { \tl_set:Nn \l__main_sheet_format_tl {A5} },
+        format / A4 .code:n = { \tl_set:Nn \l__main_sheet_format_tl {A4} },
+        format / a5 .meta:n = { format = A5 },
+        format / a4 .meta:n = { format = A4 },
         title .code:n =
             {
                 \tl_set:Nn \l__main_sheet_title_tl {#1}
                 \bool_set_true:N \l__main_sheet_has_title_bool
             }
     }
-\cs_new_protected:Npn \main@sheet@options@expl #1
+\cs_new_protected:Npn \main@sheet@parse@options@expl #1
     {
         \bool_set_false:N \l__main_sheet_has_title_bool
+       \tl_set:Nn \l__main_sheet_type_tl {simple}
+       \tl_set:Nn \l__main_sheet_format_tl {A5}
         \keys_set:nn { themain / sheet } {#1}
+   }
+\cs_new_protected:Npn \main@sheet@if@double@expl #1#2
+   { \str_if_eq:VnTF \l__main_sheet_type_tl {double} {#1} {#2} }
+\cs_new_protected:Npn \main@sheet@begin@expl
+   {
+       \str_if_eq:VnT \l__main_sheet_format_tl {A4}
+           {
+               \main@set@exercice@layout@fullpage
+               \setlength{\footskip}{40pt}
+           }
+       \newexercicesheet
         \bool_if:NT \l__main_sheet_has_title_bool
             { \exp_args:NV \main@sheet@set@title \l__main_sheet_title_tl }
     }
+\cs_new_protected:Npn \main@sheet@end@expl
+   {
+       \str_if_eq:VnT \l__main_sheet_format_tl {A4}
+           {
+               \newpage
+               \main@sheet@restore@layout
+               \main@set@exercice@layout@default
+           }
+   }
 \ExplSyntaxOff
-% Optional title: \simplesheet[title={Mon titre}]{...};
-% \doublesheet accepts the same option before its two exercise lists.
+% \exosheet[format=A4,title={Mon titre}]{...}
+% \exosheet[type=double]{liste gauche}{liste droite}
+\def\main@sheet@single#1{%
+   \main@sheet@begin@expl
+   \main@sheet@map@if@notblank{#1}%
+   \main@sheet@end@expl
+}
+\def\main@sheet@double#1#2{%
+   \main@sheet@begin@expl
+   \main@doubleexercicesheet{#1}{#2}%
+   \main@sheet@end@expl
+}
+\NewDocumentCommand{\exosheet}{O{}}{%
+   \main@sheet@parse@options@expl{#1}%
+   \main@sheet@if@double@expl{\main@sheet@double}{\main@sheet@single}%
+}
 \NewDocumentCommand{\simplesheet}{O{} m}{%
-    \newexercicesheet
-    \main@sheet@options@expl{#1}%
-    \main@sheet@map@if@notblank{#2}%
-    }
+   \exosheet[#1,type=simple]{#2}%
+}
 \NewDocumentCommand{\doublesheet}{O{} m m}{%
-    \newexercicesheet
-    \main@sheet@options@expl{#1}%
-    \main@doubleexercicesheet{#2}{#3}}
-
-\def\afoursheet#1{%
-    \main@set@exercice@layout@fullpage
-    \setlength{\footskip}{40pt}%
-    \newexercicesheet\main@sheet@map@if@notblank{#1}%
-    \main@set@exercice@layout@default
+   \exosheet[#1,type=double]{#2}{#3}%
+}
+\NewDocumentCommand{\afoursheet}{O{} m}{%
+   \exosheet[#1,type=simple,format=A4]{#2}%
 }
 \newenvironment{exercices}{%
     \beginexercicestyle
@@ -1342,6 +1381,8 @@
     \let\main@index@action\main@index@skip
     \ifx\main@index@next\main@index@end
         \let\main@index@action\main@index@stop
+    \else\ifx\main@index@next\exosheet
+        \let\main@index@action\main@index@exo
     \else\ifx\main@index@next\simplesheet
         \let\main@index@action\main@index@single
     \else\ifx\main@index@next\doublesheet
@@ -1356,7 +1397,7 @@
         \let\main@index@action\main@index@direct
     \else\ifx\main@index@next\activites
         \let\main@index@action\main@index@activites
-    \fi\fi\fi\fi\fi\fi\fi\fi
+    \fi\fi\fi\fi\fi\fi\fi\fi\fi
     \main@index@action
 }
 \long\def\main@index@skip#1{\main@index@scan}
@@ -1373,7 +1414,18 @@
 \long\def\main@index@double@opt[#1]#2#3{%
     \main@index@sheet{#2}\main@index@sheet{#3}\main@index@scan
 }
-\long\def\main@index@afour#1#2{\main@index@sheet{#2}\main@index@scan}
+\def\main@index@exo#1{%
+    \@ifnextchar[{\main@index@exo@opt}{\main@index@exo@opt[]}%
+}
+\long\def\main@index@exo@opt[#1]{%
+    \main@sheet@parse@options@expl{#1}%
+    \main@sheet@if@double@expl{\main@index@exo@double}{\main@index@exo@single}%
+}
+\long\def\main@index@exo@single#1{\main@index@sheet{#1}\main@index@scan}
+\long\def\main@index@exo@double#1#2{%
+    \main@index@sheet{#1}\main@index@sheet{#2}\main@index@scan
+}
+\let\main@index@afour\main@index@single
 \long\def\main@index@eval@command#1#2#3{\main@index@eval{#2}{#3}\main@index@scan}
 \long\def\main@index@eval@ab@command#1#2#3{\main@index@eval@ab{#3}\main@index@scan}
 \long\def\main@index@direct#1#2#3{\main@index@exercise{#2}\main@index@scan}

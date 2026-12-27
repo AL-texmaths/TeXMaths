@@ -155,6 +155,106 @@ class ThemainIndexTests(unittest.TestCase):
             for row in rows
         ))
 
+    @unittest.skipUnless(
+        shutil.which("pdftotext") and shutil.which("pdfinfo"),
+        "Utilitaires PDF indisponibles",
+    )
+    def test_unified_sheets_formats_titles_and_index(self):
+        source_text = r"""
+\documentclass{themain}
+\makeatletter
+\def\run@python#1{}
+\def\readexercice#1{%
+    Contenu #1.
+    \def\sheetid{#1}\def\longid{0002-c}%
+    \ifx\sheetid\longid\newpage Suite du contenu.\fi
+}
+\makeatother
+\begin{document}
+\level{6e}
+\sequence{Test}\hiddenfalse
+\begin{exercices}
+    \exosheet[title={Titre A5}]{0001-c}
+    \exosheet[title={Titre A4},format=A4]{0002-c}
+    \exosheet[format=A4,type=double,title={Double A4}]{0003-c}{0004-c}
+    \exosheet{0005-c}
+    \afoursheet[title={Ancienne A4}]{0006-c}
+    \simplesheet[format=a4,title={Simple A4}]{0007-c}
+    \doublesheet[format=A4]{0008-c}{0009-c}
+    \simplesheet{0010-c}
+\end{exercices}
+\endsequence
+\sequence{Cache}\hiddentrue
+\exosheet[type=double,title={Cache [test], \undefinedtitle}]{0011-c}{0012-c}
+\exosheet{0013-c}
+\endsequence
+\end{document}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            source = directory / "fixture.tex"
+            source.write_text(source_text, encoding="utf-8")
+            rows = self.compile(source, directory)
+            self.assertEqual(
+                [row["reference"] for row in rows],
+                [f"{number:04d}-c" for number in range(1, 14)],
+            )
+            self.assertTrue(all(row["masquee"] == "1" for row in rows[-3:]))
+            self.compile(source, directory)
+            pdf = directory / "fixture.pdf"
+            text = subprocess.run(
+                ["pdftotext", "-layout", str(pdf), "-"],
+                check=True, capture_output=True, text=True,
+            ).stdout
+            pages = [page for page in text.split("\f") if page.strip()]
+            self.assertEqual(len(pages), 10)
+            self.assertIn("Titre A5", pages[0])
+            self.assertIn("Titre A4", pages[1])
+            self.assertNotIn("Titre A5", pages[1])
+            self.assertIn("Titre A4", pages[2])
+            self.assertIn("Suite du contenu", pages[2])
+            self.assertIn("Double A4", pages[3])
+            self.assertIn("0003-c", pages[3])
+            self.assertIn("0004-c", pages[3])
+            self.assertIn("0005-c", pages[4])
+            self.assertNotIn("Double A4", pages[4])
+            self.assertRegex(pages[4], r"Feuille d.*exercice 5")
+            self.assertIn("Ancienne A4", pages[5])
+            self.assertIn("Simple A4", pages[6])
+            self.assertIn("0008-c", pages[7])
+            self.assertIn("0009-c", pages[7])
+            self.assertIn("0010-c", pages[8])
+            info = subprocess.run(
+                ["pdfinfo", "-f", "1", "-l", "9", str(pdf)],
+                check=True, capture_output=True, text=True,
+            ).stdout
+            for number in (1, 5, 9):
+                self.assertRegex(info, rf"Page\s+{number} size:\s+595\.\d+ x 420\.\d+ pts")
+            for number in (2, 3, 4, 6, 7, 8):
+                self.assertRegex(info, rf"Page\s+{number} size:\s+595\.\d+ x 841\.\d+ pts")
+
+    def test_invalid_sheet_options_are_errors(self):
+        for option in ("format=A3", "type=triple"):
+            with self.subTest(option=option), tempfile.TemporaryDirectory() as tmp:
+                directory = Path(tmp)
+                source = directory / "fixture.tex"
+                source.write_text(
+                    r"\documentclass{themain}"
+                    r"\begin{document}\begin{exercices}"
+                    + rf"\exosheet[{option}]{{0001-c}}"
+                    + r"\end{exercices}\end{document}",
+                    encoding="utf-8",
+                )
+                env = os.environ.copy()
+                env["TEXINPUTS"] = f"{TEXMF}//{os.pathsep}"
+                result = subprocess.run(
+                    ["lualatex", "-no-shell-escape", "-interaction=nonstopmode",
+                     "-halt-on-error", str(source)],
+                    cwd=directory, env=env, text=True, capture_output=True, timeout=120,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("LaTeX Error: Key", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
