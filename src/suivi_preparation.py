@@ -108,6 +108,8 @@ class Store:
         for chapter in chapters:
             if not isinstance(chapter, dict) or not all(isinstance(chapter.get(k), str) for k in ("source", "niveau", "titre")):
                 raise ValueError(f"Chapitre invalide dans {self.path}")
+            if "ouvert" in chapter and not isinstance(chapter["ouvert"], bool):
+                raise ValueError(f"Pliage invalide dans {self.path}")
             identity = (chapter["source"], chapter["niveau"], chapter["titre"])
             tasks = chapter.get("taches")
             if not isinstance(tasks, dict):
@@ -154,10 +156,33 @@ class Store:
             data, current = self._sync()
             for chapter in data["chapitres"]:
                 if (chapter["source"], chapter["niveau"], chapter["titre"]) == tuple(identity):
+                    was_done = all(value == "realise" for value in chapter["taches"].values())
                     chapter["taches"][task] = status
+                    if not was_done and all(value == "realise" for value in chapter["taches"].values()):
+                        chapter["ouvert"] = False
                     self._write(data)
                     return self._response(data, current)
             raise ValueError("Chapitre introuvable")
+
+    def update_expanded(self, identity, opened):
+        if not isinstance(opened, bool):
+            raise ValueError("État de pliage invalide")
+        if identity is not None and (
+            not isinstance(identity, list) or len(identity) != 3
+            or not all(isinstance(item, str) for item in identity)
+        ):
+            raise ValueError("Identité de chapitre invalide")
+        with self.lock:
+            data, current = self._sync()
+            chapters = data["chapitres"]
+            if identity is not None:
+                chapters = [c for c in chapters if (c["source"], c["niveau"], c["titre"]) == tuple(identity)]
+                if not chapters:
+                    raise ValueError("Chapitre introuvable")
+            for chapter in chapters:
+                chapter["ouvert"] = opened
+            self._write(data)
+            return self._response(data, current)
 
     def update_filters(self, hidden):
         if not isinstance(hidden, list) or not all(isinstance(name, str) for name in hidden) or len(set(hidden)) != len(hidden):
@@ -227,7 +252,7 @@ def create_server(store, port=8765, config=None):
             if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
                 self.json_response(403, {"erreur": "Accès refusé"})
                 return
-            if self.path not in ("/api/suivi", "/api/filtres", "/api/config"):
+            if self.path not in ("/api/suivi", "/api/filtres", "/api/config", "/api/pliage"):
                 self.json_response(404, {"erreur": "Page introuvable"})
                 return
             if not secrets.compare_digest(self.headers.get("X-Suivi-Token", ""), token):
@@ -242,6 +267,10 @@ def create_server(store, port=8765, config=None):
                     raise ValueError("Requête invalide")
                 if self.path == "/api/filtres":
                     result = store.update_filters(data.get("fichiers_masques"))
+                elif self.path == "/api/pliage":
+                    if set(data) != {"chapitre", "ouvert"}:
+                        raise ValueError("Requête de pliage invalide")
+                    result = store.update_expanded(data["chapitre"], data["ouvert"])
                 elif self.path == "/api/config":
                     result = config.update(data)
                 else:

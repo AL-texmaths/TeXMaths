@@ -80,6 +80,36 @@ class SuiviPreparationTests(unittest.TestCase):
             self.store.update_filters([42])
         self.assertEqual(self.store.snapshot()["fichiers_masques"], ["progression.json"])
 
+    def test_pliage_persistant_individuel_et_global(self):
+        identity = ["progression.json", "6e", "Fractions"]
+        self.store.update_expanded(identity, False)
+        restored = Store(self.progressions, self.path).snapshot()
+        self.assertFalse(restored["chapitres"][0]["ouvert"])
+        self.assertNotIn("ouvert", restored["chapitres"][1])
+        self.store.update_filters(["progression.json"])
+        self.store.update_expanded(None, True)
+        self.assertTrue(all(c["ouvert"] for c in Store(self.progressions, self.path).snapshot()["chapitres"]))
+        self.store.update_expanded(identity, False)
+        self.write_progression(["Angles"])
+        absent = Store(self.progressions, self.path).snapshot()["chapitres"][1]
+        self.assertTrue(absent["absent"])
+        self.assertFalse(absent["ouvert"])
+        original = self.path.read_bytes()
+        for chapter, opened in [(identity, "false"), (["inconnu", "6e", "Fractions"], True)]:
+            with self.assertRaises(ValueError):
+                self.store.update_expanded(chapter, opened)
+        self.assertEqual(self.path.read_bytes(), original)
+
+    def test_chapitre_termine_replie_sauf_reouverture_explicite(self):
+        identity = ["progression.json", "6e", "Fractions"]
+        self.store.update_expanded(identity, True)
+        for task in TASKS:
+            self.store.update(identity, task, "realise")
+        self.assertFalse(Store(self.progressions, self.path).snapshot()["chapitres"][0]["ouvert"])
+        self.store.update_expanded(identity, True)
+        self.store.update(identity, "cours", "realise")
+        self.assertTrue(Store(self.progressions, self.path).snapshot()["chapitres"][0]["ouvert"])
+
     def test_migration_remediation_conserve_les_etats(self):
         self.store.update(["progression.json", "6e", "Fractions"], "cours", "realise")
         self.store.update_filters(["progression.json"])
@@ -151,6 +181,15 @@ class SuiviPreparationTests(unittest.TestCase):
         self.assertEqual(rejected.exception.code, 400)
         rejected.exception.close()
         self.assertEqual(self.store.snapshot()["fichiers_masques"], ["progression.json"])
+        folding = json.dumps({"chapitre": ["progression.json", "6e", "Fractions"], "ouvert": False}).encode()
+        with self.assertRaises(HTTPError) as rejected:
+            urlopen(Request(url + "/api/pliage", data=folding))
+        self.assertEqual(rejected.exception.code, 403)
+        rejected.exception.close()
+        request = Request(url + "/api/pliage", data=folding, headers={"X-Suivi-Token": token})
+        with urlopen(request) as response:
+            self.assertFalse(json.load(response)["chapitres"][0]["ouvert"])
+        self.assertFalse(Store(self.progressions, self.path).snapshot()["chapitres"][0]["ouvert"])
         config_payload = json.dumps({"ouverture": "manuel"}).encode()
         with self.assertRaises(HTTPError) as rejected:
             urlopen(Request(url + "/api/config", data=config_payload))

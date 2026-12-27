@@ -113,7 +113,9 @@ relus à l'ouverture et avec le bouton « Actualiser les progressions ».
 Les chapitres disparus sont conservés et signalés : un renommage de fichier,
 de niveau ou de chapitre est considéré comme une disparition et une création.
 Un chapitre terminé est automatiquement replié mais reste consultable.
-Les boutons « Tout replier » et « Tout déplier » agissent sur les chapitres.
+Le pliage de chaque chapitre et les actions « Tout replier » et « Tout
+déplier » sont enregistrés dans `data/suivi-preparation.json` et conservés au
+prochain lancement, quel que soit le navigateur.
 Les cases des fichiers masquent leurs chapitres sans supprimer leur suivi ;
 leur sélection est mémorisée dans `data/suivi-preparation.json` et réutilisée
 au prochain lancement, quel que soit le navigateur.

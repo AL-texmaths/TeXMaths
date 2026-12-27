@@ -16,7 +16,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -33,7 +34,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -50,7 +52,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -67,7 +70,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -84,7 +88,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -101,7 +106,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -118,7 +124,8 @@
         "cours": "en_cours",
         "activites": "en_cours",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -135,7 +142,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -152,7 +160,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -169,7 +178,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -186,7 +196,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -203,7 +214,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -220,7 +232,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -237,7 +250,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -254,7 +268,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -271,7 +286,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -288,7 +304,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -305,7 +322,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -322,7 +340,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-6eme-26-27.json",
@@ -339,7 +358,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -356,7 +376,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -373,7 +394,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -390,7 +412,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -407,7 +430,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -424,7 +448,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -441,7 +466,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -458,7 +484,8 @@
         "cours": "realise",
         "activites": "en_cours",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -475,7 +502,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -492,7 +520,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -509,7 +538,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -526,7 +556,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -543,7 +574,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -560,7 +592,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -577,7 +610,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -594,7 +628,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -611,7 +646,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -628,7 +664,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -645,7 +682,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -662,7 +700,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -679,7 +718,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -696,7 +736,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -713,7 +754,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -730,7 +772,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -747,7 +790,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -764,7 +808,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -781,7 +826,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -798,7 +844,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -815,7 +862,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -832,7 +880,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -849,7 +898,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -866,7 +916,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -883,7 +934,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -900,7 +952,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -917,7 +970,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -934,7 +988,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -951,7 +1006,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -968,7 +1024,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -985,7 +1042,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1002,7 +1060,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1019,7 +1078,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1036,7 +1096,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1053,7 +1114,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1070,7 +1132,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1087,7 +1150,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1104,7 +1168,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1121,7 +1186,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     },
     {
       "source": "progression-cycle4-26_27.json",
@@ -1138,7 +1204,8 @@
         "cours": "a_faire",
         "activites": "a_faire",
         "remediation": "a_faire"
-      }
+      },
+      "ouvert": false
     }
   ],
   "fichiers_masques": [

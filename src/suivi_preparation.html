@@ -10,7 +10,7 @@
     button, select { font: inherit; padding: .35rem; }
     button { cursor: pointer; }
     .info { color: #505d70; }
-    #erreur, #erreur-filtres { color: #a00000; white-space: pre-wrap; }
+    #erreur, #erreur-filtres, #erreur-pliage { color: #a00000; white-space: pre-wrap; }
     fieldset { margin: 1rem 0; border: 1px solid #ccd4df; border-radius: .4rem; }
     #fichiers { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
     nav { display: flex; gap: .5rem; margin: 1rem 0; }
@@ -50,6 +50,7 @@
     <div id="fichiers"></div>
   </fieldset>
   <p id="erreur-filtres" role="alert"></p>
+  <p id="erreur-pliage" role="alert"></p>
   <p id="erreur" role="alert"></p>
   <main id="contenu" aria-live="polite"></main>
   </div>
@@ -62,6 +63,7 @@
     const expand = document.querySelector("#deplier");
     const files = document.querySelector("#fichiers");
     const filterError = document.querySelector("#erreur-filtres");
+    const foldingError = document.querySelector("#erreur-pliage");
     const settingsPanel = document.querySelector("#parametres");
     const trackingPanel = document.querySelector("#suivi");
     const trackingTab = document.querySelector("#onglet-suivi");
@@ -74,6 +76,8 @@
     let data;
     let expanded = new Map();
     let hiddenFiles = new Set();
+    let foldingWrites = Promise.resolve();
+    let busy = false;
     function identity(chapter) {
       return JSON.stringify([chapter.source, chapter.niveau, chapter.titre]);
     }
@@ -91,6 +95,16 @@
         headers: {"Content-Type": "application/json", "X-Suivi-Token": token},
         body: JSON.stringify({fichiers_masques: [...hidden]})
       }, "/api/filtres");
+    }
+
+    function saveExpanded(chapter, open) {
+      foldingWrites = foldingWrites.then(() => request({
+        method: "POST",
+        headers: {"Content-Type": "application/json", "X-Suivi-Token": token},
+        body: JSON.stringify({chapitre: chapter, ouvert: open})
+      }, "/api/pliage")).catch(err => {
+        foldingError.textContent = `Impossible d'enregistrer le pliage : ${err.message}`;
+      });
     }
 
     function renderFiles() {
@@ -144,10 +158,17 @@
         const inProgress = values.some(value => value !== "a_faire");
         const details = document.createElement("details");
         details.open = expanded.has(key) ? expanded.get(key) : !done;
+        expanded.set(key, details.open);
         details.addEventListener("toggle", () => {
-          if (details.isConnected) expanded.set(key, details.open);
+          if (details.isConnected && expanded.get(key) !== details.open) {
+            expanded.set(key, details.open);
+            saveExpanded(JSON.parse(key), details.open);
+          }
         });
         const summary = document.createElement("summary");
+        summary.addEventListener("click", event => {
+          if (busy) event.preventDefault();
+        });
         summary.textContent = `${done ? labels.realise : inProgress ? labels.en_cours : labels.a_faire} — ${chapter.titre} (${values.filter(value => value === "realise").length}/${values.length})`;
         if (chapter.absent) {
           const warning = document.createElement("span");
@@ -174,6 +195,7 @@
           select.addEventListener("change", async () => {
             setBusy(true);
             try {
+              await foldingWrites;
               const next = await request({
                 method: "POST",
                 headers: {"Content-Type": "application/json", "X-Suivi-Token": token},
@@ -200,7 +222,8 @@
       }
     }
 
-    function setBusy(busy) {
+    function setBusy(value) {
+      busy = value;
       refresh.disabled = busy;
       collapse.disabled = busy || !data;
       expand.disabled = busy || !data;
@@ -211,6 +234,7 @@
     function setExpanded(open) {
       for (const chapter of data.chapitres) expanded.set(identity(chapter), open);
       content.querySelectorAll("details").forEach(details => { details.open = open; });
+      saveExpanded(null, open);
     }
 
     async function showSettings() {
@@ -259,7 +283,11 @@
     async function load() {
       setBusy(true);
       try {
+        await foldingWrites;
         data = await request();
+        expanded = new Map(data.chapitres
+          .filter(chapter => typeof chapter.ouvert === "boolean")
+          .map(chapter => [identity(chapter), chapter.ouvert]));
         if (data.fichiers_masques === null) {
           try {
             const saved = localStorage.getItem(oldStorageKey);

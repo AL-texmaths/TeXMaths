@@ -19,7 +19,4 @@
 Peut-être faire deux contrôles dans le même chapitre ?
 Voir ci cela pose problème en terme de nommage des documents (Ch6-DSA, etc)
 
-7. BUG TO FIX: dans main.tex, la pagination écrit 1/2 alors que le devoir surveillé tient sur une page unique (chapitre sur les sommes de nombres décimaux en sixième)
-8. BUG TO FIX: Suivi de preparation des chapitre ne mémorise pas le pliage/dépliage des chapitres.
-
 9. NEW API: Noter le nombre total de compétences sur la ficher de résumé des compétences du fichier actif
