@@ -19,4 +19,12 @@
 Peut-être faire deux contrôles dans le même chapitre ?
 Voir ci cela pose problème en terme de nommage des documents (Ch6-DSA, etc)
 
-9. NEW API: Noter le nombre total de compétences sur la ficher de résumé des compétences du fichier actif
+5eme puissances :
+2016C4MYRIADE : 8p.99 20p.101 13p.93
+INDICES: 110-121p.30
+20255EMYRIADE 25-31p.98
+
+6. IMPLEMENTATION A LONG TERME : repenser l'organisation du main.
+Imaginer un programme python ou ia qui permettrait de réorganiser
+les documents ou des parties de documents pour que le déroulé du
+pdf corresponde exactement aux séances.
