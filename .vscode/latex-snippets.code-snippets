@@ -140,5 +140,9 @@
 	"Question mark": {
 		"prefix": "QM",
 		"body": "\\questionmark $0"
+	},
+	"Guillemets": {
+		"prefix": "guillemets",
+		"body": "\\guillemets{${1:text}}$0"
 	}
 }
