@@ -144,5 +144,9 @@
 	"Guillemets": {
 		"prefix": "guillemets",
 		"body": "\\guillemets{${1:text}}$0"
+	},
+	"Encadrer avec la couleur courante": {
+		"prefix": "encadrercc",
+		"body": "\\encadrer[\\currentcolor]{${1:text}}$0"
 	}
 }

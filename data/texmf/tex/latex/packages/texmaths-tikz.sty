@@ -4,7 +4,14 @@
 % PACKAGES
 % ========
 \RequirePackage{tkz-euclide}
-\usetikzlibrary{calc,decorations.pathmorphing,patterns,bending,patterns.meta,decorations.pathreplacing}
+\usetikzlibrary{%
+    calc,
+    decorations.pathmorphing,
+    patterns,
+    bending,
+    patterns.meta,
+    decorations.pathreplacing,
+    shapes}
 
 \RequirePackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -63,10 +70,19 @@
     ] (help) {\strut #2};
   }%
 }
+% \newcommand{\encadrer}[2][red]{%
+%   \tikz[baseline=(n.base)]{
+%     \node[fill=#1, rounded corners=2pt,
+%           inner sep=3pt] (n) {$\displaystyle #2$};
+%   }%
+% }
 \newcommand{\encadrer}[2][red]{%
-  \tikz[baseline=(n.base)]{
-    \node[fill=#1, rounded corners=2pt,
-          inner sep=3pt] (n) {$\displaystyle #2$};
+  \tikz[baseline=(n.base)]{%
+    \node[
+      fill=#1,
+      rounded corners=2pt,
+      inner sep=3pt
+    ] (n) {$\displaystyle #2$};
   }%
 }
 % ===========================
