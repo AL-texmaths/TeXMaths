@@ -148,5 +148,18 @@
 	"Encadrer avec la couleur courante": {
 		"prefix": "encadrercc",
 		"body": "\\encadrer[\\currentcolor]{${1:text}}$0"
+	},
+	"Minipage avec figure a droite": {
+		"prefix": "minipagefig",
+		"body": [
+			"\\begin{minipage}{${1:0.5}\\linewidth}",
+			"    ${2:text}",
+			"\\end{minipage}\\hskip10pt",
+			"\\raisebox{-.5\\height}{${3:figure}}$0"
+		]
+	},
+	"Degrés":{
+		"prefix": "degres",
+		"body": "^\\circ"
 	}
 }
